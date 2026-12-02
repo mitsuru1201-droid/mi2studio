@@ -31,4 +31,18 @@ case "$LOOK" in
   *) echo "unknown look: $LOOK" >&2; exit 1 ;;
 esac
 
+# FINISH=1: for AI-generated sources that already carry the look in the pixels.
+# The full grade would darken them twice, so only lift blacks, roll off whites, nudge the look's tint
+# and add the shared texture.
+if [ "${FINISH:-0}" = "1" ]; then
+  case "$LOOK" in
+    drive) TINT="colorbalance=rs=-0.02:bs=0.02:rh=0.03:bh=-0.03" ;;
+    miami) TINT="colorbalance=rs=0.02:bs=0.03:rm=0.03:gm=-0.02" ;;
+    fog)   TINT="colorchannelmixer=rr=0.85:rg=0.12:gg=0.95:gb=0.05:bb=0.8:bg=0.15" ;;
+    cel)   TINT="colorbalance=bs=0.02" ;;
+  esac
+  COLOR="eq=saturation=0.92,format=gbrp,curves=all='0/0.035 0.5/0.52 1/0.95',${TINT}"
+  HAL="${HAL_FINISH:-0.3}"; MIST="${MIST_FINISH:-0.12}"; GRAIN="${GRAIN_FINISH:-10}"; SOFT="${SOFT_FINISH:-0.6}"
+fi
+
 echo "[0:v]${COLOR},split=3[a][b][c];[b]curves=all='0/0 0.75/0 1/1',gblur=sigma=18,colorchannelmixer=${HC}[hal];[c]gblur=sigma=40[mist];[a][hal]blend=all_mode=screen:all_opacity=${HAL}[ah];[ah][mist]blend=all_mode=screen:all_opacity=${MIST}${EXTRA},format=yuv420p,gblur=sigma=${SOFT},noise=c0s=${GRAIN}:c0f=t+u,vignette=${VIG}[v]"

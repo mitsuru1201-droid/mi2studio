@@ -39,7 +39,9 @@ Prompts = SUBJECT + LOOK modifier + BASE from `prompts/templates.md`. Hashtags: 
   `minimax_h3` (duration 15, aspect 9:16, 2K) and the motion prompt, passing the key still as **both
   `start_image` and `end_image`** so the clip returns to its first frame. Motion prompt must describe
   movement that comes back to the start (lights passing, rain, neon flicker, slow sway), not a journey.
-  Then `reel.sh <look> clip.mp4 reel.mp4 0.3` (a 0.3 s seam fade hides any last-frame jump).
+  Then `FINISH=1 reel.sh <look> clip.mp4 reel.mp4 0.3` (a 0.3 s seam fade hides any last-frame jump).
+- **Always grade AI output with `FINISH=1`** (light grade + texture). The full grade is for camera
+  footage; on AI output that already has the look it crushes the image twice.
 - Wait with `jobs_wait`; download results with curl into `studio857/out/YYYY-MM-DD/raw/`
   (`out/` is git-ignored).
 
