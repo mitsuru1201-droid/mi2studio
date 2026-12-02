@@ -9,7 +9,7 @@ Everything lives in `studio857/`. Read `studio857/STYLE.md` and `studio857/promp
 One post per day: a **Reel** or a **carousel**. The human reviews and posts it; never post yourself.
 
 ## 0. Guard rails
-- Budget per post: **carousel ≤ 12 credits, reel ≤ 20 credits**. Quote with `estimate_*_cost` before
+- Budget per post: **carousel ≤ 12 credits, reel ≤ 35 credits** (H3 15 s = 30). Quote with `estimate_*_cost` before
   generating. If the plan is over the cap, simplify it (fewer slides, cheaper model) — never exceed it.
 - Check `mcp__Higgsfield__balance` first. Below **40 credits**: make no generations, write the plan only,
   and say in the final message that credits are low.
@@ -35,9 +35,11 @@ Prompts = SUBJECT + LOOK modifier + BASE from `prompts/templates.md`. Hashtags: 
 ## 3. Generate (Higgsfield)
 - Carousel: 5–7 stills, `generate_image_batch`, aspect `3:4`.
   Photo looks → `soul_cinematic` (quality 2k). `cel` → `nano_banana_2`.
-- Reel: 1 key still at `9:16` (same models), then `generate_video` with
-  `cinematic_studio_video_v2` (mode std, sound off, 5 s, the still as `start_image`) and the motion prompt.
-  If that model fails or looks wrong, `seedance_2_0` mode fast 720p.
+- Reel (**15-second loop, MiniMax H3**): 1 key still at `9:16` (same models), then `generate_video` with
+  `minimax_h3` (duration 15, aspect 9:16, 2K) and the motion prompt, passing the key still as **both
+  `start_image` and `end_image`** so the clip returns to its first frame. Motion prompt must describe
+  movement that comes back to the start (lights passing, rain, neon flicker, slow sway), not a journey.
+  Then `reel.sh <look> clip.mp4 reel.mp4 0.3` (a 0.3 s seam fade hides any last-frame jump).
 - Wait with `jobs_wait`; download results with curl into `studio857/out/YYYY-MM-DD/raw/`
   (`out/` is git-ignored).
 

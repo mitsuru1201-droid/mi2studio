@@ -1,0 +1,8 @@
+{"date":"2026-12-02","format":"reel","look":"drive","theme":"wipers sweeping rain off a windshield, city blurring behind",
+ "caption":"Rain on the way home …",
+ "hashtags":["#80s","#80saesthetic","#retrowave","#synthwave","#citypop","#nightdrive","#rainynight","#cinestill800t","#filmlook","#analogfeel","#857studio"],
+ "shots":[{"model":"soul_cinematic","aspect":"9:16","job":"2a9b627a-30d4-4975-b1f7-bf9d51183c7c",
+   "prompt":"Driver's seat view through the windshield of a 1980s sedan on a rainy night ... (see job)"}],
+ "video":{"model":"minimax_h3","duration":15,"start_end_image":"2a9b627a-30d4-4975-b1f7-bf9d51183c7c","job":"3638cb04-8aa1-4b47-8f63-80cc59ec2504",
+   "motion":"locked-off framing, rain on the windshield, one wiper sweep returning to rest, city lights twinkle, tail lights pulse, gauges flicker, returns to first frame"},
+ "credits_quoted":31,"note":"first test run"}

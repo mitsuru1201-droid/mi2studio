@@ -39,7 +39,10 @@ Needs ffmpeg (with zscale for iPhone HDR sources) and Python 3 with Pillow.
 | 5 s video, `cinematic_studio_video_v2` std | 5 |
 | 5 s video, `seedance_2_0` fast 720p | 12.5 |
 | 5 s video, `seedance_2_5` 720p | 35 |
+| **15 s video, `minimax_h3` 2K (house model for Reels)** | **30** |
+| 15 s video, `minimax_h3_max` 768p | 37.5 |
 
-Caps per post: carousel ≤ 12, reel ≤ 20.
+Reels are 15-second loops from MiniMax H3 with the key still as both first and last frame.
+Caps per post: carousel ≤ 12, reel ≤ 35.
 
 Fonts in `assets/fonts` are from Google Fonts under the SIL Open Font License (`assets/fonts/OFL.txt`).
