@@ -1,0 +1,69 @@
+---
+name: 857-post
+description: Make today's 857 Instagram post (one Reel OR one carousel) in the 857 Midnight Mixtape look, from theme pick to graded files and a Google Drive draft folder. Use when asked to make an 857 post, reel or carousel, or when the daily 857 scheduled task fires.
+---
+
+# 857 daily post
+
+Everything lives in `studio857/`. Read `studio857/STYLE.md` and `studio857/prompts/templates.md` first.
+One post per day: a **Reel** or a **carousel**. The human reviews and posts it; never post yourself.
+
+## 0. Guard rails
+- Budget per post: **carousel ≤ 12 credits, reel ≤ 20 credits**. Quote with `estimate_*_cost` before
+  generating. If the plan is over the cap, simplify it (fewer slides, cheaper model) — never exceed it.
+- Check `mcp__Higgsfield__balance` first. Below **40 credits**: make no generations, write the plan only,
+  and say in the final message that credits are low.
+- Never retry a generation automatically after a timeout; check the job first.
+- Originality: no other account's images as references, no named anime / studio / artist.
+
+## 1. Pick
+- Read `studio857/log/posts.csv` and `studio857/ideas/themes.md`.
+- Format: alternate with the previous row (reel ↔ carousel) unless the theme line says otherwise.
+- Look: rotate `drive → miami → fog → cel`, but once there are ≥ 8 rows with `views_7d`,
+  pick the look with the best average `saves_7d + shares_7d` twice as often.
+- Theme: one not used in the last 21 days. If none is left, write 5 new theme lines first.
+
+## 2. Plan → `studio857/plans/YYYY-MM-DD.json`
+```json
+{"date":"YYYY-MM-DD","format":"reel|carousel","look":"drive","theme":"…",
+ "caption":"Back in town …","hashtags":["#80s","#retrowave","#citypop","#nightdrive","#filmphotography","#synthwave","#857studio"],
+ "shots":[{"prompt":"…","aspect":"9:16"}], "motion":"…", "slides":[…carousel.py slides…], "credits_quoted":0}
+```
+Prompts = SUBJECT + LOOK modifier + BASE from `prompts/templates.md`. Hashtags: 8–12, mix of big
+(#80s #retro) and niche (#citypop #nightdrive #cinestill800t).
+
+## 3. Generate (Higgsfield)
+- Carousel: 5–7 stills, `generate_image_batch`, aspect `3:4`.
+  Photo looks → `soul_cinematic` (quality 2k). `cel` → `nano_banana_2`.
+- Reel: 1 key still at `9:16` (same models), then `generate_video` with
+  `cinematic_studio_video_v2` (mode std, sound off, 5 s, the still as `start_image`) and the motion prompt.
+  If that model fails or looks wrong, `seedance_2_0` mode fast 720p.
+- Wait with `jobs_wait`; download results with curl into `studio857/out/YYYY-MM-DD/raw/`
+  (`out/` is git-ignored).
+
+## 4. Check before finishing (look at the files with Read)
+Reject and regenerate (within budget) any shot with: garbled text or signs, extra fingers / broken
+hands, faces turned to camera, modern cars or LED lights, obvious AI smearing, or a look that does not
+match STYLE.md. One regeneration per shot at most.
+
+## 5. Finish
+- Carousel: `python3 studio857/bin/carousel.py <plan-with-slides.json> studio857/out/DATE/final`
+  (cover slide gets kicker/title/sub, last slide gets `end`).
+- Reel: `studio857/bin/reel.sh <look> raw/clip.mp4 studio857/out/DATE/final/reel.mp4`
+  and also a cover frame: `studio857/bin/grade.sh <look> raw/key.png final/cover.jpg reel`.
+- Write `final/caption.txt`: caption line, blank line, hashtags, blank line, `Made with AI · 857`.
+- Re-read 2–3 final frames to confirm the grade.
+
+## 6. Deliver
+- Google Drive: find or create the folder `857 drafts`, then a subfolder `YYYY-MM-DD <format> <look>`;
+  upload every file in `final/` with `mcp__Google_Drive__create_file`
+  (`base64Content` = `sha256:<hex>:<absolute path>`, `disableConversionToGoogleType: true`).
+- Append a row to `studio857/log/posts.csv` (`status=draft`, `credits` = actual spend).
+- Commit the plan and the log line (not media) and push to the working branch.
+- Final message: format, look, theme, caption, credits spent, balance left, Drive folder link,
+  and anything rejected.
+
+## Weekly review (Mondays)
+Ask the human for (or read, if a stats connector is connected) 7-day views / likes / saves / shares of
+last week's posts, fill the `*_7d` columns, and write 3 lines into `studio857/log/insights.md`:
+what worked, what to stop, what to try. Adjust `ideas/themes.md` accordingly.
