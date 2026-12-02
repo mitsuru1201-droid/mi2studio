@@ -6,7 +6,8 @@ so all posts match even when the model drifts.
 
 ## BASE (every photo-real prompt)
 ```
-1980s night photograph, 35mm film still, vintage spherical lens wide open, soft round bokeh city lights,
+Tokyo, Japan, late 1980s Showa era, 1980s night photograph, 35mm film still, Japanese street details,
+any neon kanji signs out of focus and unreadable, vintage spherical lens wide open, soft round bokeh city lights,
 practical light sources only, faces not visible, cinematic, quiet and nostalgic, no text, no logos
 ```
 
@@ -14,7 +15,7 @@ practical light sources only, faces not visible, cinematic, quiet and nostalgic,
 - **drive**: `tungsten film under sodium street lights, teal shadows and warm amber lights, red halation around lights, wet asphalt reflections`
 - **miami**: `pink and cyan neon, art deco architecture, palm trees, warm humid night, soft pastel glow`
 - **fog**: `hazy night air, green-grey color cast, low contrast, smog over the skyline, single red tail light`
-- **cel**: (replace BASE) `1990s cel anime screenshot, hand-painted background art, clean black line art, flat colors with one shadow tone, indigo and violet night sky with soft clouds, city lights below as blue-white dots, VHS softness, no text`
+- **cel**: (replace BASE) `1990s Japanese cel anime screenshot, Tokyo setting, hand-painted background art, clean black line art, flat colors with one shadow tone, indigo and violet night sky with soft clouds, city lights below as blue-white dots, VHS softness, no text`
 
 ## Negative / avoid
 ```

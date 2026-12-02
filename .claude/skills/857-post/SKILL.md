@@ -53,7 +53,7 @@ match STYLE.md. One regeneration per shot at most.
   (cover slide gets kicker/title/sub, last slide gets `end`).
 - Reel: `studio857/bin/reel.sh <look> raw/clip.mp4 studio857/out/DATE/final/reel.mp4`
   and also a cover frame: `studio857/bin/grade.sh <look> raw/key.png final/cover.jpg reel`.
-- Write `final/caption.txt`: caption line, blank line, hashtags, blank line, `Made with AI · 857`.
+- Write `final/caption.txt`: English line, Japanese line, blank line, hashtags (add #citypop #シティポップ #昭和レトロ #東京 #tokyonight), blank line, `Made with AI · 857`. Japanese text goes only in the caption, never on the image (the slide fonts have no Japanese glyphs).
 - Re-read 2–3 final frames to confirm the grade.
 
 ## 6. Deliver

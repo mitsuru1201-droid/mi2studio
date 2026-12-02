@@ -4,6 +4,26 @@
 **What matters most:** the *atmosphere*: colour, lens, film stock and image texture. Subject and
 composition are free; the look is not.
 
+## 857 is Japanese
+The look comes from American retrowave accounts, but **857's world is Japan, 1984–1992**: late Showa
+into the bubble era, the city-pop years. Same texture and colour, Japanese places and objects.
+
+- **Places:** Shuto Expressway (首都高) ramps and junctions, Shinjuku / Shibuya side streets after rain,
+  Ginza neon, Roppongi crossing, Yokohama bay and the old Bay Bridge view, Shonan coast road (R134),
+  Enoshima, Odaiba before it was built (empty reclaimed land), Osaka Dotonbori canals, station platforms,
+  level crossings (踏切), shotengai arcades with their shutters down, rooftop beer gardens.
+- **Objects:** 80s Japanese sedans and coupés (boxy, pop-up headlights, no brand badges visible),
+  1980s motorbikes, taxis with roof lamps, vending machines (自販機), payphones (green and pink),
+  konbini glow, cassette Walkman, CRT TV, red lanterns (赤提灯), neon kanji signs **kept out of focus**,
+  train windows, tatami apartment window over the city.
+- **People:** back views, silhouettes, hands only — salaryman going home, a girl with a Walkman on a
+  platform, a rider on the Shuto.
+- **Words:** caption line in English + one short Japanese line, e.g. `Going back home … ／ 帰り道`.
+  Kanji in the *image* only as soft bokeh: AI-written Japanese text is usually wrong, so never make
+  readable signs the subject.
+- **Music (added in the app):** city pop, Japanese AOR, future funk, lo-fi city pop.
+- Show no real brand logos or real company names.
+
 ## The texture (identical in every post)
 - Lifted blacks (4–8 % IRE). No pure black anywhere.
 - Rolled-off whites (92–95 %). No clipped white; light sources glow instead.
