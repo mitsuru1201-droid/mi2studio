@@ -45,6 +45,11 @@ Prompts = SUBJECT + LOOK modifier + BASE from `prompts/templates.md`. Hashtags: 
     `end_image`**, motion that returns to the start (rain, flicker, slow sway).
     Then `FINISH=1 reel.sh <look> clip.mp4 reel.mp4 0.3`.
   Never use start = end for a vehicle: the model then keeps the vehicle parked.
+  H3 sometimes inserts a camera cut (e.g. interior → hood view). Find it with
+  `ffmpeg -i clip.mp4 -vf "select='gt(scene,0.15)',showinfo" -f null -` and trim to the longest
+  continuous part (≥ 10 s) before `reel.sh`.
+- Drive copy: the connector takes ≤ ~7 MB per file, so also encode `reel_small.mp4` at ~3.8 Mbit/s
+  for Drive; send the full-quality file to the user in the chat.
 - **Always grade AI output with `FINISH=1`** (light grade + texture). The full grade is for camera
   footage; on AI output that already has the look it crushes the image twice.
 - Wait with `jobs_wait`; download results with curl into `studio857/out/YYYY-MM-DD/raw/`
