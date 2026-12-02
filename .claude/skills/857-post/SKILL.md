@@ -36,10 +36,15 @@ Prompts = SUBJECT + LOOK modifier + BASE from `prompts/templates.md`. Hashtags: 
 - Carousel: 5–7 stills, `generate_image_batch`, aspect `3:4`.
   Photo looks → `soul_cinematic` (quality 2k). `cel` → `nano_banana_2`.
 - Reel (**15-second loop, MiniMax H3**): 1 key still at `9:16` (same models), then `generate_video` with
-  `minimax_h3` (duration 15, aspect 9:16, 2K) and the motion prompt, passing the key still as **both
-  `start_image` and `end_image`** so the clip returns to its first frame. Motion prompt must describe
-  movement that comes back to the start (lights passing, rain, neon flicker, slow sway), not a journey.
-  Then `FINISH=1 reel.sh <look> clip.mp4 reel.mp4 0.3` (a 0.3 s seam fade hides any last-frame jump).
+  `minimax_h3` (duration 15, aspect 9:16, 2K). Two kinds of loop:
+  - **Travelling shot** (default whenever there is a vehicle, a rider or a train: it must visibly MOVE):
+    key still as `start_image` only. Prompt constant forward motion for the whole shot ("driving forward
+    at a steady speed", road and lane markings flowing toward the viewer, street lamps passing one after
+    another). Then `FINISH=1 reel.sh <look> clip.mp4 reel.mp4 0.8` — the cross-fade joins end to start.
+  - **Still scene** (neon street, window view, vending machine): key still as **both `start_image` and
+    `end_image`**, motion that returns to the start (rain, flicker, slow sway).
+    Then `FINISH=1 reel.sh <look> clip.mp4 reel.mp4 0.3`.
+  Never use start = end for a vehicle: the model then keeps the vehicle parked.
 - **Always grade AI output with `FINISH=1`** (light grade + texture). The full grade is for camera
   footage; on AI output that already has the look it crushes the image twice.
 - Wait with `jobs_wait`; download results with curl into `studio857/out/YYYY-MM-DD/raw/`
