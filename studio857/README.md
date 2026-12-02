@@ -1,6 +1,6 @@
 # 857 studio — Instagram production kit
 
-Semi-automatic production of one Instagram post a day (a Reel **or** a carousel) in the
+On-request production of Instagram posts (a Reel **or** a carousel) in the
 **857 Midnight Mixtape** look. Claude makes the post; a human reviews and posts it.
 
 ```

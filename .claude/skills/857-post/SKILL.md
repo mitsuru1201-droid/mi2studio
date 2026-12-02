@@ -1,12 +1,12 @@
 ---
 name: 857-post
-description: Make today's 857 Instagram post (one Reel OR one carousel) in the 857 Midnight Mixtape look, from theme pick to graded files and a Google Drive draft folder. Use when asked to make an 857 post, reel or carousel, or when the daily 857 scheduled task fires.
+description: Make an 857 Instagram post on request (one Reel OR one carousel) in the 857 Midnight Mixtape look, from theme pick to graded files and a Google Drive draft folder. Use when asked to make an 857 post, reel or carousel.
 ---
 
-# 857 daily post
+# 857 post (on request)
 
 Everything lives in `studio857/`. Read `studio857/STYLE.md` and `studio857/prompts/templates.md` first.
-One post per day: a **Reel** or a **carousel**. The human reviews and posts it; never post yourself.
+Made only when the user asks, following their instructions for that post (theme, look, format). Fill in anything they leave open from this procedure. The user reviews and posts it; never post yourself.
 
 ## 0. Guard rails
 - Budget per post: **carousel ≤ 12 credits, reel ≤ 35 credits** (H3 15 s = 30). Quote with `estimate_*_cost` before
