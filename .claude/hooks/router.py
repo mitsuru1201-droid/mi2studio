@@ -36,7 +36,7 @@ if not hits:
 
 lines = [f"この依頼に合うスキル: {', '.join(hits)}。ユーザーはスキル名を指定しないので、該当するものを自分で Skill ツールで呼び出して使うこと。"]
 if "waviboy" in hits:
-    lines.append("ビジュアル制作なので、作る前に必ず waviboy スキルを使い taste/taste.md を読むこと。")
+    lines.append("ビジュアル制作なので、作る前に必ず waviboy スキルを使い waviboy/waviboy.md を読むこと。")
 if "menu" in hits:
     lines.append("一覧を求められているので menu スキルで MENU.md を表示すること。")
 print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": "\n".join(lines)}}, ensure_ascii=False))
