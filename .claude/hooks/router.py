@@ -29,14 +29,14 @@ RULES = [
 VISUAL = r"HP|ホームページ|LP|ランディング|サイト|キービジュアル|バナー|サムネ|動画|映像|画像|写真|プロンプト|生成|Higgsfield|カルーセル|リール|デザイン|配色|書体|フォント|ルック|857|ロゴ|ポスター|チラシ"
 
 hits = [name for name, pat in RULES if re.search(pat, prompt, re.I)]
-if re.search(VISUAL, prompt, re.I) and "taste" not in hits:
-    hits.insert(0, "taste")
+if re.search(VISUAL, prompt, re.I) and "waviboy" not in hits:
+    hits.insert(0, "waviboy")
 if not hits:
     sys.exit(0)
 
 lines = [f"この依頼に合うスキル: {', '.join(hits)}。ユーザーはスキル名を指定しないので、該当するものを自分で Skill ツールで呼び出して使うこと。"]
-if "taste" in hits:
-    lines.append("ビジュアル制作なので、作る前に必ず taste スキルを使い taste/taste.md を読むこと。")
+if "waviboy" in hits:
+    lines.append("ビジュアル制作なので、作る前に必ず waviboy スキルを使い taste/taste.md を読むこと。")
 if "menu" in hits:
     lines.append("一覧を求められているので menu スキルで MENU.md を表示すること。")
 print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": "\n".join(lines)}}, ensure_ascii=False))
