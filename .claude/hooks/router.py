@@ -11,6 +11,7 @@ except Exception:
 # (スキル名, 反応する言葉)
 RULES = [
     ("menu",         r"メニュー|何ができ|なにができ|コマンド一覧|使い方|どのテイスト|テイスト一覧"),
+    ("waviboy-drama", r"ドラマ|絵コンテ|カット割"),
     ("857-post",     r"857"),
     ("ig-reel",      r"リール|台本|フック|ナレーション|reel"),
     ("ig-carousel",  r"カルーセル|スライド投稿|スワイプ"),
@@ -39,7 +40,7 @@ RULES = [
     ("cro",                  r"問い合わせが来ない|成約率|コンバージョン"),
     ("ads",                  r"広告を出|広告運用|広告予算"),
 ]
-VISUAL = r"HP|ホームページ|LP|ランディング|サイト|キービジュアル|バナー|サムネ|動画|映像|画像|写真|プロンプト|生成|Higgsfield|カルーセル|リール|デザイン|配色|書体|フォント|ルック|857|ロゴ|ポスター|チラシ"
+VISUAL = r"ドラマ|HP|ホームページ|LP|ランディング|サイト|キービジュアル|バナー|サムネ|動画|映像|画像|写真|プロンプト|生成|Higgsfield|カルーセル|リール|デザイン|配色|書体|フォント|ルック|857|ロゴ|ポスター|チラシ"
 
 hits = [name for name, pat in RULES if re.search(pat, prompt, re.I)]
 if re.search(VISUAL, prompt, re.I) and "waviboy" not in hits:
