@@ -25,6 +25,7 @@ RULES = [
     ("ig-comment",   r"コメントしたい|コメントを作|コメント回り"),
     ("ig-dm",        r"DM|ＤＭ|営業メッセージ|追いメッセージ"),
     ("ig-human",     r"AIっぽ|ＡＩっぽ|人間っぽ|ChatGPTっぽ"),
+    ("video-shotcraft",      r"紹介動画|宣伝動画|プロモ|PV|モーション|文字アニメ|画面の動き|効果音|shotcraft"),
     ("product-marketing",    r"事業ファイル|ポジショニング|ターゲット顧客"),
     ("prospecting",          r"営業先|営業リスト|見込み客|新規開拓"),
     ("cold-email",           r"営業文|営業メール|新規の営業|コールドメール"),
