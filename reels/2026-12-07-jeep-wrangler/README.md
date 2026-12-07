@@ -43,3 +43,12 @@
 | 5.0–5.4 | transition/tear-streak-transitions（A glitch-displace） | 16本の横の帯がずれて震える中で、ホイール→横の映像へ切り替え（ノイズの音付き） |
 - v2 の WRANGLER の叩きつけ、光の筋、回る輪、横から叩き込む切り替えは外した（同じ役目の演出が重なるため）
 - 書き出し：`out/jeep-reel-v3.mp4`
+
+## Waviboy 版（2026-12-07、`src/WaviboyCut.tsx`、コンポジション `JeepWaviboy`）
+v3 と同じ素材を、waviboy/waviboy.md のルールだけで組み直した比較用。
+- 全編 2.39:1 の横長の窓。露出を落とした冷たい青。暖色はテールランプの赤だけ
+- 揺れ・フラッシュ・文字アニメなし。スロー（0.5〜0.7倍）と、拍に合わせた素の切り替え5カット
+- ハレーション（明るい所が赤くにじむ）、霞、粒子、フィルムのわずかな揺れ
+- 字幕は明朝（Noto Serif JP）の小さな2段。大きく出す文字は最後の価格だけ
+- BGM：g-eazy-nba-type（6秒目から）。静かに始まり、9秒目のテールランプで拍が入る
+- 書き出し：`npx remotion render src/index.ts JeepWaviboy out/jeep-reel-waviboy.mp4 ...`
