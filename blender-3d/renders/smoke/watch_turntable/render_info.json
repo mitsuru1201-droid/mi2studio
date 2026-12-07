@@ -1,0 +1,14 @@
+{
+  "shot": "watch_turntable",
+  "mp4": "renders/smoke/watch_turntable/watch_turntable.mp4",
+  "sheet": "renders/smoke/watch_turntable/watch_turntable_sheet.png",
+  "frames": 72,
+  "fps": 24,
+  "preview": true,
+  "motion": null,
+  "actions_in_asset": [],
+  "cameras": [
+    "push_in"
+  ],
+  "seconds": 40.6
+}

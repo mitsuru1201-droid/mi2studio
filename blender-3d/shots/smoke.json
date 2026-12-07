@@ -1,0 +1,23 @@
+{
+  "_note": "Pipeline self-check with stand-in assets (pipeline/build_smoke_assets.py). Run with --preview.",
+  "defaults": { "fps": 24, "duration_sec": 3, "resolution": [1080, 1920], "render": { "samples": 16 } },
+  "shots": [
+    { "name": "person_walk_follow", "asset": { "path": "assets/_smoke/mannequin.glb", "target_size": 1.7 },
+      "motion": "walk", "lighting": "studio_soft", "background": { "type": "studio_cyc" },
+      "camera": { "move": "orbit", "azimuth": -40, "orbit_deg": 60, "lens": 50, "focus": "face" } },
+    { "name": "person_dance_pushin", "asset": { "path": "assets/_smoke/mannequin.glb", "target_size": 1.7 },
+      "motion": "dance", "lighting": "night_neon", "background": { "type": "night_floor" },
+      "camera": { "move": "push_in", "azimuth": 15, "lens": 35, "from": 1.6, "to": 1.0 } },
+    { "name": "car_3cut", "resolution": [1920, 1080], "duration_sec": 4,
+      "asset": { "path": "assets/_smoke/car_proxy.glb", "target_size": 4.5, "axis": "length" },
+      "lighting": "showroom", "background": { "type": "studio_cyc", "color": [0.9, 0.9, 0.9] },
+      "cameras": [
+        { "move": "push_in", "azimuth": -25, "lens": 85, "height": 0.05, "from": 0.9, "to": 0.55 },
+        { "move": "static", "azimuth": -40, "lens": 35, "height": 0.2 },
+        { "move": "orbit", "azimuth": 40, "orbit_deg": 100, "lens": 35, "height": 0.12 } ] },
+    { "name": "watch_turntable", "resolution": [1080, 1080],
+      "asset": { "path": "assets/_smoke/watch_proxy.glb", "target_size": 0.1, "axis": "max" },
+      "turntable_deg": 90, "lighting": "product_hard", "background": { "type": "studio_cyc", "color": [0.05, 0.05, 0.06] },
+      "camera": { "move": "push_in", "azimuth": 0, "height": 0.9, "lens": 100, "from": 1.3, "to": 0.9 } }
+  ]
+}

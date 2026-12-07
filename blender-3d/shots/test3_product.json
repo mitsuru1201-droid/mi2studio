@@ -1,0 +1,17 @@
+{
+  "_note": "テスト3 商品再現（時計 or 服）。複数アングルの実物写真 → Rodin（最大5枚）でGLB化し assets/product/ へ。ロゴ・文字盤の文字は実物写真から作ったテクスチャで、生成で作らない。ライティング2種、各10秒。服の場合は target_size を着丈に、lighting を product_tent 中心に。",
+  "defaults": {
+    "asset": { "path": "assets/product/watch.glb", "target_size": 0.045, "axis": "max" },
+    "fps": 24, "duration_sec": 10, "resolution": [1080, 1080],
+    "render": { "samples": 128 },
+    "turntable_deg": 120
+  },
+  "shots": [
+    { "name": "light1_hard_dark", "lighting": "product_hard",
+      "background": { "type": "studio_cyc", "color": [0.04, 0.04, 0.05] },
+      "camera": { "move": "push_in", "azimuth": 0, "height": 0.8, "lens": 100, "from": 1.3, "to": 0.75, "dof": 4 } },
+    { "name": "light2_tent_white", "lighting": "product_tent",
+      "background": { "type": "studio_cyc", "color": [0.92, 0.92, 0.92] },
+      "camera": { "move": "orbit", "azimuth": -30, "orbit_deg": 60, "height": 0.45, "lens": 100 } }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "shot": "person_dance_pushin",
+  "mp4": "renders/smoke/person_dance_pushin/person_dance_pushin.mp4",
+  "sheet": "renders/smoke/person_dance_pushin/person_dance_pushin_sheet.png",
+  "frames": 72,
+  "fps": 24,
+  "preview": true,
+  "motion": "dance",
+  "actions_in_asset": [
+    "dance",
+    "walk"
+  ],
+  "cameras": [
+    "push_in"
+  ],
+  "seconds": 70.0
+}

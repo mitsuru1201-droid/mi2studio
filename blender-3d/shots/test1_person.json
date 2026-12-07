@@ -1,0 +1,22 @@
+{
+  "_note": "テスト1 人物の固定。assets/person/ に Tripo/Meshy の自動リグ済みGLB（walk・dance のモーション入り）を置く。モーション名は --list-actions で確認して motion に書く。各10秒。",
+  "defaults": {
+    "asset": { "path": "assets/person/character_rigged.glb", "target_size": 1.65 },
+    "fps": 24, "duration_sec": 10, "resolution": [1080, 1920],
+    "render": { "samples": 64 }
+  },
+  "shots": [
+    { "name": "walk_camA_orbit", "motion": "walk", "lighting": "studio_soft",
+      "background": { "type": "studio_cyc" },
+      "camera": { "move": "orbit", "azimuth": -45, "orbit_deg": 90, "lens": 50, "focus": "face" } },
+    { "name": "walk_camB_closeup", "motion": "walk", "lighting": "studio_soft",
+      "background": { "type": "studio_cyc" },
+      "camera": { "move": "push_in", "azimuth": 10, "lens": 85, "focus": "face", "from": 1.0, "to": 0.45 } },
+    { "name": "dance_camA_orbit", "motion": "dance", "lighting": "night_neon",
+      "background": { "type": "night_floor" },
+      "camera": { "move": "orbit", "azimuth": -45, "orbit_deg": 90, "lens": 50, "focus": "face" } },
+    { "name": "dance_camB_low", "motion": "dance", "lighting": "night_neon",
+      "background": { "type": "night_floor" },
+      "camera": { "move": "crane_up", "azimuth": 20, "lens": 28, "from_h": -0.05, "to_h": 0.35 } }
+  ]
+}

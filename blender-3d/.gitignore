@@ -1,0 +1,6 @@
+# 連番フレームと作業用 .blend は再生成できるので入れない（mp4 と _sheet.png は残す）
+renders/**/frames/
+renders/**/*.blend
+*.blend1
+# APIキー類
+.env

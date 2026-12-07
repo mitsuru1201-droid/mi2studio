@@ -1,0 +1,17 @@
+{
+  "shot": "person_walk_follow",
+  "mp4": "renders/smoke/person_walk_follow/person_walk_follow.mp4",
+  "sheet": "renders/smoke/person_walk_follow/person_walk_follow_sheet.png",
+  "frames": 72,
+  "fps": 24,
+  "preview": true,
+  "motion": "walk",
+  "actions_in_asset": [
+    "dance",
+    "walk"
+  ],
+  "cameras": [
+    "orbit"
+  ],
+  "seconds": 78.3
+}

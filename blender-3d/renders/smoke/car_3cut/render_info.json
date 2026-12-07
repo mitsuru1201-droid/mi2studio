@@ -1,0 +1,16 @@
+{
+  "shot": "car_3cut",
+  "mp4": "renders/smoke/car_3cut/car_3cut.mp4",
+  "sheet": "renders/smoke/car_3cut/car_3cut_sheet.png",
+  "frames": 96,
+  "fps": 24,
+  "preview": true,
+  "motion": null,
+  "actions_in_asset": [],
+  "cameras": [
+    "push_in",
+    "static",
+    "orbit"
+  ],
+  "seconds": 107.1
+}
