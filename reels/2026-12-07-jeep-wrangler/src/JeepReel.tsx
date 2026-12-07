@@ -18,6 +18,7 @@ import '@fontsource/noto-sans-jp/700.css';
 import {EASE, Grain, Vignette, ramp} from './lib/Polish';
 import {FlashCut} from './lib/FlashCut';
 import {DigitRoll} from './lib/DigitRoll';
+import {KText, Ring, SlamWord, SpeedLines, SpreadWord, Streak, WhipIn} from './Fx';
 
 // ── 基本 ─────────────────────────────────────────────
 export const W = 1080;
@@ -470,16 +471,16 @@ export const JeepReel: React.FC = () => {
         <Detail src="wheel.jpg" fx={0.5} fy={0.42} from={1.08} to={1.3} len={27} />
       </Sequence>
       <Sequence from={cuts.side1} durationInFrames={len(cuts.side1, cuts.side2)}>
-        <AbsoluteFill style={{background: INK}}>
+        <WhipIn dir={1}>
           <Clip src="walk1.mp4" from={0.2} rate={1.75} scale={1.12} fx={0.5} fy={0.5} len={56} />
           <CoolGrade />
-        </AbsoluteFill>
+        </WhipIn>
       </Sequence>
       <Sequence from={cuts.side2} durationInFrames={len(cuts.side2, cuts.side2slow)}>
-        <AbsoluteFill style={{background: INK}}>
+        <WhipIn dir={-1}>
           <Clip src="walk2.mp4" from={2.0} rate={3} scale={1.08} fx={0.5} fy={0.5} len={28} drift={0.02} />
           <CoolGrade />
-        </AbsoluteFill>
+        </WhipIn>
       </Sequence>
       <Sequence from={cuts.side2slow} durationInFrames={len(cuts.side2slow, cuts.rear)}>
         <AbsoluteFill style={{background: INK}}>
@@ -498,6 +499,65 @@ export const JeepReel: React.FC = () => {
       </Sequence>
       <Sequence from={cuts.end}>
         <EndCard />
+      </Sequence>
+
+      {/* ── v2：文字と演出（窓の中。黒帯より下の層） ── */}
+      <Sequence from={cuts.reveal} durationInFrames={len(cuts.reveal, cuts.head)}>
+        <SlamWord word="WRANGLER" y={300} size={176} len={len(cuts.reveal, cuts.head)} />
+      </Sequence>
+      <Sequence from={cuts.head} durationInFrames={len(cuts.head, cuts.badge)}>
+        <Streak y={905} cx={690} />
+        <KText
+          x={72}
+          y={1400}
+          len={len(cuts.head, cuts.badge)}
+          lines={[
+            {text: 'ROUND HEADLIGHTS', size: 28, weight: 500, tracking: '0.3em', color: 'rgba(240,245,252,0.65)'},
+            {text: '丸目のヘッドライト', size: 60, font: 'jp'},
+          ]}
+        />
+      </Sequence>
+      <Sequence from={cuts.badge} durationInFrames={len(cuts.badge, cuts.wheel)}>
+        <SpreadWord word="SAHARA" sub="GRADE" y={330} len={len(cuts.badge, cuts.wheel)} />
+      </Sequence>
+      <Sequence from={cuts.wheel} durationInFrames={len(cuts.wheel, cuts.side1)}>
+        <Ring cx={585} cy={1375} r={225} />
+        <KText
+          x={72}
+          y={320}
+          len={len(cuts.wheel, cuts.side1)}
+          lines={[
+            {text: '4WD', size: 170},
+            {text: '四輪駆動', size: 40, font: 'jp', tracking: '0.3em', color: 'rgba(240,245,252,0.75)'},
+          ]}
+        />
+      </Sequence>
+      <Sequence from={cuts.side2} durationInFrames={len(cuts.side2, cuts.side2slow)}>
+        <SpeedLines len={len(cuts.side2, cuts.side2slow)} />
+      </Sequence>
+      <Sequence from={cuts.side2slow + 2} durationInFrames={len(cuts.side2slow, cuts.rear) - 2}>
+        <KText
+          x={72}
+          y={1330}
+          len={len(cuts.side2slow, cuts.rear) - 2}
+          lines={[
+            {text: 'UNLIMITED', size: 96},
+            {text: '4ドア・5人乗り', size: 48, font: 'jp'},
+          ]}
+        />
+      </Sequence>
+      <Sequence from={cuts.rear} durationInFrames={len(cuts.rear, cuts.tail)}>
+        <KText
+          x={1008}
+          y={330}
+          align="right"
+          len={len(cuts.rear, cuts.tail)}
+          lines={[
+            {text: 'SKY ONE-TOUCH', size: 64},
+            {text: 'POWER TOP', size: 64},
+            {text: 'ボタンひとつで開く屋根', size: 36, font: 'jp', weight: 500, color: 'rgba(240,245,252,0.8)'},
+          ]}
+        />
       </Sequence>
 
       {/* 光のフラッシュ：ドロップ、2回目の衝撃、最後のカードの3回だけ */}
