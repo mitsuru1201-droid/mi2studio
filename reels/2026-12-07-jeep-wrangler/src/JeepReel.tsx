@@ -18,7 +18,8 @@ import '@fontsource/noto-sans-jp/700.css';
 import {EASE, Grain, Vignette, ramp} from './lib/Polish';
 import {FlashCut} from './lib/FlashCut';
 import {DigitRoll} from './lib/DigitRoll';
-import {KText, Ring, SlamWord, SpeedLines, SpreadWord, Streak, WhipIn} from './Fx';
+import {KText, SpeedLines, SpreadWord} from './Fx';
+import {ScanBracket, TearStrips, TextMaskIntro} from './Shotcraft';
 
 // ── 基本 ─────────────────────────────────────────────
 export const W = 1080;
@@ -453,7 +454,7 @@ export const JeepReel: React.FC = () => {
   return (
     <AbsoluteFill style={{background: INK}}>
       <Sequence durationInFrames={45}>
-        <Intro />
+        <TextMaskIntro />
       </Sequence>
       <Sequence from={cuts.reveal} durationInFrames={len(cuts.reveal, cuts.head)}>
         <Reveal len={len(cuts.reveal, cuts.head)} />
@@ -471,16 +472,36 @@ export const JeepReel: React.FC = () => {
         <Detail src="wheel.jpg" fx={0.5} fy={0.42} from={1.08} to={1.3} len={27} />
       </Sequence>
       <Sequence from={cuts.side1} durationInFrames={len(cuts.side1, cuts.side2)}>
-        <WhipIn dir={1}>
+        <AbsoluteFill style={{background: INK}}>
           <Clip src="walk1.mp4" from={0.2} rate={1.75} scale={1.12} fx={0.5} fy={0.5} len={56} />
           <CoolGrade />
-        </WhipIn>
+        </AbsoluteFill>
+      </Sequence>
+      {/* tear-streak：ホイール → 横の映像。帯がずれて震える中で 156f に切り替える */}
+      <Sequence from={cuts.side1 - 6} durationInFrames={13}>
+        <TearStrips
+          cutAt={6}
+          dur={13}
+          a={
+            <Sequence from={-(cuts.side1 - 6 - cuts.wheel)}>
+              <Detail src="wheel.jpg" fx={0.5} fy={0.42} from={1.08} to={1.3} len={27} />
+            </Sequence>
+          }
+          b={
+            <Sequence from={6}>
+              <AbsoluteFill style={{background: INK}}>
+                <Clip src="walk1.mp4" from={0.2} rate={1.75} scale={1.12} fx={0.5} fy={0.5} len={56} />
+                <CoolGrade />
+              </AbsoluteFill>
+            </Sequence>
+          }
+        />
       </Sequence>
       <Sequence from={cuts.side2} durationInFrames={len(cuts.side2, cuts.side2slow)}>
-        <WhipIn dir={-1}>
+        <AbsoluteFill style={{background: INK}}>
           <Clip src="walk2.mp4" from={2.0} rate={3} scale={1.08} fx={0.5} fy={0.5} len={28} drift={0.02} />
           <CoolGrade />
-        </WhipIn>
+        </AbsoluteFill>
       </Sequence>
       <Sequence from={cuts.side2slow} durationInFrames={len(cuts.side2slow, cuts.rear)}>
         <AbsoluteFill style={{background: INK}}>
@@ -502,11 +523,8 @@ export const JeepReel: React.FC = () => {
       </Sequence>
 
       {/* ── v2：文字と演出（窓の中。黒帯より下の層） ── */}
-      <Sequence from={cuts.reveal} durationInFrames={len(cuts.reveal, cuts.head)}>
-        <SlamWord word="WRANGLER" y={300} size={176} len={len(cuts.reveal, cuts.head)} />
-      </Sequence>
       <Sequence from={cuts.head} durationInFrames={len(cuts.head, cuts.badge)}>
-        <Streak y={905} cx={690} />
+        <ScanBracket x={500} y={720} w={380} h={360} len={len(cuts.head, cuts.badge)} />
         <KText
           x={72}
           y={1400}
@@ -521,7 +539,7 @@ export const JeepReel: React.FC = () => {
         <SpreadWord word="SAHARA" sub="GRADE" y={330} len={len(cuts.badge, cuts.wheel)} />
       </Sequence>
       <Sequence from={cuts.wheel} durationInFrames={len(cuts.wheel, cuts.side1)}>
-        <Ring cx={585} cy={1375} r={225} />
+        <ScanBracket x={345} y={1135} w={480} h={480} len={len(cuts.wheel, cuts.side1)} />
         <KText
           x={72}
           y={320}
@@ -590,11 +608,14 @@ export const JeepReel: React.FC = () => {
       <Sequence from={cuts.reveal} durationInFrames={36}>
         <Audio src={staticFile('audio/impact.wav')} volume={1} />
       </Sequence>
-      {[cuts.side1, cuts.side2, cuts.rear].map((f) => (
+      {[cuts.side2, cuts.rear].map((f) => (
         <Sequence key={f} from={f - 12} durationInFrames={18}>
           <Audio src={staticFile('audio/whoosh.wav')} volume={0.28} />
         </Sequence>
       ))}
+      <Sequence from={cuts.side1 - 7} durationInFrames={14}>
+        <Audio src={staticFile('audio/glitch.wav')} volume={0.5} />
+      </Sequence>
       <Sequence from={cuts.tail + 2} durationInFrames={18}>
         <Audio src={staticFile('audio/whoosh.wav')} volume={0.55} />
       </Sequence>

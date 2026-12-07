@@ -33,3 +33,13 @@
 | 8.9 | SKY ONE-TOUCH POWER TOP ボタンひとつで開く屋根 | — |
 - 書き出し：`out/jeep-reel-v2.mp4`
 - 本人の依頼で文字を増やしたため、waviboy の「大きく出す文字は1か所だけ」からは外れる（WRANGLER と 4WD も大きい）
+
+## v3（2026-12-07）：video-shotcraft のレシピで作り直し（`src/Shotcraft.tsx`）
+| 秒 | レシピ | 中身 |
+|---|---|---|
+| 0–1.5 | opening/text-as-mask | 「WRANGLER」（Anton）の文字の形の窓から車が見え、息を吸うように縮んでから L の縦画を中心に46倍へ膨らみ、ドロップで正面が全画面になる |
+| 2.4–3.4 | effects/scan-bracket-sweep | ヘッドライトに四隅の括弧が落ち、光の線が3往復する |
+| 4.3–5.2 | effects/scan-bracket-sweep | ホイールに同じ括弧と光の線 |
+| 5.0–5.4 | transition/tear-streak-transitions（A glitch-displace） | 16本の横の帯がずれて震える中で、ホイール→横の映像へ切り替え（ノイズの音付き） |
+- v2 の WRANGLER の叩きつけ、光の筋、回る輪、横から叩き込む切り替えは外した（同じ役目の演出が重なるため）
+- 書き出し：`out/jeep-reel-v3.mp4`

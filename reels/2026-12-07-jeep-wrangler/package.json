@@ -8,6 +8,7 @@
     "still": "remotion still src/index.ts JeepReel"
   },
   "dependencies": {
+    "@fontsource/anton": "^5.3.1",
     "@fontsource/noto-sans-jp": "5.3.2",
     "@fontsource/oswald": "5.3.1",
     "@remotion/cli": "4.0.484",
