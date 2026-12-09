@@ -1,0 +1,89 @@
+{
+ "week_start": "2026-12-14",
+ "items": [
+  {
+   "n": 1,
+   "date": "2026-12-14",
+   "dow": "月",
+   "time": "12:10",
+   "title": "「撮る時間がない」店ほど、“使っている瞬間”を撮る",
+   "script": "scripts/day1_2026-12-14.md",
+   "video": "sample.mp4",
+   "status": "未承認",
+   "approved_at": null,
+   "posted_at": null
+  },
+  {
+   "n": 2,
+   "date": "2026-12-15",
+   "dow": "火",
+   "time": "12:10",
+   "title": "15秒に収めるために、大事な所を切っていませんか",
+   "script": "scripts/day2_2026-12-15.md",
+   "video": null,
+   "status": "未承認",
+   "approved_at": null,
+   "posted_at": null
+  },
+  {
+   "n": 3,
+   "date": "2026-12-16",
+   "dow": "水",
+   "time": "12:10",
+   "title": "アカウント1つに全部詰め込むのを、やめてみる",
+   "script": "scripts/day3_2026-12-16.md",
+   "video": null,
+   "status": "未承認",
+   "approved_at": null,
+   "posted_at": null
+  },
+  {
+   "n": 4,
+   "date": "2026-12-17",
+   "dow": "木",
+   "time": "12:10",
+   "title": "閉店後からでも始められる、AI動画の3工程",
+   "script": "scripts/day4_2026-12-17.md",
+   "video": null,
+   "status": "未承認",
+   "approved_at": null,
+   "posted_at": null
+  },
+  {
+   "n": 5,
+   "date": "2026-12-18",
+   "dow": "金",
+   "time": "12:10",
+   "title": "1本の動画の裏側：一番時間をかけているのは「山場」",
+   "script": "scripts/day5_2026-12-18.md",
+   "video": null,
+   "status": "未承認",
+   "approved_at": null,
+   "posted_at": null
+  },
+  {
+   "n": 6,
+   "date": "2026-12-19",
+   "dow": "土",
+   "time": "10:10",
+   "title": "自社IPの運用で、実際に出た数字",
+   "script": "scripts/day6_2026-12-19.md",
+   "video": null,
+   "status": "要記入",
+   "approved_at": null,
+   "posted_at": null
+  },
+  {
+   "n": 7,
+   "date": "2026-12-20",
+   "dow": "日",
+   "time": "19:10",
+   "title": "冒頭3秒は「型」より「使っている場面」の予告で決める",
+   "script": "scripts/day7_2026-12-20.md",
+   "video": null,
+   "status": "未承認",
+   "approved_at": null,
+   "posted_at": null
+  }
+ ]
+}
