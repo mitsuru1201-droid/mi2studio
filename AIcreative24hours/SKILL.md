@@ -33,12 +33,15 @@ description: 週間アニメーション動画スキル。ニッチを1つ受け
    - フック＋本文＋締めで150〜250字。CTAは別に1行。
    - 根拠のない断定・誇大な収益表現は書かない。数字は出典つき、実測値が無いものは `【】` で空けて `status: 要記入`。
 4. **台本ファイルとカレンダー（c）**：`python3 -I tools/make_week.py content/week_<日付>.json` → `scripts/dayN_*.md`（文節区切りは自動）、`calendar.md`、`queue.json`/`queue.md`。
-5. **サンプル1本の描画（d）**：1本目だけ。
-   - 字幕の文節を `/` で区切った行を `hf/day1_lines.json` に書く
-   - `python3 -I tools/ja_tts.py <行JSON> hf/assets/voice` でナレーション（Kokoro-82M／声 jf_alpha）
-   - `python3 tools/build_day1.py` で `hf/index.html` を生成 → HyperFrames の `check` → `snapshot` で目視（豆腐・はみ出し）→ `render --quality delivery -o ../sample.mp4`
+5. **サンプル1本の描画（d）**：1本目だけ。品質の基準は「実写風の使用場面＋派手なテロップ・トランジション＋人の声」。線画アイコンだけの画面や機械音声はプロ感が出ないので使わない。
+   - **ナレーション**：Fish Audio（MCP `text_to_speech`）model `s3-pro`、`language: ja`、声「信ボイスver1.0」（`92c556e1a13e4ac7add3d1a8665c3cb8`）、速度 1.08。1文ずつ生成して `hf/assets/voice/vNN.mp3` に置く（無料枠は1回500バイトまで）
+   - **映像**：場面ごとに Higgsfield `gpt_image_2_6`（9:16・2k・高品質、857ルック＝ティールの影＋アンバーのハイライト）で静止画 → MiniMax H3（5秒・9:16）で動きをつける。`ffmpeg` で 1080×1920・30fps・無音に整えて `hf/assets/clips/` へ
+   - **字幕**：`ffmpeg -af silencedetect=noise=-38dB:d=0.12` で声の間を取り、意味の切れ目で手で区切る（1枚11字以内、単語の途中で切らない）。`tools/build_day1.py` の `CAPS` に書く
+   - **効果音**：`ffmpeg` の lavfi で自作（ウーシュ／インパクト／ティック／シャッター／チャイム）。音楽は入れない
+   - `python3 tools/build_day1.py` で `hf/index.html` を生成 → HyperFrames の `check`（ok: true）→ `snapshot` で目視（豆腐・はみ出し・重なり）→ `render --quality delivery -o ../sample.mp4`
    - `ffprobe` で 1080×1920・音声トラックありを確認
    - 残り6本は描画しない（台本＋画面指示＋素材指定まで）
+   - Fish Audio・Higgsfield が使えない環境では、`tools/ja_tts.py`（ローカル Kokoro）か無音＋字幕版に落とし、その旨を報告する
 6. **承認キュー（e）**：`queue.md` を提示して終わる。
 
 ## 承認のルール（必ず守る）
@@ -50,7 +53,7 @@ description: 週間アニメーション動画スキル。ニッチを1つ受け
 
 ## 素材と表現のルール
 
-- 写すのは制作の手順と型だけ。他人の映像素材・音楽・声・看板スタイル・ツールのロゴや画面は使わない（図形・線画・文字で描く）。
+- 写すのは制作の手順と型だけ。他人の映像素材・音楽・声・看板スタイル・ツールのロゴや画面は使わない（映像は自前で生成したカットと、HTMLのテロップ・図形で作る）。
 - 音楽はプリセットに含めない。
 - 出力は 1080×1920、MP4。文字とアイコンはセーフゾーン（x 120〜780 / y 288〜1248）内。字幕は1枚11字以内、Noto Sans JP。
 - 事業者向けでは自社のキャラクター作品の固有名を出さず「自社IP」と表記する。
