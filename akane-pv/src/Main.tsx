@@ -18,11 +18,11 @@ import {Grain, Vignette} from './lib/Polish';
 // ───────── 本編のカット表 ─────────
 export const MAIN_SHOTS: Shot[] = [
   // 空
-  {c: 1, b: 0, e: 4, s: 2.25, r: 0.95, p: [1.0, 1.16]},
+  {c: 1, b: 0, e: 4, s: 2.5, r: 0.8, p: [1.0, 1.22]},
   {c: 2, b: 4, e: 7, s: 0, r: 1.0, t: 'roll'},
   {c: 2, b: 7, e: 10, s: 0.7, r: 0.5, t: 'zoom', flip: true, p: [1.05, 1.3]},
   // 海
-  {c: 3, b: 10, e: 13, s: 0.6, r: 1.3, t: 'zoom'},
+  {c: 3, b: 10, e: 13, s: 0.0, r: 1.2, t: 'zoom'},
   {c: 3, b: 13, e: 15, s: 2.6, r: 1.2, t: 'cut'},
   {c: 4, b: 15, e: 18, s: 0.4, r: 1.3, t: 'whipL'},
   {c: 4, b: 18, e: 20, s: 2.6, r: 1.2, t: 'zoom'},
@@ -55,7 +55,7 @@ export const MAIN_SHOTS: Shot[] = [
   {c: 19, b: 72, e: 74, s: 0, r: 1.5, t: 'zoom'},
   {c: 19, b: 74, e: 75, s: 3.2, r: 1.0, t: 'flash'},
   {c: 20, b: 75, e: 77, s: 2.1, r: 1.0, t: 'whipL'},
-  {c: 15, b: 77, e: 78, s: 0, r: 1.6, t: 'zoom'},
+  {c: 18, b: 77, e: 78, s: 2.6, r: 1.4, t: 'zoom'},
   {c: 14, b: 78, e: 79, s: 2.4, r: 1.3, t: 'rollR'},
   {c: 4, b: 79, e: 80, s: 3.0, r: 1.0, t: 'whipU'},
   {c: 7, b: 80, e: 81, s: 1.4, r: 1.0, t: 'whipR'},
@@ -137,9 +137,9 @@ export const MainVideo: React.FC<{bgm: boolean}> = ({bgm}) => (
     <Word b={24} e={31}><Slam text="宇宙も。" len={bf(31) - bf(24)} size={280} exit="R" /></Word>
     <Scrim b={39} e={46} />
     <Word b={39} e={46}><Slam text="車も。" len={bf(46) - bf(39)} size={300} exit="L" /></Word>
-    <Scrim b={64} e={76} />
-    <Word b={64} e={76}><Slam text="ぜんぶ、" len={bf(76) - bf(64)} size={210} y={0.36} exit="L" accentLast={false} /></Word>
-    <Word b={65} e={76}><Slam text="映像にできる。" len={bf(76) - bf(65)} size={190} y={0.63} exit="R" stagger={2} /></Word>
+    <Scrim b={64} e={72} />
+    <Word b={64} e={72}><Slam text="ぜんぶ、" len={bf(72) - bf(64)} size={210} y={0.36} exit="L" accentLast={false} /></Word>
+    <Word b={65} e={72}><Slam text="映像にできる。" len={bf(72) - bf(65)} size={190} y={0.63} exit="R" stagger={2} /></Word>
     <Sequence from={bf(84)} durationInFrames={bf(90.5) - bf(84)} layout="none">
       <AbsoluteFill style={{background: 'rgba(5,6,8,0.5)'}} />
     </Sequence>
@@ -157,10 +157,10 @@ export const MainVideo: React.FC<{bgm: boolean}> = ({bgm}) => (
 // ───────── 縦版（9:16・約30秒）：本編の見せ場だけを再編集 ─────────
 // 音楽：本編と同じ曲の拍 0–32 → 切れ目を含む 4 拍 → 2 回目のドロップ以降（拍 36 から）
 export const VERT_SHOTS: Shot[] = [
-  {c: 1, b: 0, e: 4, s: 2.25, r: 0.95, p: [1.0, 1.16], x: 0.5},
+  {c: 1, b: 0, e: 4, s: 2.5, r: 0.8, p: [1.0, 1.22], x: 0.5},
   {c: 2, b: 4, e: 6, s: 0, r: 1.4, t: 'roll', x: 0.55},
   {c: 2, b: 6, e: 8, s: 0.7, r: 0.6, t: 'zoom', x: 0.5, flip: true, p: [1.05, 1.3]},
-  {c: 3, b: 8, e: 10, s: 1.4, r: 1.4, t: 'zoom', x: 0.5},
+  {c: 3, b: 8, e: 10, s: 2.2, r: 1.4, t: 'zoom', x: 0.5},
   {c: 4, b: 10, e: 12, s: 0.4, r: 1.3, t: 'whipU', x: 0.42},
   {c: 4, b: 12, e: 14, s: 2.6, r: 1.2, t: 'zoom', x: 0.45},
   {c: 5, b: 14, e: 16, s: 1.7, r: 1.5, t: 'roll', x: 0.55},
@@ -214,9 +214,9 @@ export const VerticalVideo: React.FC<{bgm: boolean}> = ({bgm}) => (
     <Word b={16} e={22}><Slam text="宇宙も。" len={bf(22) - bf(16)} size={230} exit="R" /></Word>
     <Scrim b={25} e={31} />
     <Word b={25} e={31}><Slam text="車も。" len={bf(31) - bf(25)} size={250} exit="L" /></Word>
-    <Scrim b={36} e={46} />
-    <Word b={36} e={46}><Slam text="ぜんぶ、" len={bf(46) - bf(36)} size={170} y={0.42} exit="L" accentLast={false} /></Word>
-    <Word b={37} e={46}><Slam text="映像にできる。" len={bf(46) - bf(37)} size={135} y={0.56} exit="R" /></Word>
+    <Scrim b={36} e={43} />
+    <Word b={36} e={43}><Slam text="ぜんぶ、" len={bf(43) - bf(36)} size={170} y={0.42} exit="L" accentLast={false} /></Word>
+    <Word b={37} e={43}><Slam text="映像にできる。" len={bf(43) - bf(37)} size={135} y={0.56} exit="R" /></Word>
     <Sequence from={bf(49)} durationInFrames={bf(58.5) - bf(49)} layout="none">
       <AbsoluteFill style={{background: 'rgba(5,6,8,0.5)'}} />
     </Sequence>

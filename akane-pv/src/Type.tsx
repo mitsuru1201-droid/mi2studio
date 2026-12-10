@@ -205,7 +205,7 @@ export const LogoEnd: React.FC<{len: number}> = ({len}) => {
             </div>
           )}
           <div style={{width: (V ? 520 : 640) * name, height: 6, background: C.akane, margin: `${V ? 46 : 40}px 0 ${V ? 40 : 34}px`}} />
-          <div style={{fontFamily: JP, fontWeight: 900, fontSize: V ? 66 : 76, color: C.paper, letterSpacing: '0.06em', opacity: name, transform: `translateY(${(1 - name) * 30}px)`, whiteSpace: 'nowrap'}}>{COMPANY}</div>
+          <div style={{fontFamily: JP, fontWeight: 900, fontSize: V ? 54 : 76, color: C.paper, letterSpacing: '0.06em', opacity: name, transform: `translateY(${(1 - name) * 30}px)`, whiteSpace: 'nowrap'}}>{COMPANY}</div>
         </div>
       </AbsoluteFill>
       {white > 0 && <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 50%, #ffffff, #fff6ee 60%, #ffe9e0)', opacity: white}} />}
