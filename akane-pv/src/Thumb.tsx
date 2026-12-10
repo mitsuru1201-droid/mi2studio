@@ -7,7 +7,7 @@ const PANELS = [
   {c: 1, s: 3.4},
   {c: 4, s: 3.0},
   {c: 7, s: 3.2},
-  {c: 25, s: 0.4},
+  {c: 23, s: 1.5},
 ];
 
 export const Thumb: React.FC = () => {
