@@ -35,16 +35,16 @@ export const MAIN_SHOTS: Shot[] = [
   {c: 22, b: 32, e: 35, s: 0.5, r: 1.2, t: 'roll', p: [1.0, 1.18]},
   {c: 9, b: 35, e: 39, s: 0.2, r: 0.9, t: 'zoom', p: [1.0, 1.35]},
   // 車
-  {c: 10, b: 39, e: 42, s: 0.5, r: 1.2, t: 'roll'},
-  {c: 11, b: 42, e: 44, s: 0, r: 1.2, t: 'whipL'},
-  {c: 11, b: 44, e: 46, s: 2.4, r: 1.2, t: 'cut'},
+  {c: 23, b: 39, e: 42, s: 0.5, r: 1.2, t: 'roll'},
+  {c: 24, b: 42, e: 44, s: 0, r: 1.2, t: 'whipL'},
+  {c: 24, b: 44, e: 46, s: 2.4, r: 1.2, t: 'cut'},
   {c: 12, b: 46, e: 49, s: 0.3, r: 1.0, t: 'zoom'},
-  {c: 13, b: 49, e: 52, s: 0.6, r: 1.2, t: 'whipR'},
-  {c: 10, b: 52, e: 54, s: 2.6, r: 1.2, t: 'rollR'},
-  {c: 13, b: 54, e: 56, s: 2.5, r: 1.0, t: 'whipL'},
-  {c: 11, b: 56, e: 58, s: 1.2, r: 1.4, t: 'whipL'},
+  {c: 25, b: 49, e: 52, s: 0.6, r: 1.2, t: 'whipR'},
+  {c: 23, b: 52, e: 54, s: 2.6, r: 1.2, t: 'rollR'},
+  {c: 25, b: 54, e: 56, s: 2.5, r: 1.0, t: 'whipL'},
+  {c: 24, b: 56, e: 58, s: 1.2, r: 1.4, t: 'whipL'},
   {c: 12, b: 58, e: 60, s: 2.4, r: 1.4, t: 'zoom'},
-  {c: 13, b: 60, e: 62, s: 1.6, r: 0.55, t: 'cut'}, // スローに落として、切れ目へ
+  {c: 25, b: 60, e: 62, s: 1.6, r: 0.55, t: 'cut'}, // スローに落として、切れ目へ
   // 拍 62–64 は MaskWord
   // 2 回目のドロップ：ぜんぶ
   {c: 14, b: 64, e: 66, s: 0.6, r: 1.3, t: 'cut'},
@@ -54,16 +54,16 @@ export const MAIN_SHOTS: Shot[] = [
   {c: 18, b: 71, e: 72, s: 0.5, r: 1.3, t: 'roll'},
   {c: 19, b: 72, e: 74, s: 0, r: 1.5, t: 'zoom'},
   {c: 19, b: 74, e: 75, s: 3.2, r: 1.0, t: 'flash'},
-  {c: 20, b: 75, e: 77, s: 2.1, r: 1.0, t: 'whipL'},
+  {c: 26, b: 75, e: 77, s: 1.2, r: 1.0, t: 'whipL'},
   {c: 18, b: 77, e: 78, s: 2.6, r: 1.4, t: 'zoom'},
   {c: 14, b: 78, e: 79, s: 2.4, r: 1.3, t: 'rollR'},
   {c: 4, b: 79, e: 80, s: 3.0, r: 1.0, t: 'whipU'},
   {c: 7, b: 80, e: 81, s: 1.4, r: 1.0, t: 'whipR'},
-  {c: 13, b: 81, e: 82, s: 1.9, r: 1.0, t: 'whipL'},
+  {c: 25, b: 81, e: 82, s: 1.9, r: 1.0, t: 'whipL'},
   {c: 1, b: 82, e: 83, s: 3.0, r: 1.0, t: 'zoom'},
 ];
 
-const COLLAGE_CLIPS = [1, 4, 7, 13, 16, 17, 6, 11, 14, 15, 18, 20, 3, 22, 12, 19, 9, 5, 10, 2];
+const COLLAGE_CLIPS = [1, 4, 7, 25, 16, 17, 6, 24, 14, 15, 18, 26, 3, 22, 12, 19, 9, 5, 23, 2];
 
 // テロップ（表の文言のみ）
 const Word: React.FC<{b: number; e: number; children: React.ReactNode}> = ({b, e, children}) => (
@@ -121,7 +121,7 @@ export const MainVideo: React.FC<{bgm: boolean}> = ({bgm}) => (
     <Montage shots={MAIN_SHOTS} />
     {/* 拍 62–64：文字の窓 */}
     <Sequence from={bf(62)} durationInFrames={bf(64) - bf(62) + 2} layout="none">
-      <MaskWord word="ぜんぶ、" size={520} clips={[16, 7, 13, 17, 4, 19, 14]} every={4} expandAt={bf(64) - bf(62) - 8} />
+      <MaskWord word="ぜんぶ、" size={520} clips={[16, 7, 25, 17, 4, 19, 14]} every={4} expandAt={bf(64) - bf(62) - 8} />
     </Sequence>
     {/* 拍 83–92：コラージュ */}
     <Sequence from={bf(83)} durationInFrames={bf(92) - bf(83)} layout="none">
@@ -168,11 +168,11 @@ export const VERT_SHOTS: Shot[] = [
   {c: 7, b: 18, e: 20, s: 0.6, r: 1.25, t: 'whipU', x: 0.45},
   {c: 22, b: 20, e: 22, s: 0.5, r: 1.2, t: 'roll', x: 0.43},
   {c: 9, b: 22, e: 25, s: 0.2, r: 1.0, t: 'zoom', x: 0.55, p: [1.0, 1.35]},
-  {c: 10, b: 25, e: 27, s: 0.5, r: 1.2, t: 'roll', x: 0.5},
-  {c: 11, b: 27, e: 29, s: 0.2, r: 1.2, t: 'whipL', x: 0.62},
-  {c: 13, b: 29, e: 31, s: 0.9, r: 1.2, t: 'whipR', x: 0.55},
+  {c: 23, b: 25, e: 27, s: 0.5, r: 1.2, t: 'roll', x: 0.5},
+  {c: 24, b: 27, e: 29, s: 0.2, r: 1.2, t: 'whipL', x: 0.62},
+  {c: 25, b: 29, e: 31, s: 0.9, r: 1.2, t: 'whipR', x: 0.55},
   {c: 12, b: 31, e: 33, s: 0.3, r: 1.0, t: 'zoom', x: 0.5},
-  {c: 13, b: 33, e: 34, s: 2.4, r: 1.0, t: 'whipL', x: 0.7},
+  {c: 25, b: 33, e: 34, s: 2.4, r: 1.0, t: 'whipL', x: 0.5},
   // 拍 34–36 は MaskWord
   {c: 14, b: 36, e: 38, s: 0.6, r: 1.3, t: 'cut', x: 0.5},
   {c: 15, b: 38, e: 39, s: 2.9, r: 1.0, t: 'whipL', x: 0.6},
@@ -180,7 +180,7 @@ export const VERT_SHOTS: Shot[] = [
   {c: 17, b: 41, e: 43, s: 2.0, r: 1.0, t: 'whipR', x: 0.5},
   {c: 18, b: 43, e: 44, s: 0.5, r: 1.3, t: 'roll', x: 0.5},
   {c: 19, b: 44, e: 45, s: 3.2, r: 1.0, t: 'flash', x: 0.5},
-  {c: 20, b: 45, e: 47, s: 2.1, r: 1.0, t: 'whipL', x: 0.5},
+  {c: 26, b: 45, e: 47, s: 1.2, r: 1.0, t: 'whipL', x: 0.5},
   {c: 1, b: 47, e: 48, s: 3.0, r: 1.0, t: 'zoom', x: 0.5},
 ];
 const VERT_SFX: Sfx[] = [
@@ -200,7 +200,7 @@ export const VerticalVideo: React.FC<{bgm: boolean}> = ({bgm}) => (
   <AbsoluteFill style={{background: C.ink}}>
     <Montage shots={VERT_SHOTS} />
     <Sequence from={bf(34)} durationInFrames={bf(36) - bf(34) + 2} layout="none">
-      <MaskWord word="ぜんぶ、" size={250} clips={[16, 7, 13, 17, 4, 19, 14]} every={4} expandAt={bf(36) - bf(34) - 8} />
+      <MaskWord word="ぜんぶ、" size={250} clips={[16, 7, 25, 17, 4, 19, 14]} every={4} expandAt={bf(36) - bf(34) - 8} />
     </Sequence>
     <Sequence from={bf(48)} durationInFrames={bf(60) - bf(48)} layout="none">
       <Collage clips={COLLAGE_CLIPS} cols={3} rows={5} collapseAt={bf(58.5) - bf(48)} len={bf(60) - bf(48)} />
