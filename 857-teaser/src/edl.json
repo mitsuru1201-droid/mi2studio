@@ -1,0 +1,607 @@
+{
+ "fps": 30,
+ "total": 1080,
+ "segments": [
+  {
+   "id": "bump1",
+   "at": 0,
+   "dur": 9,
+   "src": "live",
+   "from": 2.9,
+   "push": [
+    1.0,
+    1.05
+   ],
+   "vol": 0
+  },
+  {
+   "id": "bump2",
+   "at": 9,
+   "dur": 9,
+   "src": "ukiyo",
+   "from": 16.2,
+   "push": [
+    1.04,
+    1.1
+   ],
+   "vol": 0
+  },
+  {
+   "id": "bump3",
+   "at": 18,
+   "dur": 9,
+   "src": "live",
+   "from": 14.75,
+   "push": [
+    1.0,
+    1.05
+   ],
+   "vol": 0
+  },
+  {
+   "id": "u_wide",
+   "at": 93,
+   "dur": 72,
+   "src": "ukiyo",
+   "from": 0.0,
+   "push": [
+    1.0,
+    1.06
+   ],
+   "vol": 0.55
+  },
+  {
+   "id": "u_crowd",
+   "at": 165,
+   "dur": 90,
+   "src": "ukiyo",
+   "from": 2.4,
+   "rate": 0.75,
+   "push": [
+    1.0,
+    1.05
+   ],
+   "vol": 0.55
+  },
+  {
+   "id": "l_foot",
+   "at": 207,
+   "dur": 53,
+   "src": "live",
+   "from": 0.0,
+   "rate": 0.55,
+   "push": [
+    1.06,
+    1.0
+   ],
+   "vol": 0.8,
+   "bleed": {
+    "start": 0,
+    "len": 44,
+    "cx": 540,
+    "cy": 1180
+   }
+  },
+  {
+   "id": "l_towns",
+   "at": 260,
+   "dur": 32,
+   "src": "live",
+   "from": 0.95,
+   "vol": 0.6
+  },
+  {
+   "id": "l_pagoda",
+   "at": 292,
+   "dur": 50,
+   "src": "live",
+   "from": 2.36,
+   "push": [
+    1.0,
+    1.04
+   ],
+   "vol": 0.7
+  },
+  {
+   "id": "u_fire",
+   "at": 342,
+   "dur": 45,
+   "src": "ukiyo",
+   "from": 8.3,
+   "push": [
+    1.0,
+    1.05
+   ],
+   "vol": 0.6
+  },
+  {
+   "id": "l_fire",
+   "at": 387,
+   "dur": 38,
+   "src": "live",
+   "from": 4.02,
+   "push": [
+    1.0,
+    1.05
+   ],
+   "vol": 0.6
+  },
+  {
+   "id": "u_hero",
+   "at": 490,
+   "dur": 36,
+   "src": "ukiyo",
+   "from": 11.0,
+   "push": [
+    1.0,
+    1.03
+   ],
+   "vol": 0.5
+  },
+  {
+   "id": "l_hero",
+   "at": 526,
+   "dur": 62,
+   "src": "live",
+   "from": 6.0,
+   "push": [
+    1.0,
+    1.04
+   ],
+   "vol": 0.6
+  },
+  {
+   "id": "m_hilt",
+   "at": 588,
+   "dur": 15,
+   "src": "live",
+   "from": 8.1,
+   "vol": 0.45
+  },
+  {
+   "id": "m_eye",
+   "at": 603,
+   "dur": 15,
+   "src": "ukiyo",
+   "from": 13.1,
+   "vol": 0.45
+  },
+  {
+   "id": "m_roof",
+   "at": 618,
+   "dur": 30,
+   "src": "live",
+   "from": 8.85,
+   "vol": 0.45
+  },
+  {
+   "id": "m_pov",
+   "at": 648,
+   "dur": 30,
+   "src": "ukiyo",
+   "from": 14.6,
+   "vol": 0.45,
+   "crash": {
+    "start": 22,
+    "len": 6,
+    "to": 1.35,
+    "cx": 0.5,
+    "cy": 0.42
+   }
+  },
+  {
+   "id": "m_mouth",
+   "at": 678,
+   "dur": 15,
+   "src": "ukiyo",
+   "from": 16.4,
+   "push": [
+    1.0,
+    1.06
+   ],
+   "vol": 0.45
+  },
+  {
+   "id": "m_leap",
+   "at": 693,
+   "dur": 30,
+   "src": "live",
+   "from": 10.3,
+   "vol": 0.45
+  },
+  {
+   "id": "m_back",
+   "at": 723,
+   "dur": 15,
+   "src": "live",
+   "from": 13.65,
+   "push": [
+    1.0,
+    1.05
+   ],
+   "vol": 0.45
+  },
+  {
+   "id": "m_uslash",
+   "at": 738,
+   "dur": 30,
+   "src": "ukiyo",
+   "from": 17.2,
+   "vol": 0.5
+  },
+  {
+   "id": "m_lslash",
+   "at": 768,
+   "dur": 30,
+   "src": "live",
+   "from": 14.5,
+   "vol": 0.6
+  },
+  {
+   "id": "e_ukiyo",
+   "at": 908,
+   "dur": 118,
+   "src": "ukiyo",
+   "from": 20.0,
+   "vol": 0.5
+  },
+  {
+   "id": "e_live",
+   "at": 980,
+   "dur": 100,
+   "src": "live",
+   "from": 16.0,
+   "vol": 0.5,
+   "freezeAfter": 82,
+   "bleed": {
+    "start": 0,
+    "len": 44,
+    "cx": 540,
+    "cy": 1480
+   }
+  }
+ ],
+ "texts": [
+  {
+   "kind": "presents",
+   "at": 33,
+   "dur": 60
+  },
+  {
+   "kind": "caption",
+   "at": 101,
+   "dur": 58,
+   "jp": "それは、一枚の浮世絵から始まった。",
+   "en": "It began with a single woodblock print."
+  },
+  {
+   "kind": "caption",
+   "at": 178,
+   "dur": 36,
+   "jp": "その絵は、",
+   "en": "That picture"
+  },
+  {
+   "kind": "caption",
+   "at": 226,
+   "dur": 60,
+   "jp": "現実になった。",
+   "en": "became real."
+  },
+  {
+   "kind": "card",
+   "at": 425,
+   "dur": 65,
+   "jp": "ひとりの忍が、立ち上がる。",
+   "en": "One shinobi rises."
+  },
+  {
+   "kind": "flash",
+   "at": 798,
+   "dur": 6
+  },
+  {
+   "kind": "title",
+   "at": 818,
+   "dur": 90
+  },
+  {
+   "kind": "coming",
+   "at": 1020,
+   "dur": 60
+  }
+ ],
+ "silence": [
+  [
+   27,
+   33
+  ],
+  [
+   802,
+   818
+  ]
+ ],
+ "audio": [
+  {
+   "k": "bigtaiko",
+   "f": 0
+  },
+  {
+   "k": "whoosh",
+   "f": 7,
+   "len": 0.25
+  },
+  {
+   "k": "bigtaiko",
+   "f": 9
+  },
+  {
+   "k": "whoosh",
+   "f": 16,
+   "len": 0.25
+  },
+  {
+   "k": "bigtaiko",
+   "f": 18,
+   "g": 1.1
+  },
+  {
+   "k": "bell",
+   "f": 37,
+   "g": 0.6
+  },
+  {
+   "k": "drone",
+   "f": 90,
+   "len": 4.6
+  },
+  {
+   "k": "taiko",
+   "f": 93,
+   "g": 0.7
+  },
+  {
+   "k": "taiko",
+   "f": 165,
+   "g": 0.7
+  },
+  {
+   "k": "swell",
+   "f": 196,
+   "len": 1.0
+  },
+  {
+   "k": "bigtaiko",
+   "f": 224,
+   "g": 1.2
+  },
+  {
+   "k": "braam",
+   "f": 224,
+   "len": 3.0,
+   "root": 55.0,
+   "g": 0.8
+  },
+  {
+   "k": "whoosh",
+   "f": 256,
+   "len": 0.3
+  },
+  {
+   "k": "taiko",
+   "f": 292
+  },
+  {
+   "k": "taiko",
+   "f": 342
+  },
+  {
+   "k": "whoosh",
+   "f": 382,
+   "len": 0.3
+  },
+  {
+   "k": "bigtaiko",
+   "f": 387
+  },
+  {
+   "k": "drone",
+   "f": 420,
+   "len": 2.6,
+   "root": 36.7
+  },
+  {
+   "k": "bell",
+   "f": 427,
+   "g": 0.45
+  },
+  {
+   "k": "taiko",
+   "f": 490
+  },
+  {
+   "k": "bigtaiko",
+   "f": 526,
+   "g": 1.2
+  },
+  {
+   "k": "braam",
+   "f": 526,
+   "len": 2.2,
+   "root": 49.0,
+   "g": 0.7
+  },
+  {
+   "k": "riser",
+   "f": 548,
+   "len": 1.33
+  },
+  {
+   "k": "bigtaiko",
+   "f": 588
+  },
+  {
+   "k": "shime",
+   "f": 596,
+   "pan": -0.4
+  },
+  {
+   "k": "taiko",
+   "f": 603
+  },
+  {
+   "k": "shime",
+   "f": 611,
+   "pan": 0.4
+  },
+  {
+   "k": "taiko",
+   "f": 618
+  },
+  {
+   "k": "shime",
+   "f": 626
+  },
+  {
+   "k": "taiko",
+   "f": 633,
+   "g": 0.7
+  },
+  {
+   "k": "shime",
+   "f": 641,
+   "pan": -0.4
+  },
+  {
+   "k": "taiko",
+   "f": 648
+  },
+  {
+   "k": "shime",
+   "f": 656,
+   "pan": 0.4
+  },
+  {
+   "k": "taiko",
+   "f": 663,
+   "g": 0.7
+  },
+  {
+   "k": "whoosh",
+   "f": 664,
+   "len": 0.25
+  },
+  {
+   "k": "bigtaiko",
+   "f": 670,
+   "g": 1.1
+  },
+  {
+   "k": "taiko",
+   "f": 678
+  },
+  {
+   "k": "shime",
+   "f": 686
+  },
+  {
+   "k": "taiko",
+   "f": 693
+  },
+  {
+   "k": "shime",
+   "f": 701,
+   "pan": -0.4
+  },
+  {
+   "k": "taiko",
+   "f": 708,
+   "g": 0.7
+  },
+  {
+   "k": "shime",
+   "f": 716,
+   "pan": 0.4
+  },
+  {
+   "k": "taiko",
+   "f": 723
+  },
+  {
+   "k": "shime",
+   "f": 731
+  },
+  {
+   "k": "bigtaiko",
+   "f": 738
+  },
+  {
+   "k": "whoosh",
+   "f": 740,
+   "len": 0.4
+  },
+  {
+   "k": "taiko",
+   "f": 753,
+   "g": 0.8
+  },
+  {
+   "k": "bigtaiko",
+   "f": 768
+  },
+  {
+   "k": "whoosh",
+   "f": 770,
+   "len": 0.4
+  },
+  {
+   "k": "riser",
+   "f": 773,
+   "len": 0.83
+  },
+  {
+   "k": "bigtaiko",
+   "f": 798,
+   "g": 1.3
+  },
+  {
+   "k": "braam",
+   "f": 798,
+   "len": 1.2,
+   "root": 55.0
+  },
+  {
+   "k": "bigtaiko",
+   "f": 818,
+   "g": 1.2
+  },
+  {
+   "k": "braam",
+   "f": 818,
+   "len": 3.2,
+   "root": 41.2,
+   "g": 0.9
+  },
+  {
+   "k": "drone",
+   "f": 900,
+   "len": 6.0,
+   "root": 41.2
+  },
+  {
+   "k": "swell",
+   "f": 966,
+   "len": 0.6
+  },
+  {
+   "k": "bigtaiko",
+   "f": 984,
+   "g": 0.9
+  },
+  {
+   "k": "bell",
+   "f": 1020,
+   "g": 0.8
+  }
+ ]
+}
