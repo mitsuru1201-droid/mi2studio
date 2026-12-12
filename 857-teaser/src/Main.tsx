@@ -63,7 +63,7 @@ const useFonts = () => {
   useEffect(() => {
     Promise.all([
       document.fonts.load('600 60px "Shippori Mincho B1"', '墨児武蔵之助浮世忍それは一枚の絵から始まった現実になひとりが立上るる近日公開'),
-      document.fonts.load('800 60px "Shippori Mincho B1"', '墨児武蔵之助近日公開'),
+      document.fonts.load('800 60px "Shippori Mincho B1"', '墨児武蔵之助近日公開浮世忍ひとりの忍が立ち上がる'),
       document.fonts.load('600 40px "Cormorant Garamond"', 'MUSASHINOSUKE 857'),
       document.fonts.load('italic 500 40px "Cormorant Garamond"', 'presents'),
     ]).then(() => document.fonts.ready).then(() => continueRender(h));
