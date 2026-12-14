@@ -41,3 +41,7 @@ photorealistic human, anime, cartoon flat shading, glossy plastic toy, perfect s
 - 産後セラピスト：疲れ切った顔の人形→ケアで艶が戻る、という無言の変化劇。
 - 講座ドラマ：主人公の「今の自分」と「なりたい自分」のギャップを1画面で見せるフックに使える。
 - 注意：特定ブランド（Cellimure）の商品・ロゴ・キャラクターそのものはコピーしない。テイストの型だけを移植する。
+
+## サンプル（2026-12-14、GPT Image 2 / 9:16 / 2k / high）
+- `samples/woman_30s.png`：日本人30代女性。夕景のマンションの窓辺、ボブ髪、ベージュのカーディガン。
+- `samples/man_30s.png`：日本人30代男性。夕方の駅ホーム、紺スーツ、革の鞄。
