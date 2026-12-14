@@ -73,3 +73,8 @@ Negatives: no smooth glossy surfaces, no uniform AI beauty faces, no rainbow lig
 - cut05 faf9f2c2-9113-4009-a4e8-9ea935c7428a／cut06 d9b3ef9d-fe04-4b7a-a00a-1ff550ed9df6／cut07 66856d82-102f-4ee3-887e-2744dd8417fc
 - 全カット使用可。Seedance での作り直しはなし。cut02 は硬貨が入りきらず、最後に手が離れる（頭の1.5秒だけ使う）。cut05 は振り返りが小さい
 - 仮編集：assemble.sh → santa_rough_v1.mp4（15.0秒、1080×1920、音なし）。13.0秒から0.5秒でエンドカードへフェード。13.5秒以降の静止はエンドカードなので意図どおり
+
+## 変身カット（2026-12-14）
+- 最初のコマ：1b2f8562-ea39-4578-af9d-c8fc5e9beb9e（GPT Image 2.6 high・2k、2クレジット）media/real/cut035_can.png
+- 最後のコマ：d137ce13-3dbe-43ac-8616-79309020544d（Seedream 5.5 で最初のコマから缶だけ差し替え）media/real/cut035_gift.png
+- 動画：c1e7b596-fdcb-4350-b420-65bde0b6155d（MAGI-2、最初と最後のコマ指定、4秒、10クレジット）media/video/cut035_magi2.mp4
