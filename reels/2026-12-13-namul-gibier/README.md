@@ -36,3 +36,9 @@
   - LET'S（32拍＝新フレーズ）/ EAT!（33拍）、37拍で一時停止「CHEERS!」、38拍で日付。止まっている間も四隅が拍で脈打つ
   - 終わり：カードが 8分音符で着地、THANKS（42拍）FOR THE（43拍）FEAST（44拍）
   - 右上の拍メーター：4つの四角が拍ごとに点き、小節番号（BAR 01〜）が進む
+
+## v4 — Elegant edit
+- Whole reel restyled elegant: Cormorant Garamond italic + gold rules/frames, soft sepia grade, blur dissolves instead of tear cuts.
+- Names: **Koko & Shige** (Namul) × **Unpapa** (Gibier = wild boar). Paella pan keeps the **HUGE!!** punch (the only full-frame impact).
+- New elegant end card: "Thank you for the lovely meals. / Hope to see you soon !" inside a hand-drawn gold frame.
+- Length ≈ 31s (58 beats after the drop). Outputs: `out/namul-gibier-1213-v4-{hq,nobgm,insta}.mp4`.
