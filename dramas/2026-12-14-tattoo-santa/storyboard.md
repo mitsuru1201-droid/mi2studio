@@ -34,3 +34,4 @@
 - 画像：media/real/cut01〜07.png（2k、1520×2688）、一覧 media/real/storyboard_real.jpg
 - 尺の割り振り：7カット目を 11–13.5秒 に縮め、13.5–15秒 をエンドカードにした
 - エンドカード：media/real/endcard.png。7カット目をぼかして暗くした上に「Happy」（イタリック）／「MERRY CHRISTMAS」（字間広め）。仮の書体は Liberation Serif。動画の仕上げで本番の書体に差し替える
+- エンドカード改訂（2026-12-14、大場さん「筆記体風でセクシーに」）：書体を Mrs Saint Delafield（筆記体、assets/fonts/script/、OFL）に変更。右上がりに6度傾け、文字に暖かい色の薄い光をつけた。6書体の比較は media/real/endcard_font_compare.jpg、前の版は endcard_v1-serif.png
