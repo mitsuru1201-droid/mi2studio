@@ -63,3 +63,7 @@ Negatives: no smooth glossy surfaces, no uniform AI beauty faces, no rainbow lig
 - cut01 0408fbdc-304a-40cc-9b62-f10306312aa8／cut02 6d06cf73-4c17-4a06-8b95-ce63c2b067bb／cut03 e43fc825-5e3b-4fa5-a5f5-fb321801f522（涙のタトゥーが見える角度に）
 - cut04 1fb9290a-6f01-4663-9e5f-1a86107bd2bd／cut05 132aa4d4-78af-44a8-a1ef-3a20d9d9d949／cut06 904f6b32-6439-4365-8866-fc0da38944c4
 - cut07 cdd2f925-d478-4511-9f76-ac2e664e7b8a（トナカイのサングラスあり）
+
+## 動画テスト（2026-12-14、MAGI-2、1080p・4秒・音なし、10クレジット）
+- cut03（サンタが自販機をノック）：0d60ada4-0c13-4a76-aace-110aba2090cc → media/video/cut03_magi2.mp4（1080×1920、25fps、4.24秒）
+- 確認：顔・ひげ・首の蛇は最後まで崩れない。ノック2回、笑みが広がる、煙が出る。手は最初からノックの形で、腕を上げる動きは小さい
