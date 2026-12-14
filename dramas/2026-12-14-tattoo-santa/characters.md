@@ -1,12 +1,14 @@
 # 人物シート
 
-## SANTA（固定文。全カットにそのまま貼る）
-SANTA, a Japanese man in his late 50s, lean and weathered, short salt-and-pepper beard trimmed close, silver hair slicked back with a few loose strands, deep crow's feet, faded traditional Japanese tattoos of waves and peonies covering both forearms and the backs of his hands, wearing a heavy red melton wool overcoat worn open, a white thermal henley with a small pilled patch, black wool trousers and scuffed black leather work boots
+## SANTA（固定文。全カットにそのまま貼る）※2026-12-14 大場さんの指定で差し替え
+SANTA, a South American man in his mid-30s, lean and broad-shouldered, warm olive-brown skin with real pores, dark eyes with heavy lids, short black beard with a sharp line, black hair cut short at the sides and pushed back, a small teardrop tattoo just below the outer corner of his left eye, a black-and-grey snake tattoo coiling up the side of his neck from the collarbone to behind the right ear, more tattoos on the backs of both hands, wearing a classic Santa suit cut slim: red wool-velvet jacket worn open over bare chest, worn white faux-fur trim gone slightly grey, wide black leather belt with a dull brass buckle, red trousers, scuffed black leather boots, a red Santa hat pushed back on his head, a lit cigarette between two fingers
 
-- 生活感：コートの袖口がすれて白っぽい。指に古い銀の指輪1つ。タトゥーは色あせた墨と朱（新しいツヤのある色ではない）
+- 雰囲気：セクシーで余裕がある。カメラは見ず、煙を吐く途中
+- 首のタトゥーは蛇を選んだ（ファルコンにする場合はここを差し替え）
+- タトゥーに文字は入れない
 
-## REINDEER（固定文）
-REINDEER, an anthropomorphic reindeer with a real reindeer head of coarse grey-brown winter fur and uneven antlers with one chipped tine, on a lean, wiry athletic human body with visible but not bulky muscle, wearing an unzipped faded black nylon bomber jacket over bare chest, grey sweatpants and worn white leather sneakers
+## REINDEER（固定文）※2026-12-14 差し替え
+REINDEER, an anthropomorphic reindeer with a real reindeer head of coarse grey-brown winter fur and uneven antlers with one chipped tine, on a lean, wiry athletic human body with visible but not bulky muscle, black-ink tattoos on both forearms and across the chest (a compass rose, a swallow, a cracked bell), a chunky black leather collar with heavy steel studs and a steel ring at the front, small round black sunglasses resting on his muzzle, wearing an unzipped faded black nylon bomber jacket over bare chest, grey sweatpants and worn white leather sneakers
 
-- 生活感：角の片方が欠けている。ジャケットの袖がまくれている。毛並みは雪で少し湿って束になる
 - 体：ボディビルダーではなく、長距離ランナーのような細さ
+- タトゥーに文字は入れない

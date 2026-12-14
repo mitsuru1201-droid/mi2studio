@@ -32,3 +32,9 @@ Mood: an easy, unspoken partnership.
 Continuity: faces, tattoos, coat, antlers and build exactly as in the two reference sheets; same overpass, same pillar.
 [SANTA identity string] [REINDEER identity string]
 Negatives: no smooth glossy surfaces, no uniform AI beauty faces, no rainbow lighting, no readable fake text, no lettering on the can or machine, no brand logos, no sleigh, no Christmas lights.
+
+## 生成記録（2026-12-14、GPT Image 2.6、各1クレジット、752×1344）
+- 大場さんの指定で人物を差し替え（characters.md）。上のSANTA／REINDEERの固定文を新しい方に置き換えて生成
+- SHEET-santa：5405b19e-a312-41bd-8eef-4b8c5a64aed2（涙のタトゥー：左目の下にある／首の蛇：左の首に出た。指定は右）
+- SHEET-reindeer：b77b529f-182f-441f-b7f4-95bb048278a3（首輪・サングラス・胸と腕のタトゥー：OK）
+- KEY-two：e4143ed4-34dc-4d27-89a6-58dc8ab44ec1（上の2枚を image_references で参照。サンタが缶を見ている＝「見ずに投げる」は出ず）
