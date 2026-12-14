@@ -16,6 +16,7 @@
 | HyperFrames（HTML→動画） | hyperframes（最初に読む）＋media-use、hyperframes-cli、hyperframes-registry、reverse-any-video、style-sampling、remotion-to-hyperframes、slideshow | 実写・AI生成クリップの編集、字幕、テロップ、音、色。**既定はこれ** |
 | Remotion（React→動画） | video-shotcraft | Webサービス・アプリの宣伝動画、派手な単発の動き（クラッシュズーム、文字マスクなど） |
 | three.js（独自） | motion-design | 8〜20秒・4Kの高級感あるプロダクト／ロゴアニメ。素材生成なし |
+| C++（独自） | code-to-video-cpp | コードで作る3Dの短編映像（雨の夜の街、ミニチュア、版画風など）。630の見た目から選んで作り替える。素材生成なし |
 
 #### 2. 依頼タイプ別リコメンド
 | 依頼タイプ | 使うスキル | 注意 |
@@ -37,6 +38,7 @@
 | 実績ある型で新しい1本（解説動画など） | style-sampling | テンプレートは英語と中国語のみ・Pro必要。日本語案件ではほぼ使わない |
 | ライブ発表用（動画書き出しではない） | slideshow | |
 | 自分のクリップに既製エフェクトをのせる | HyperFrames by HeyGen（コネクタ） | |
+| 雰囲気のある3Dの短編・情景カット（実写もAI生成も使わない） | code-to-video-cpp（見た目を最大3案出して1つ推す→`extract`して作り替える→動きを試す→書き出し） | `extract` は作業フォルダに出す。スキル指定の検品（GPT-6.3-Astra）はこの環境に無いので qc-skill＋`look.py` で代え、報告に書く。テロップは仕上げの層で足す |
 | 手描き・水彩・鉛筆・木炭・ハッチングの絵を動画に入れる | hyperframes＋p5.brush（`assets/vendor/p5brush/`の単体版 `brush.js`。先に `llms.txt` と `VENDOR.md` を読む） | `hf-seek` の時刻だけから毎フレーム描き直し、線ごとに `brush.seed()` を固定する。p5版はp5.jsが外部CDNに通信するので入れていない |
 
 #### 3. 仕上げの工程と担当（二層：創作＝既存スキル、仕上げ＝Velisa系＋ffmpeg-skill）
