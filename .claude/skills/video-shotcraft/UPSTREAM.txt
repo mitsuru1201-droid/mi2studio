@@ -1,0 +1,1 @@
+commit 4f563b9 (2026-12-05) from https://github.com/Vincentwei1021/video-shotcraft (Apache-2.0)
