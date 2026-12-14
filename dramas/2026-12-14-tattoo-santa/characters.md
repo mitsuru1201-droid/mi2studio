@@ -13,3 +13,9 @@ REINDEER, a real four-legged adult male reindeer, lean and athletic, long legs w
 - 服は着ない。2本足で立たない。野生動物の写真のような質感
 - タトゥーに文字は入れない
 - 前の人型版は media/*_v1-humanoid.png に残してある
+
+## GIRL（固定文、まだ画像なし）
+GIRL, a Japanese woman in her early 20s heading home after a closing shift, tired real face with no heavy makeup, slightly chapped lips, red cold-bitten fingertips and knuckles, dark hair in a loose low bun with strands falling out, a long charcoal wool coat with a few pills on the sleeves over a black work apron string still tied at the waist, a grey knit scarf, worn black canvas sneakers, a small coin purse in hand
+
+- 生活感：エプロンのひもを結んだまま帰っている（閉店作業のあと）。指先だけ赤い
+- 手袋：生成り（オフホワイト）のウールのケーブル編み。包みの布は赤（サンタ服と同じ赤）
