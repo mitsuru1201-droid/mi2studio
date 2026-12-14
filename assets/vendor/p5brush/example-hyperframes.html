@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#f3ead8">
+<script src="brush.js"></script>
+<script>
+// HyperFrames seek pattern: every frame is drawn from t alone
+const W = 1080, H = 1920, DUR = 3;
+brush.createCanvas(W, H, { parent: document.body, pixelDensity: 1 });
+brush.scaleBrushes(2);
+function renderAt(t) {
+  const p = Math.min(1, Math.max(0, t / DUR));
+  brush.clear("#f3ead8");
+  brush.push(); brush.translate(-W/2, -H/2);
+  brush.seed(11); brush.noiseSeed(11);
+  brush.noStroke();
+  brush.fill("#2f6f8f", 110); brush.fillBleed(0.3); brush.fillTexture(0.5, 0.4);
+  brush.circle(540, 700, 80 + 220 * p, 0.6);
+  brush.noFill();
+  brush.seed(22); brush.set("charcoal", "#222", 1.2);
+  brush.line(140, 300, 140 + 800 * p, 300 + 80 * p);
+  brush.seed(33); brush.set("HB", "#3a5", 1);
+  brush.hatch(14, Math.PI / 4); brush.rect(200, 1100, 680 * p + 1, 400); brush.noHatch();
+  brush.pop(); brush.render();
+}
+window.addEventListener("hf-seek", e => renderAt(e.detail.time));
+renderAt(0); window.__ok = true;
+</script></body></html>

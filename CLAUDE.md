@@ -37,6 +37,7 @@
 | 実績ある型で新しい1本（解説動画など） | style-sampling | テンプレートは英語と中国語のみ・Pro必要。日本語案件ではほぼ使わない |
 | ライブ発表用（動画書き出しではない） | slideshow | |
 | 自分のクリップに既製エフェクトをのせる | HyperFrames by HeyGen（コネクタ） | |
+| 手描き・水彩・鉛筆・木炭・ハッチングの絵を動画に入れる | hyperframes＋p5.brush（`assets/vendor/p5brush/`の単体版 `brush.js`。先に `llms.txt` と `VENDOR.md` を読む） | `hf-seek` の時刻だけから毎フレーム描き直し、線ごとに `brush.seed()` を固定する。p5版はp5.jsが外部CDNに通信するので入れていない |
 
 #### 3. 仕上げの工程と担当（二層：創作＝既存スキル、仕上げ＝Velisa系＋ffmpeg-skill）
 HyperFrames・Remotion・three.jsで**作る**ところまでは既存スキル。できた素材やMP4を**整えて納品する**工程は下の仕上げスキルを使う。1本の中で、作る工程と仕上げる工程の担当を混ぜない。
