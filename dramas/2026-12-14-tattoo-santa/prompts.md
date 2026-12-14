@@ -54,3 +54,6 @@ Negatives: no smooth glossy surfaces, no uniform AI beauty faces, no rainbow lig
 ## 絵コンテ 明るめ版（2026-12-14、各カットを参照して作り直し、各1クレジット）
 - C1 32a1bf27-4bfa-4be6-8167-3140281c2883／C2 db80d2aa-a69d-4cf3-8dcc-180a1752b71d／C3 adfd3ff4-2c3e-40fc-99b5-f5162a1f43b9（赤い布の包み＋生成りのひもに修正）
 - C4 905ad34a-e8ba-4428-bcbb-a16e319533a8／C5 7bc6b7b0-c595-44ad-b2ae-ccb7879a9768／C6 3c88004a-9f18-46b0-9771-d724077af43d（サンタとトナカイを大きく、朝日に）
+
+## サンタ追加カット（2026-12-14、各1クレジット）
+- S1 a43d162b-c2a1-4f32-9946-18a213d1b3f1／S2 3de4c9cf-b8e4-4b4f-8925-899d2919b5a8／S3 44d4dd57-32e5-448e-b3c5-ef690cbfeed4
