@@ -1,0 +1,2 @@
+[console_scripts]
+audio-production = audio_production.cli:main

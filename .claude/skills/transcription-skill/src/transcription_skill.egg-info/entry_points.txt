@@ -1,0 +1,2 @@
+[console_scripts]
+transcription = transcription_skill.cli:main

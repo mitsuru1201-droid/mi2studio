@@ -1,0 +1,2 @@
+[console_scripts]
+thumbnail = thumbnail_skill.cli:main

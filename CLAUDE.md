@@ -28,29 +28,46 @@
 | 参考動画どおりに作る・既存動画の作り直し | reverse-any-video | HyperFrames Proが必要（有料） |
 | 音だけ直す（BGM差し替え、効果音、音量） | media-use（BGMを声の下に沈める、`normalize-audio`）。完成した宣伝動画の効果音探しだけなら video-shotcraft の効果音モード | SNSは −14 LUFS、ポッドキャストは −16 LUFS |
 | 色だけ直す（暗い、のっぺり、857ルック） | media-use の `media-treatment`／grading | CSSフィルターで済ませない |
-| 16:9→9:16 の縦型化 | media-use（ffmpegの中央クロップ） | **顔を追うリフレームは無い**。人物が端にいる素材は報告して止まる |
+| 16:9→9:16 の縦型化 | ffmpeg-skill の `fit.py --aspect 9:16 --fit crop`（中央）。人物が端で動かないなら `look.py` の静止画で位置を決めて `--rect` | **顔を追うリフレームは無い**。人物が動く素材は報告して止まる（追加候補：Higgsfield MCPの reframe〈クレジット消費〉、MediaPipe顔検出スクリプトの自作） |
+| 完成した動画をSNS別・メール添付用に書き出す | ffmpeg-skill の `export.py --preset reels／tiktok／shorts／youtube／x／linkedin／facebook`、全部まとめては `render.py --template all`、容量指定は `--max-mb 25` | プラットフォームのプリセットは音量（ラウドネス）も同時に合わせる |
+| 完成MP4の検品 | qc-skill（黒フレーム、フリーズ、無音、ラウドネス、解像度、fps、長さ、容量）＋音ズレは ffmpeg-skill の `sync.py` | **字幕のはみ出しは機械検査できない**。ffmpeg-skill の `look.py` の静止画を必ず目で見る |
+| 日本語字幕の検証（禁則・1行13字・読む速さ） | subtitle-skill の `generate`（`language: "ja"`）。直し案 `suggested_text` が返る | 直し案は自動では反映されない。読む速さの既定（4字/秒）はテレビ基準なので、SNSは `constraints` で緩める |
+| 会話しながらのカット・グレード（英語素材や、文字起こし済みの素材） | video-use | **文字起こしはElevenLabsに音声を送り課金される。使うたびに大場さんの許可を取る。** キーは環境変数 `ELEVENLABS_API_KEY` のみ。日本語の文字起こしは transcription-skill を既定にする |
 | Remotionや他ツールの作品をHyperFramesへ移す | remotion-to-hyperframes | |
 | 実績ある型で新しい1本（解説動画など） | style-sampling | テンプレートは英語と中国語のみ・Pro必要。日本語案件ではほぼ使わない |
 | ライブ発表用（動画書き出しではない） | slideshow | |
 | 自分のクリップに既製エフェクトをのせる | HyperFrames by HeyGen（コネクタ） | |
 
-#### 3. 仕上げの工程と担当
-| 工程 | 担当 | 足りないもの |
-|---|---|---|
-| カット | media-use（文字起こしカット、無音カット）／HyperFramesのクリップ範囲指定 | |
-| 字幕 | media-use の文字起こし → hyperframes の字幕 | 日本語の禁則・自動改行は無い（手で区切る） |
-| 音 | media-use（BGM、効果音、BGMを声の下に沈める、音量） | |
-| 色 | media-use（LUT、grading） | |
-| 縦型化 | media-use（中央クロップ） | 顔を追うリフレーム |
-| 書き出し | hyperframes-cli（`render --quality draft／looks／delivery`） | メール添付用・SNS別の書き出しプリセット |
-| 検品 | `hyperframes check`＋`snapshot --review`（制作中のファイル） | 完成MP4の黒フレーム・はみ出し・音ズレの検出 |
+#### 3. 仕上げの工程と担当（二層：創作＝既存スキル、仕上げ＝Velisa系＋ffmpeg-skill）
+HyperFrames・Remotion・three.jsで**作る**ところまでは既存スキル。できた素材やMP4を**整えて納品する**工程は下の仕上げスキルを使う。1本の中で、作る工程と仕上げる工程の担当を混ぜない。
 
-「足りないもの」に当たる依頼は、追加候補を報告して止まる（候補：claude-video-editing-skills。日本語字幕を1本で試してから採用を決める）。
+| 工程 | 創作の層（作りながら） | 仕上げの層（完成素材・MP4に対して） | 足りないもの |
+|---|---|---|---|
+| 文字起こし | media-use（HyperFramesの字幕用） | transcription-skill（自分の環境で動く faster-whisper、`--language ja`、`--word-segmentation dictionary` で日本語の単語区切り） | |
+| カット | media-use（文字起こしカット、無音カット）／HyperFramesのクリップ範囲指定 | ffmpeg-skill（`cut`、`silence`）、audio-production-skill（指定範囲・フィラーの除去） | |
+| 字幕 | hyperframes の字幕 | subtitle-skill（検証・SRT/VTT生成・焼き込み）、ffmpeg-skill の `caption.py --srt ... --font IPAGothic` | |
+| 音 | media-use（BGM、効果音、BGMを声の下に沈める） | audio-production-skill（ラウドネス、ミックス、ノイズ除去）、ffmpeg-skill（`loudness`） | |
+| 色 | media-use（LUT、grading） | color-grading-skill（HDR→SDR、LUT、一次補正、カメラ合わせ） | |
+| 縦型化 | | ffmpeg-skill（`fit.py`：中央か位置指定の固定切り抜き） | 顔を追うリフレーム |
+| サムネイル | | thumbnail-skill（指定した静止画・秒数・文字で書き出し。日本語フォントあり） | |
+| 書き出し | hyperframes-cli（`render --quality draft／looks／delivery`） | ffmpeg-skill（`export.py --preset`、`--max-mb`） | |
+| 検品 | `hyperframes check`＋`snapshot --review`（制作中） | qc-skill（完成MP4）＋ ffmpeg-skill の `look.py`（目視） | 字幕はみ出しの自動検出 |
+
+「足りないもの」に当たる依頼は、追加候補を報告して止まる。claude-video-editing-skills（95本）は重複が多いので入れない。ghost-editor は日本語テストに通るまで本番では使わない。
+
+#### 仕上げスキルの準備（セッションの最初に1回）
+- Velisa系6本はPythonパッケージ。使う前に `pip install .claude/skills/<名前>`（transcription は `".claude/skills/transcription-skill[faster-whisper]"`）。リポジトリが汚れるので `-e` は使わない
+- ffmpeg-skill の場所を環境変数で教える：`AUDIO_PRODUCTION_FFMPEG_SKILL_DIR`、`COLOR_GRADING_FFMPEG_SKILL_DIR`、`SUBTITLE_SKILL_FFMPEG_SKILL_DIR`、`THUMBNAIL_SKILL_FFMPEG_SKILL_DIR`、`VIDEO_AGENT_FFMPEG_SKILL_DIR` をすべて `.claude/skills/ffmpeg-skill` の絶対パスにする
+- ffmpeg-skill 自体は追加インストール不要（ffmpeg 6.1以上とPython 3.10以上で動く）。`npx ffmpeg-skill setup` は使わない（PC全体のスキルフォルダを書き換えるため）
+- subtitle-skill と qc-skill の入出力は作業フォルダ（`workspace`）の中の相対パスで書く
+- 文字起こしのモデルは初回にHugging Faceからダウンロードされる。クラウド環境では huggingface.co が許可されていないと動かない
+- 各フォルダの `VENDOR.md` に出どころとコミットを記録してある。更新するときは元のリポジトリから入れ直す
 
 #### 4. 日本語の必須ルール
 - 文字起こしは `--model small --language ja` 以上を必ず指定する。既定の `small.en` は日本語を**英語に翻訳してしまう**
 - 日本語は1文がまるごと1語として返ってくるので、文節で区切り、文字数で時間を割り振る。1枚11字以内、単語の途中で切らない
-- 同梱フォントに日本語は無い。日本語フォントを `assets/fonts/` に置いて `@font-face` で読み込む
+- 日本語字幕の検証は subtitle-skill に任せる（1行13字・禁則・読む速さ）。HyperFramesで手で区切る場合も、焼き込む前に subtitle-skill の `generate` を通す
+- 同梱フォントに日本語は無い（HyperFrames）。日本語フォントを `assets/fonts/` に置いて `@font-face` で読み込む
 - reverse-any-video・style-sampling はHyperFrames Pro（有料）。HeyGenの音声・映像生成はクレジットを使うので、使う前に伝える
 
 ### 動画の企画・量産
@@ -59,6 +76,7 @@
 |---|---|---|
 | 動画の作り方を選ぶ、AI動画モデル（Veo・Kling・Seedance等）の比較 | video | `.claude/skills/video` |
 | 週7本の縦型アニメ動画の量産 | AIcreative24hours | `AIcreative24hours/SKILL.md` を読む（パスは `AIcreative24hours/` 起点） |
+| 脚本・台本からショットリスト、絵コンテ・キーフレームのプロンプト、編集タイムラインを作る | cinematic-director | `.claude/skills/cinematic-director`。監督スタイルの見立ても使える。講座ドラマは落ち着いた演出を指定する |
 | 縦型15〜30秒のAIショートドラマ | waviboy-drama | `.claude/skills/waviboy-drama`（`waviboy/waviboy.md`、`studio857/STYLE.md`、`.agents/product-marketing.md` を参照） |
 | Instagramリール企画、フック採点 | ig-reel | `.claude/skills/ig-reel` |
 | 30秒CM・商品PR動画の企画とプロンプト | Commercial Pipeline | `creative-skills/commercial-pipeline/` で開く、`/commercial-pipeline` |

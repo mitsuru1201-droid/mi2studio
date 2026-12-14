@@ -1,0 +1,2 @@
+[console_scripts]
+color-grading = color_grading.cli:main
