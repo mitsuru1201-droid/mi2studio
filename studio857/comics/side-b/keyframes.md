@@ -157,3 +157,27 @@ P6. Back view from the top of the footbridge stairs, 35mm equivalent, high angle
 - [ ] 顔が描かれていない
 
 いちばん崩れやすいのは P3a〜d（手と小さな機械）。最初にこの4枚だけ作って確かめる。
+
+---
+
+## 試し生成の記録（P3a〜P3d、2026-12-14）
+
+結果：4枚とも合格（検品のうち、P3dの「押したキーが沈んでいる」だけは弱い。動画にするとき動きで見せる）。合計 約8.5クレジット（P3a 2回×2、編集3回×1.5）。一覧は `test-p3/grid_P3.jpg`。
+
+| コマ | モデル | Higgsfieldのジョブ | 参照にした画像 |
+|---|---|---|---|
+| P3a 1回目（不合格） | GPT Image 2.6、high、2k | 2dcd11e6-0ac2-44fd-8927-48064ec57bfc | なし |
+| P3a（採用） | GPT Image 2.6、high、2k | 6d222ab9-e158-44c5-8346-e7d7a82e160b | なし |
+| P3b | Seedream 5.5、2k | 240da680-1ccd-4680-a359-b387703b3b29 | P3a |
+| P3c | Seedream 5.5、2k | bb26219c-8810-4f0b-a5b2-e41618212f6f | P3b |
+| P3d | Seedream 5.5、2k | cf550e88-761c-48dd-b4bb-70feff6c17e8 | P3c |
+
+**1回目が不合格だった理由と直し方**（他のコマにも当てはまる）
+- 夕方の歩道になり、手すりも夜の光も無かった → プロンプトの頭に `Night, 1 a.m.` を置き、背景（手すりの下の夜の大通り）と光源（右の自販機の白い光、それ以外は暗い夜）を具体的に書いた。禁止に `no daylight, no autumn leaves` を足した
+- 右手の甲のほくろが見えなかった → 「手の甲をカメラに向けて、プレーヤーの上に平らに置く」と姿勢で指定した
+- 編集（P3b〜P3d）はSeedream 5.5で、直前の1枚だけを参照にすると、背景・光・服・ほくろがほぼ変わらなかった。この作り方を他の対のコマ（P4A→P4B）にも使う
+
+**採用したP3aのプロンプト**（上のP3aと置き換える）
+```text
+P3a. Night, 1 a.m. Close-up from above her right shoulder, looking down at her hands resting on a green-painted steel footbridge railing, 50mm equivalent, locked framing. [CHAR-hana] Her right hand lies flat on top of the cassette player with the back of the hand facing the camera, so the mole below the knuckles is clearly visible. Her left thumb has just pressed the eject key: the cassette door stands open at 30 degrees and the cassette has risen halfway out. [PROP-walkman] Below the railing, far down, a wet night avenue is a blur of amber street lamps and red tail lights. Light: a drink vending machine just off frame camera-right throws cold white light across the hands; warm sodium bounce from below the railing; everything else is dark teal night. Composition: the player centered on the rail, both hands entering from the bottom edge. [LOOK-857drive] 1:1. No daylight, no autumn leaves, no smartphones, no printed logos, no readable text or signs, no watermark.
+```
