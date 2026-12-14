@@ -67,3 +67,9 @@ Negatives: no smooth glossy surfaces, no uniform AI beauty faces, no rainbow lig
 ## 動画テスト（2026-12-14、MAGI-2、1080p・4秒・音なし、10クレジット）
 - cut03（サンタが自販機をノック）：0d60ada4-0c13-4a76-aace-110aba2090cc → media/video/cut03_magi2.mp4（1080×1920、25fps、4.24秒）
 - 確認：顔・ひげ・首の蛇は最後まで崩れない。ノック2回、笑みが広がる、煙が出る。手は最初からノックの形で、腕を上げる動きは小さい
+
+## 動画（2026-12-14、MAGI-2、1080p・4秒・音なし、各10クレジット）
+- cut01 adb5dbb4-2a20-4d7b-bbbc-9f09a7a90471／cut02 afcba76c-86dc-4cc7-8852-0752174e01ee／cut04 d0be820f-4c29-4f92-8287-990674193b00
+- cut05 faf9f2c2-9113-4009-a4e8-9ea935c7428a／cut06 d9b3ef9d-fe04-4b7a-a00a-1ff550ed9df6／cut07 66856d82-102f-4ee3-887e-2744dd8417fc
+- 全カット使用可。Seedance での作り直しはなし。cut02 は硬貨が入りきらず、最後に手が離れる（頭の1.5秒だけ使う）。cut05 は振り返りが小さい
+- 仮編集：assemble.sh → santa_rough_v1.mp4（15.0秒、1080×1920、音なし）。13.0秒から0.5秒でエンドカードへフェード。13.5秒以降の静止はエンドカードなので意図どおり
