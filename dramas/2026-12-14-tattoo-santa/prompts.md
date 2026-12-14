@@ -50,3 +50,7 @@ Negatives: no smooth glossy surfaces, no uniform AI beauty faces, no rainbow lig
 - C4 2cef2306-c9f2-4f09-8595-02b9b4f481d0／C5 cdb5a225-5149-47d6-a23e-9294950df5bb／C6 82576a8e-e774-4a23-9028-7b155e7686ed
 - 一覧：media/storyboard_contact.jpg
 - 気になる点：C3は布包みではなく赤い箱＋金のリボンになった。C6は奥の2人が小さく、赤が見えにくい
+
+## 絵コンテ 明るめ版（2026-12-14、各カットを参照して作り直し、各1クレジット）
+- C1 32a1bf27-4bfa-4be6-8167-3140281c2883／C2 db80d2aa-a69d-4cf3-8dcc-180a1752b71d／C3 adfd3ff4-2c3e-40fc-99b5-f5162a1f43b9（赤い布の包み＋生成りのひもに修正）
+- C4 905ad34a-e8ba-4428-bcbb-a16e319533a8／C5 7bc6b7b0-c595-44ad-b2ae-ccb7879a9768／C6 3c88004a-9f18-46b0-9771-d724077af43d（サンタとトナカイを大きく、朝日に）
