@@ -38,3 +38,8 @@ Negatives: no smooth glossy surfaces, no uniform AI beauty faces, no rainbow lig
 - SHEET-santa：5405b19e-a312-41bd-8eef-4b8c5a64aed2（涙のタトゥー：左目の下にある／首の蛇：左の首に出た。指定は右）
 - SHEET-reindeer：b77b529f-182f-441f-b7f4-95bb048278a3（首輪・サングラス・胸と腕のタトゥー：OK）
 - KEY-two：e4143ed4-34dc-4d27-89a6-58dc8ab44ec1（上の2枚を image_references で参照。サンタが缶を見ている＝「見ずに投げる」は出ず）
+
+## 生成記録 v2（2026-12-14、トナカイを動物型に）
+- SHEET-reindeer（v2）：0e94c6d6-6431-4c52-95fb-62e54fb4116f（四つ足・首輪・サングラス・肩と脇腹のタトゥー：OK）
+- KEY-two（v2）：abac9f67-2e5a-453a-8612-de4f01d18a50（サンタがトナカイの首に手を置く絵に変更。参照はサンタ v1＋トナカイ v2）
+- 人型の v1 は media/SHEET-reindeer_v1-humanoid.png、media/KEY-two_v1-humanoid.png

@@ -7,8 +7,9 @@ SANTA, a South American man in his mid-30s, lean and broad-shouldered, warm oliv
 - 首のタトゥーは蛇を選んだ（ファルコンにする場合はここを差し替え）
 - タトゥーに文字は入れない
 
-## REINDEER（固定文）※2026-12-14 差し替え
-REINDEER, an anthropomorphic reindeer with a real reindeer head of coarse grey-brown winter fur and uneven antlers with one chipped tine, on a lean, wiry athletic human body with visible but not bulky muscle, black-ink tattoos on both forearms and across the chest (a compass rose, a swallow, a cracked bell), a chunky black leather collar with heavy steel studs and a steel ring at the front, small round black sunglasses resting on his muzzle, wearing an unzipped faded black nylon bomber jacket over bare chest, grey sweatpants and worn white leather sneakers
+## REINDEER（固定文）※2026-12-14 大場さんの指定で「リアルな動物型」に差し替え
+REINDEER, a real four-legged adult male reindeer, lean and athletic, long legs with visible taut muscle and tendons, coarse grey-brown winter fur with a pale neck mane, damp and clumped with snow, tall uneven antlers with one chipped tine, several black-ink tattoos on patches of shaved skin on his shoulder and flank (a compass rose, a swallow, a cracked bell), a chunky black leather collar with heavy steel studs and a steel ring at the front, small round black sunglasses resting on his muzzle
 
-- 体：ボディビルダーではなく、長距離ランナーのような細さ
+- 服は着ない。2本足で立たない。野生動物の写真のような質感
 - タトゥーに文字は入れない
+- 前の人型版は media/*_v1-humanoid.png に残してある
