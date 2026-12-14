@@ -5,10 +5,8 @@ import {AbsoluteFill, Img, OffthreadVideo, continueRender, delayRender, interpol
 import '@fontsource/anton/400.css';
 import '@fontsource/noto-sans-jp/700.css';
 import '@fontsource/noto-sans-jp/900.css';
-import '@fontsource/cormorant-garamond/500.css';
-import '@fontsource/cormorant-garamond/600.css';
 import '@fontsource/cormorant-garamond/500-italic.css';
-import '@fontsource/cormorant-garamond/600-italic.css';
+import '@fontsource/cormorant-garamond/600.css';
 import {EASE, ramp} from './lib/Polish';
 
 export const W = 1080;
@@ -19,7 +17,7 @@ export const INK = '#17110c'; // 焦げ茶の黒
 export const CREAM = '#fbf3e6';
 export const CHILI = '#e2412b'; // キムチの赤
 export const EMBER = '#ff9a3c'; // 炭火の橙
-export const GRADE = 'contrast(1.05) saturate(1.04) brightness(1.02) sepia(0.12)';
+export const GRADE = 'contrast(1.08) saturate(1.14) brightness(1.03) sepia(0.06)';
 export const SERIF = '"Cormorant Garamond", serif';
 export const GOLD = '#d9b77e';
 export const LATIN = '"Anton", "Noto Sans JP", sans-serif';
@@ -36,8 +34,8 @@ export const useFonts = () => {
     Promise.all([
       document.fonts.load('400 100px Anton', '0123456789.NAMULGIBIERCHESX×-'),
       document.fonts.load('400 100px Anton', "ABCDEFGHIJKLMNOPQRSTUVWXYZ'!&·●"),
-      document.fonts.load('italic 500 100px "Cormorant Garamond"', 'Thank you for the lovely meals. Namul Gibier Koko Shige Unpapa Cheers'),
-      document.fonts.load('600 100px "Cormorant Garamond"', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789.&·—'),
+      document.fonts.load('italic 500 100px "Cormorant Garamond"', 'Thank you for the lovely meals. Hope to see you soon !'),
+      document.fonts.load('600 100px "Cormorant Garamond"', 'TWELVE THIRTEEN KOKO & SHIGE · UNPAPA'),
     ])
       .then(() => continueRender(handle))
       .catch(() => continueRender(handle));
@@ -154,8 +152,8 @@ export const ScanBracket: React.FC<{x: number; y: number; w: number; h: number; 
               opacity={Math.min(1, p * 2)}
               d={`M ${px} ${py + c.sy * arm} L ${px} ${py} L ${px + c.sx * arm} ${py}`}
               fill="none"
-              stroke="rgba(236,214,170,0.95)"
-              strokeWidth={2.5}
+              stroke="rgba(255,250,240,0.98)"
+              strokeWidth={5}
               strokeLinecap="round"
               style={{filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.45))'}}
             />
@@ -170,11 +168,11 @@ export const ScanBracket: React.FC<{x: number; y: number; w: number; h: number; 
             width: w,
             top: lineY - y - (dir === 1 ? tail : 0),
             height: tail,
-            background: `linear-gradient(${dir === 1 ? 180 : 0}deg, rgba(${color},0), rgba(${color},0.16))`,
+            background: `linear-gradient(${dir === 1 ? 180 : 0}deg, rgba(${color},0), rgba(${color},0.32))`,
             mixBlendMode: 'screen',
           }}
         />
-        <div style={{position: 'absolute', left: 0, width: w, top: lineY - y - 1.5, height: 3, background: 'rgba(255,240,210,0.7)', boxShadow: `0 0 10px rgba(${color},0.6)`}} />
+        <div style={{position: 'absolute', left: 0, width: w, top: lineY - y - 1.5, height: 3, background: 'rgba(255,248,232,0.95)', boxShadow: `0 0 12px rgba(${color},0.95)`}} />
       </div>
     </AbsoluteFill>
   );
@@ -223,42 +221,33 @@ export const TearStrips: React.FC<{a: React.ReactNode; b: React.ReactNode; cutAt
 
 // ───────── テロップ（英語）：帯が伸び、文字が下から上がる。hit2 の拍で番号が跳ねる ─────────
 export const pulse = (f: number, at: number, decay = 3) => (f >= at ? Math.exp(-(f - at) / decay) : 0);
-export const DishLabel: React.FC<{no: string; en: string; sub?: string; len: number; hit2?: number; y?: number; color?: string}> = ({no, en, sub, len, hit2, y = 1400}) => {
+export const DishLabel: React.FC<{no: string; en: string; sub?: string; len: number; hit2?: number; y?: number; color?: string}> = ({
+  no,
+  en,
+  sub,
+  len,
+  hit2,
+  y = 1430,
+  color = CHILI,
+}) => {
   const f = useCurrentFrame();
-  const a = ramp(f, 0, 16, EASE.out);
-  const line = ramp(f, 2, 20, EASE.smooth);
-  const h2 = hit2 === undefined ? 1 : ramp(f, hit2 - 2, 14, EASE.out);
-  const out = ramp(f, len - 6, 6, EASE.linear);
-  const chars = Array.from(en);
+  const bar = ramp(f, 0, 7, EASE.snappy);
+  const up = ramp(f, 2, 9, EASE.snappy);
+  const out = ramp(f, len - 5, 5, EASE.exit);
+  const fs = en.length > 9 ? 120 : 160;
+  const tw = en.length * fs * 0.5 + 90;
+  const h2 = hit2 === undefined ? 1 : ramp(f, hit2, 6, EASE.overshoot);
+  const p2 = hit2 === undefined ? 0 : pulse(f, hit2);
   return (
     <AbsoluteFill style={{pointerEvents: 'none', opacity: 1 - out}}>
-      <div style={{position: 'absolute', left: 80, top: y - 60, fontFamily: SERIF, fontWeight: 600, fontSize: 34, letterSpacing: 10, color: GOLD, opacity: a}}>No. {no}</div>
-      <div style={{position: 'absolute', left: 76, top: y, whiteSpace: 'nowrap'}}>
-        {chars.map((c, i) => {
-          const p = ramp(f, 1 + i * 0.9, 14, EASE.out);
-          return (
-            <span key={i} style={{display: 'inline-block', fontFamily: SERIF, fontStyle: 'italic', fontWeight: 500, fontSize: en.length > 11 ? 118 : 140, color: CREAM, opacity: p, filter: `blur(${(1 - p) * 8}px)`, transform: `translateY(${(1 - p) * 18}px)`, textShadow: '0 4px 24px rgba(0,0,0,0.55)', whiteSpace: 'pre'}}>
-              {c}
-            </span>
-          );
-        })}
+      <div style={{position: 'absolute', left: 60, top: y - 76, display: 'flex', alignItems: 'center', gap: 16, opacity: Math.min(1, h2 * 1.5), transform: `translateY(${(1 - h2) * 20}px)`}}>
+        <span style={{fontFamily: LATIN, fontSize: 44, color: INK, background: CREAM, padding: '0 14px', transform: `scale(${1 + 0.25 * p2})`, display: 'inline-block'}}>{no}</span>
+        {sub && <span style={{fontFamily: LATIN, fontSize: 44, color: CREAM, letterSpacing: 8, textShadow: '0 2px 10px rgba(0,0,0,0.5)'}}>{sub}</span>}
       </div>
-      <div style={{position: 'absolute', left: 80, top: y + 190, width: 420 * line, height: 1.5, background: GOLD}} />
-      {sub && <div style={{position: 'absolute', left: 80, top: y + 214, fontFamily: SERIF, fontWeight: 600, fontSize: 34, letterSpacing: 12, color: CREAM, opacity: h2, transform: `translateY(${(1 - h2) * 10}px)`}}>{sub}</div>}
-    </AbsoluteFill>
-  );
-};
-
-// 上品な切り替え：ぼかしながら溶け、暖かい光が横切る
-export const Dissolve: React.FC<{a: React.ReactNode; b: React.ReactNode; dur: number}> = ({a, b, dur}) => {
-  const f = useCurrentFrame();
-  const t = EASE.smooth(Math.min(1, Math.max(0, f / dur)));
-  const leak = Math.sin(Math.PI * t);
-  return (
-    <AbsoluteFill style={{background: INK}}>
-      <AbsoluteFill style={{opacity: 1 - t, filter: `blur(${t * 14}px)`}}>{a}</AbsoluteFill>
-      <AbsoluteFill style={{opacity: t, filter: `blur(${(1 - t) * 14}px)`}}>{b}</AbsoluteFill>
-      <AbsoluteFill style={{mixBlendMode: 'screen', opacity: 0.55 * leak, background: `radial-gradient(ellipse 60% 90% at ${20 + 60 * t}% 45%, rgba(255,190,120,0.9), rgba(255,140,60,0.25) 45%, transparent 75%)`}} />
+      <div style={{position: 'absolute', left: 40, top: y, height: fs * 1.18, width: tw * bar, background: color, boxShadow: '0 18px 40px rgba(0,0,0,0.35)'}} />
+      <div style={{position: 'absolute', left: 80, top: y, height: fs * 1.18, overflow: 'hidden'}}>
+        <div style={{fontFamily: LATIN, fontSize: fs, lineHeight: `${fs * 1.18}px`, color: CREAM, letterSpacing: 3, transform: `translateY(${(1 - up) * fs * 1.2}px)`, whiteSpace: 'nowrap'}}>{en}</div>
+      </div>
     </AbsoluteFill>
   );
 };

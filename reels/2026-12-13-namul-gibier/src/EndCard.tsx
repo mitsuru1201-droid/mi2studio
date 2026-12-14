@@ -52,14 +52,14 @@ export const EndCard: React.FC<{beat: number; len: number}> = ({beat: B, len}) =
   const fadeIn = ramp(f, 0, 16, EASE.smooth);
   const fadeOut = ramp(f, len - 24, 24, EASE.smooth);
   // 金の額縁：四辺を一筆で描く（draw-svg-trace）
-  const frame = ramp(f, 4, B * 2.5, EASE.smooth);
+  const frame = ramp(f, 4, B * 2, EASE.smooth);
   const fx = 70;
   const fy = 250;
   const fw = W - 140;
   const fh = H - 500;
   const per = 2 * (fw + fh);
-  const rule = ramp(f, B * 4.5, 24, EASE.smooth);
-  const diamond = ramp(f, B * 4.5 + 10, 14, EASE.out);
+  const rule = ramp(f, B * 3, 24, EASE.smooth);
+  const diamond = ramp(f, B * 3 + 10, 14, EASE.out);
   return (
     <AbsoluteFill style={{opacity: fadeIn}}>
       <AbsoluteFill style={{background: INK}} />
@@ -68,20 +68,20 @@ export const EndCard: React.FC<{beat: number; len: number}> = ({beat: B, len}) =
 
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
         <rect x={fx} y={fy} width={fw} height={fh} fill="none" stroke={GOLD} strokeWidth={1.5} strokeDasharray={per} strokeDashoffset={per * (1 - frame)} />
-        <rect x={fx + 16} y={fy + 16} width={fw - 32} height={fh - 32} fill="none" stroke={GOLD} strokeOpacity={0.45} strokeWidth={1} strokeDasharray={per} strokeDashoffset={per * (1 - ramp(f, 12, B * 2.5, EASE.smooth))} />
+        <rect x={fx + 16} y={fy + 16} width={fw - 32} height={fh - 32} fill="none" stroke={GOLD} strokeOpacity={0.45} strokeWidth={1} strokeDasharray={per} strokeDashoffset={per * (1 - ramp(f, 12, B * 2, EASE.smooth))} />
       </svg>
 
-      <Line text="TWELVE · THIRTEEN · TWENTY TWENTY-SIX" at={B * 1} size={28} y={420} color={GOLD} italic={false} weight={600} spacing={8} stagger={0.25} />
+      <Line text="TWELVE · THIRTEEN · TWENTY TWENTY-SIX" at={B * 0.5} size={28} y={420} color={GOLD} italic={false} weight={600} spacing={8} stagger={0.25} />
 
-      <Line text="Thank you for" at={B * 2} size={128} y={700} />
-      <Line text="the lovely meals." at={B * 3} size={128} y={850} />
+      <Line text="Thank you for" at={B * 1} size={128} y={700} />
+      <Line text="the lovely meals." at={B * 2} size={128} y={850} />
 
       <div style={{position: 'absolute', left: 540 - 220 * rule, top: 1060, width: 440 * rule, height: 1.5, background: `linear-gradient(90deg, transparent, ${GOLD} 25%, ${GOLD} 75%, transparent)`}} />
       <div style={{position: 'absolute', left: 533, top: 1054, width: 14, height: 14, background: INK, border: `1.5px solid ${GOLD}`, transform: `rotate(45deg) scale(${diamond})`}} />
 
-      <Line text="Hope to see you soon !" at={B * 5} size={74} y={1110} color={GOLD} stagger={0.7} />
+      <Line text="Hope to see you soon !" at={B * 3.5} size={74} y={1110} color={GOLD} stagger={0.7} />
 
-      <Line text="KOKO & SHIGE  ·  UNPAPA" at={B * 7} size={32} y={1400} italic={false} weight={600} spacing={12} stagger={0.3} />
+      <Line text="KOKO & SHIGE  ·  UNPAPA" at={B * 5} size={32} y={1400} italic={false} weight={600} spacing={12} stagger={0.3} />
 
       {/* 金の粉がゆっくり昇る */}
       {Array.from({length: 22}, (_, i) => {

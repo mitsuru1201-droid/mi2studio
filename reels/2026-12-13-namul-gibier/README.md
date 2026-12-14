@@ -42,3 +42,10 @@
 - Names: **Koko & Shige** (Namul) × **Unpapa** (Gibier = wild boar). Paella pan keeps the **HUGE!!** punch (the only full-frame impact).
 - New elegant end card: "Thank you for the lovely meals. / Hope to see you soon !" inside a hand-drawn gold frame.
 - Length ≈ 31s (58 beats after the drop). Outputs: `out/namul-gibier-1213-v4-{hq,nobgm,insta}.mp4`.
+
+## v5 — v2 look, slower & brighter music (current)
+- Back to the v2 punchy style (Anton captions, beat meter, tear cut, HUGE!! / CHEERS! freeze).
+- BGM replaced with `public/audio/bright-a.mp3` — ElevenLabs Music generated instrumental, bright acoustic pop, ~96 BPM (was House Vibez ~122 BPM). Beat grid: first kick at 10.00s → frame 91, BEAT = 18.747f (librosa-measured).
+- Names fixed: KOKO & SHIGE / UNPAPA; gibier labelled WILD BOAR.
+- Elegant gold end card (`src/EndCard.tsx`): "Thank you for the lovely meals. / Hope to see you soon !".
+- Length ≈ 37s. Outputs: `out/namul-gibier-1213-v5-{hq,nobgm,insta}.mp4`.
