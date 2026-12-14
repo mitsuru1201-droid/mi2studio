@@ -17,6 +17,7 @@
 | Instagram運用・リール企画・競合分析 | Instagramエージェントスキル（13スキル） | `/ig-reel` 等（導入確認が取れていない場合は報告） |
 | 動画編集（カット・字幕・テロップ） | リポジトリ内の動画編集スキル | 使用したスキル名を完了報告に必ず書く |
 | デザインのテイスト判断 | Waviboy taste kit | `taste/` |
+| ミニチュア人形3Dアニメのテイストで動画を作る | ミニチュア人形リアリズム テイストキット | `taste/miniature-doll-3d/` を参照 |
 | HTMLから動画生成・編集スタイルプリセット | HyperFrames | `hyperframes/` |
 | トーキングヘッド動画をReels化 | ghost-editor | `ghost-editor-test/` |
 | 3D資産（人物・車・商品の固定） | Blender（MCP） | 接続できない場合は報告して止まる |
