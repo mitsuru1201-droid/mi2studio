@@ -57,3 +57,9 @@ Negatives: no smooth glossy surfaces, no uniform AI beauty faces, no rainbow lig
 
 ## サンタ追加カット（2026-12-14、各1クレジット）
 - S1 a43d162b-c2a1-4f32-9946-18a213d1b3f1／S2 3de4c9cf-b8e4-4b4f-8925-899d2919b5a8／S3 44d4dd57-32e5-448e-b3c5-ef690cbfeed4
+
+## リアル版（2026-12-14、GPT Image 2.6 quality high・2k、各2クレジット）
+- 全カット共通の頭：Real live-action photograph, a still frame from a film shot on location, not an illustration, not a painting, not CGI ... ARRI Alexa 35, vintage spherical 85mm, Kodak Portra 400 style grade
+- cut01 0408fbdc-304a-40cc-9b62-f10306312aa8／cut02 6d06cf73-4c17-4a06-8b95-ce63c2b067bb／cut03 e43fc825-5e3b-4fa5-a5f5-fb321801f522（涙のタトゥーが見える角度に）
+- cut04 1fb9290a-6f01-4663-9e5f-1a86107bd2bd／cut05 132aa4d4-78af-44a8-a1ef-3a20d9d9d949／cut06 904f6b32-6439-4365-8866-fc0da38944c4
+- cut07 cdd2f925-d478-4511-9f76-ac2e664e7b8a（トナカイのサングラスあり）
