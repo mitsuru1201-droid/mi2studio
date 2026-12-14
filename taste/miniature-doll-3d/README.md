@@ -45,3 +45,9 @@ photorealistic human, anime, cartoon flat shading, glossy plastic toy, perfect s
 ## サンプル（2026-12-14、GPT Image 2 / 9:16 / 2k / high）
 - `samples/woman_30s.png`：日本人30代女性。夕景のマンションの窓辺、ボブ髪、ベージュのカーディガン。
 - `samples/man_30s.png`：日本人30代男性。夕方の駅ホーム、紺スーツ、革の鞄。
+
+### オシャレ寄りバリエーション（2026-12-14）
+「疲れ・シワ」を弱め、服・場所・光をファッション誌寄りにした版。変化劇ではなく、キャラ紹介やブランドの世界観カットに使う。
+- `samples/woman_30s_chic.png`：ミニマルなコンクリートのカフェ、クリームのウールコート、低めのまとめ髪、金のフープピアス。
+- `samples/man_30s_chic.png`：代官山の並木道、チャコールのコート＋黒タートル、べっ甲の丸メガネ。
+- 追加したプロンプト要素：`fashion editorial portrait`、`muted beige/ivory/charcoal palette`、`Kodak Portra 400 film look, gentle highlight bloom, fine grain`、`50mm lens, magazine cover composition`、表情は `quiet confident half-smile`。
