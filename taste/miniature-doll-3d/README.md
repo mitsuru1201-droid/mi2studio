@@ -26,6 +26,8 @@
 3. 商品登場（5〜10秒）：美容液のドロッパー、雫のクローズアップ。使用場面がクライマックス（Mayaデータの商品使用場面1.4倍と一致）。
 4. 変化（10〜19秒）：顔に塗る→肌が艶めき、シワが薄れる過程を顔の超クローズアップで見せる。ビフォーアフターを言葉でなく質感の変化で語る。
 
+> 登録済みキャラ（Higgsfield Element ID つき）は `characters.md` を参照。
+
 ## スタイルロック（生成プロンプト用・英語）
 ```
 miniature doll-like 3D character with a large round head and small body, sculpted clay-and-porcelain skin texture, carved wrinkle grooves, thick red lips, heavy eyelids, hair sculpted in solid carved strands, oversized hands with thick fingers, photorealistic miniature diorama, real-world location background with warm sunset window light, shallow depth of field, cinematic 35mm lens, slow push-in camera, vertical 9:16, no text, no logos, no watermark
