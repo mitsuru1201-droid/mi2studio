@@ -29,8 +29,7 @@ export const useFonts = () => {
   React.useEffect(() => {
     Promise.all([
       document.fonts.load('400 100px Anton', '0123456789.NAMULGIBIERCHESX×-'),
-      document.fonts.load('900 100px "Noto Sans JP"', 'ナムルジビエこことしげうんぱぱごちそうさまでしたカンパイデカッ！'),
-      document.fonts.load('700 40px "Noto Sans JP"', 'キムチにんじん赤かぶ春雨仕込み炭火切り分け塩胡椒の冬ごはん会'),
+      document.fonts.load('400 100px Anton', "ABCDEFGHIJKLMNOPQRSTUVWXYZ'!&·●"),
     ])
       .then(() => continueRender(handle))
       .catch(() => continueRender(handle));
@@ -214,23 +213,34 @@ export const TearStrips: React.FC<{a: React.ReactNode; b: React.ReactNode; cutAt
   );
 };
 
-// ───────── テロップ：赤い帯が伸び、文字が下から上がる（type-entrance） ─────────
-export const DishLabel: React.FC<{no: string; en: string; jp: string; len: number; y?: number; color?: string}> = ({no, en, jp, len, y = 1440, color = CHILI}) => {
+// ───────── テロップ（英語）：帯が伸び、文字が下から上がる。hit2 の拍で番号が跳ねる ─────────
+export const pulse = (f: number, at: number, decay = 3) => (f >= at ? Math.exp(-(f - at) / decay) : 0);
+export const DishLabel: React.FC<{no: string; en: string; sub?: string; len: number; hit2?: number; y?: number; color?: string}> = ({
+  no,
+  en,
+  sub,
+  len,
+  hit2,
+  y = 1430,
+  color = CHILI,
+}) => {
   const f = useCurrentFrame();
   const bar = ramp(f, 0, 7, EASE.snappy);
-  const up = ramp(f, 3, 9, EASE.snappy);
-  const en1 = ramp(f, 6, 8, EASE.out);
+  const up = ramp(f, 2, 9, EASE.snappy);
   const out = ramp(f, len - 5, 5, EASE.exit);
-  const fs = jp.length > 5 ? 118 : 150;
+  const fs = en.length > 9 ? 120 : 160;
+  const tw = en.length * fs * 0.5 + 90;
+  const h2 = hit2 === undefined ? 1 : ramp(f, hit2, 6, EASE.overshoot);
+  const p2 = hit2 === undefined ? 0 : pulse(f, hit2);
   return (
     <AbsoluteFill style={{pointerEvents: 'none', opacity: 1 - out}}>
-      <div style={{position: 'absolute', left: 64, top: y - 74, display: 'flex', alignItems: 'baseline', gap: 18, opacity: en1, transform: `translateX(${(1 - en1) * -30}px)`}}>
-        <span style={{fontFamily: LATIN, fontSize: 44, color: CREAM, letterSpacing: 2, textShadow: '0 2px 10px rgba(0,0,0,0.5)'}}>{no}</span>
-        <span style={{fontFamily: LATIN, fontSize: 44, color: CREAM, letterSpacing: 10, textShadow: '0 2px 10px rgba(0,0,0,0.5)'}}>{en}</span>
+      <div style={{position: 'absolute', left: 60, top: y - 76, display: 'flex', alignItems: 'center', gap: 16, opacity: Math.min(1, h2 * 1.5), transform: `translateY(${(1 - h2) * 20}px)`}}>
+        <span style={{fontFamily: LATIN, fontSize: 44, color: INK, background: CREAM, padding: '0 14px', transform: `scale(${1 + 0.25 * p2})`, display: 'inline-block'}}>{no}</span>
+        {sub && <span style={{fontFamily: LATIN, fontSize: 44, color: CREAM, letterSpacing: 8, textShadow: '0 2px 10px rgba(0,0,0,0.5)'}}>{sub}</span>}
       </div>
-      <div style={{position: 'absolute', left: 40, top: y, height: fs * 1.32, width: (jp.length * fs + 80) * bar, background: color, transformOrigin: 'left', boxShadow: '0 18px 40px rgba(0,0,0,0.35)'}} />
-      <div style={{position: 'absolute', left: 80, top: y, height: fs * 1.32, overflow: 'hidden'}}>
-        <div style={{fontFamily: JP, fontWeight: 900, fontSize: fs, lineHeight: `${fs * 1.32}px`, color: CREAM, transform: `translateY(${(1 - up) * fs * 1.2}px)`, whiteSpace: 'nowrap'}}>{jp}</div>
+      <div style={{position: 'absolute', left: 40, top: y, height: fs * 1.18, width: tw * bar, background: color, boxShadow: '0 18px 40px rgba(0,0,0,0.35)'}} />
+      <div style={{position: 'absolute', left: 80, top: y, height: fs * 1.18, overflow: 'hidden'}}>
+        <div style={{fontFamily: LATIN, fontSize: fs, lineHeight: `${fs * 1.18}px`, color: CREAM, letterSpacing: 3, transform: `translateY(${(1 - up) * fs * 1.2}px)`, whiteSpace: 'nowrap'}}>{en}</div>
       </div>
     </AbsoluteFill>
   );
