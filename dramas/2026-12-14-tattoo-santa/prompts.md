@@ -43,3 +43,10 @@ Negatives: no smooth glossy surfaces, no uniform AI beauty faces, no rainbow lig
 - SHEET-reindeer（v2）：0e94c6d6-6431-4c52-95fb-62e54fb4116f（四つ足・首輪・サングラス・肩と脇腹のタトゥー：OK）
 - KEY-two（v2）：abac9f67-2e5a-453a-8612-de4f01d18a50（サンタがトナカイの首に手を置く絵に変更。参照はサンタ v1＋トナカイ v2）
 - 人型の v1 は media/SHEET-reindeer_v1-humanoid.png、media/KEY-two_v1-humanoid.png
+
+## 絵コンテ生成記録（2026-12-14、GPT Image 2.6、各1クレジット）
+- SHEET-girl：6e074c11-a823-4ce0-972b-41f23502886a
+- C1 6af5dd26-e076-4d38-93ea-587cbf7c3278／C2 5daff5a7-8556-47dc-9340-973bd8042083／C3 52d51b35-0b1d-436e-8b0b-b6a2da1c2de3
+- C4 2cef2306-c9f2-4f09-8595-02b9b4f481d0／C5 cdb5a225-5149-47d6-a23e-9294950df5bb／C6 82576a8e-e774-4a23-9028-7b155e7686ed
+- 一覧：media/storyboard_contact.jpg
+- 気になる点：C3は布包みではなく赤い箱＋金のリボンになった。C6は奥の2人が小さく、赤が見えにくい
