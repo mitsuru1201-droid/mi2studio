@@ -1,3 +1,0 @@
-
-[ocio]
-opencolorio>=2.3

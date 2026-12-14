@@ -1,2 +1,0 @@
-[console_scripts]
-subtitle-skill = subtitle_skill.cli:main

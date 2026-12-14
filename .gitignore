@@ -9,3 +9,5 @@ next-env.d.ts
 !.env.example
 .DS_Store
 npm-debug.log*
+*.egg-info/
+__pycache__/
