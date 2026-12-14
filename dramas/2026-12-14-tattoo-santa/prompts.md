@@ -78,3 +78,12 @@ Negatives: no smooth glossy surfaces, no uniform AI beauty faces, no rainbow lig
 - 最初のコマ：1b2f8562-ea39-4578-af9d-c8fc5e9beb9e（GPT Image 2.6 high・2k、2クレジット）media/real/cut035_can.png
 - 最後のコマ：d137ce13-3dbe-43ac-8616-79309020544d（Seedream 5.5 で最初のコマから缶だけ差し替え）media/real/cut035_gift.png
 - 動画：c1e7b596-fdcb-4350-b420-65bde0b6155d（MAGI-2、最初と最後のコマ指定、4秒、10クレジット）media/video/cut035_magi2.mp4
+
+## 音（仕上げ・2026-12-14）
+- 効果音：Epidemic Sound（Higgsfield `search_sound_effects`→`download_sound_effect`）10本。ライセンス素材なので `finish/sfx/` はリポジトリに入れない（`.gitignore`）
+  - knock `a4281fe0-…`（Metal Garage Door Knocking 02）／coin `e67aba81-…`（Coin Into Slot Machine 02）／can `6ed53e66-…`（Vending Machine Drop Bottle 01、10.2秒から）
+  - magic `bf4716be-…`（Magic Shimmer Transform 04）／bell `65ca77c2-…`（Sleigh Bells Shake Singles）／hum `79b06632-…`（Vending Machine Loud Hum）
+  - train `0e176e0d-…`（Train Pass By, Bridge 02）／cloth `0f2f107c-…`（Cloth Movement Fast 01）／steps `ebb31a8a-…`（Walk Wet Snow 01）／hooves `be1485de-…`（Horse Walking On Pavement）
+- BGM：ElevenLabs Music v2.5（Higgsfield）15秒・インスト、job `24eed043-7d65-4977-b73b-8d0b5a49e08a`、2.18クレジット。9秒まで無音→12秒で最大→最後の和音で終わる
+- ミックス：`finish/mix.sh`。-14.4 LUFS／ピーク -1.7 dBTP
+- 検品：qc-skill（映像・音声とも PASS）、`finish/qc/sync_sheet.jpg`（look.py の静止画＋波形）で同期を目視

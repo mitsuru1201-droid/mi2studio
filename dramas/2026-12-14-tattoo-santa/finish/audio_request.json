@@ -1,0 +1,13 @@
+{ "lines": [
+  {"id":"hum","text":"-","sfx":["vending machine hum"]},
+  {"id":"train","text":"-","sfx":["distant train passing"]},
+  {"id":"lighter","text":"-","sfx":["cigarette drag inhale"]},
+  {"id":"coin","text":"-","sfx":["coin insert vending machine"]},
+  {"id":"knock","text":"-","sfx":["knock on metal"]},
+  {"id":"candrop","text":"-","sfx":["can drop vending machine"]},
+  {"id":"magic","text":"-","sfx":["magic sparkle shimmer"]},
+  {"id":"bell","text":"-","sfx":["sleigh bells"]},
+  {"id":"cloth","text":"-","sfx":["fabric rustle"]},
+  {"id":"steps","text":"-","sfx":["footsteps snow"]},
+  {"id":"wind","text":"-","sfx":["cold wind ambience"]}
+], "bgm": {"mode":"none"} }

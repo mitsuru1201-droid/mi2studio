@@ -1,0 +1,1 @@
+{"operation": "check", "kind": "audio", "input": "santa_final_v1.mp4", "rules": {"audio": {"require_audio_stream": true, "expected_sample_rate": 48000, "expected_channels": 2, "integrated_loudness_target_lufs": -14, "integrated_loudness_tolerance_lu": 1.0, "max_true_peak_dbfs": -1.0, "max_leading_silence_sec": 0.5, "max_internal_silence_sec": 1.5}}}
