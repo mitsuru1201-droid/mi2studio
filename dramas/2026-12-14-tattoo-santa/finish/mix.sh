@@ -3,7 +3,9 @@
 # 効果音は Epidemic Sound（Higgsfield経由でダウンロード）。sfx/ と bgm.mp3 はライセンス素材なのでリポジトリに入れない
 set -euo pipefail
 cd "$(dirname "$0")"
-V=../santa_rough_v2.mp4
+# 使い方: bash finish/mix.sh [入力=santa_rough_v2.mp4] [出力=santa_final_v1.mp4]（このドラマのフォルダ基準）
+V=../${1:-santa_rough_v2.mp4}
+OUT=../${2:-santa_final_v1.mp4}
 S=sfx
 # 書式: 入力ファイル  素材の開始秒  長さ  タイムライン上の秒  音量  追加フィルタ
 CUES=(
@@ -41,6 +43,6 @@ g(){ echo "$J" | python3 -c "import sys,json;print(json.load(sys.stdin)['$1'])";
 # 一瞬の大きい音（ノック・缶）で上げ幅が止まらないよう、ゲイン→リミッターの順にする
 GAIN=$(python3 -c "print(round(-14-float('$(g input_i)')+2.3,2))")
 LN="volume=${GAIN}dB,alimiter=limit=0.72:attack=1:release=60:level=disabled"
-ffmpeg -v error -y -i "$V" -i "$TMP/premix.wav" -map 0:v -map 1:a -af "$LN" -c:v copy -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart ../santa_final_v1.mp4
+ffmpeg -v error -y -i "$V" -i "$TMP/premix.wav" -map 0:v -map 1:a -af "$LN" -c:v copy -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart "$OUT"
 rm -rf "$TMP"
 echo done

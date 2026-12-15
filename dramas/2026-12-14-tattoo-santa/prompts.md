@@ -87,3 +87,12 @@ Negatives: no smooth glossy surfaces, no uniform AI beauty faces, no rainbow lig
 - BGM：ElevenLabs Music v2.5（Higgsfield）15秒・インスト、job `24eed043-7d65-4977-b73b-8d0b5a49e08a`、2.18クレジット。9秒まで無音→12秒で最大→最後の和音で終わる
 - ミックス：`finish/mix.sh`。-14.4 LUFS／ピーク -1.7 dBTP
 - 検品：qc-skill（映像・音声とも PASS）、`finish/qc/sync_sheet.jpg`（look.py の静止画＋波形）で同期を目視
+
+## Seedance 2.0 fast 比較版（2026-12-15、720p・4秒・音なし、各10クレジット、MAGI-2と同じ最初のコマ・同じ指示）
+- cut01 8320157f-1ef9-4b21-9a22-8c4db5073285／cut02 51245217-26de-4c71-a3fb-f853332d2f89／cut03 5dcde0de-e180-49d2-8834-9acccc6d7f14
+- cut035 ed7e0154-97f1-4293-9051-f79b8e3521b4（最初と最後のコマ指定）／cut04 dc0a76a0-8f4a-4b45-94ac-9f8498a0bc91／cut05 d5085e77-93d8-4551-b158-5f7bb545974d
+- cut06 1efb6a21-cb77-4144-92f0-17a5a00bf6d2／cut07 0685452a-6050-435f-b59f-0be427234b0d
+- 出力：720×1280・24fps・4.04秒。全カット使用可。cut02 は硬貨が入らず指で引き戻す（MAGI-2 も入りきらない）
+- 仮編集：`bash assemble.sh seedance20fast santa_rough_seedance.mp4`（MAGI-2 版と同じ切り出し位置。1080×1920・25fpsに拡大）
+- 比較動画：`bash compare.sh` → `bash finish/mix.sh santa_compare_silent.mp4 santa_compare_v1.mp4`。左右に並べた縦型15秒、-14.4 LUFS。効果音はこの動画用にダウンロードし直した
+- 検品：qc-skill（映像・音声とも PASS）、`finish/qc/compare_sheet.png`
