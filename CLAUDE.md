@@ -82,6 +82,7 @@ HyperFrames・Remotion・three.jsで**作る**ところまでは既存スキル�
 | 脚本・台本からショットリスト、絵コンテ・キーフレームのプロンプト、編集タイムラインを作る | cinematic-director | `.claude/skills/cinematic-director`。監督スタイルの見立ても使える。講座ドラマは落ち着いた演出を指定する |
 | 縦型15〜30秒のAIショートドラマ | waviboy-drama | `.claude/skills/waviboy-drama`（`waviboy/waviboy.md`、`studio857/STYLE.md`、`.agents/product-marketing.md` を参照） |
 | Instagramリール企画、フック採点 | ig-reel | `.claude/skills/ig-reel` |
+| AI人物の生成・顔固定・派生・動画化、ドラマ用キャラクターシート、マルチショット動画のプロンプト | character-master-portrait | `.claude/skills/character-master-portrait`（型0〜4）。架空の成人のみ。生成前にプロンプト・モデル・見込みクレジットを見せて承認を取る |
 | 30秒CM・商品PR動画の企画とプロンプト | Commercial Pipeline | `creative-skills/commercial-pipeline/` で開く、`/commercial-pipeline` |
 | アニメーション短編・参照画像で一貫性を保つ短編 | Animated Short Films | `creative-skills/animated-short-film/` で開く、`/animate` |
 | ナレーション付き3Dアニメ短編 | 3D Animated Videos | `creative-skills/animation/` で開く、`/3d-animation` |
@@ -95,8 +96,8 @@ HyperFrames・Remotion・three.jsで**作る**ところまでは既存スキル�
 | 台本制作全般の前提数字・構成判断 | Mayaデータ | `maya-data.md`（無ければ報告） |
 | 台本・投稿の型（ループ構造・反復） | seo.bros／artgrowthclub ノウハウ | 適用先は産後セラピスト向けと857向けのみ |
 | 3D資産（人物・車・商品の固定） | Blender（MCP） | 接続できない場合は報告して止まる |
-| 営業先選定・打診文・提案資料・コピー・集客設計 | Marketing Skills（53スキル） | 未統合（`claude/857-studio-marketing-setup-za4l10` ブランチの `marketing/`）。報告して止まる |
-| Instagram運用（ig-reel以外の12スキル） | Instagramエージェントスキル | 大場さんのPCの個人用スキル。このリポジトリには未統合 |
+| 営業先選定・打診文・提案資料・コピー・集客設計 | Marketing Skills（52スキル） | 統合済み（`.claude/skills/`、2026-12-16）。image は有料API（OpenAI／Replicate）のため除外 |
+| Instagram運用（ig-reel以外の12スキル） | Instagramエージェントスキル | 統合済み（`.claude/skills/ig-*`、2026-12-16）。`~/.claude/instagram/` の voice・log・swipe・plan はPCにのみあり、無ければ読まずに進む |
 | ミニチュア人形3Dアニメのテイスト | ミニチュア人形リアリズム テイストキット | 未統合（`claude/gifted-johnson-kgo7s6` ブランチの `taste/miniature-doll-3d/`） |
 | 冒頭フックの型 | Hook Library | 未作成。当面は `.claude/skills/ig-reel/hooks.json` を使う |
 | トーキングヘッド動画をReels化 | ghost-editor | 未構築・出どころ未確定。報告して止まる |
