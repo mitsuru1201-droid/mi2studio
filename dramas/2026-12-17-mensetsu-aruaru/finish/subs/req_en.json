@@ -1,0 +1,138 @@
+{
+ "operation": "generate",
+ "workspace": "/home/user/mi2studio/dramas/2026-12-17-mensetsu-aruaru/finish/subs",
+ "format": "srt",
+ "output_path": "ep01_en.srt",
+ "subtitle": {
+  "id": "ep01-en",
+  "language": "en",
+  "cues": [
+   {
+    "id": "c01",
+    "start": 0.1,
+    "end": 1.62,
+    "text": "Why do you want to work here?"
+   },
+   {
+    "id": "c02",
+    "start": 1.7,
+    "end": 2.8,
+    "text": "Because the pay is good."
+   },
+   {
+    "id": "c03",
+    "start": 2.87,
+    "end": 4.05,
+    "text": "What's your greatest strength?"
+   },
+   {
+    "id": "c04",
+    "start": 4.13,
+    "end": 5.22,
+    "text": "Counting money."
+   },
+   {
+    "id": "c05",
+    "start": 5.3,
+    "end": 6.65,
+    "text": "Who do you respect most?"
+   },
+   {
+    "id": "c06",
+    "start": 6.73,
+    "end": 7.55,
+    "text": "Shibusawa Eiichi."
+   },
+   {
+    "id": "c07",
+    "start": 7.55,
+    "end": 8.45,
+    "text": "Before that, Fukuzawa Yukichi."
+   },
+   {
+    "id": "c08",
+    "start": 8.53,
+    "end": 9.45,
+    "text": "Any hobbies?"
+   },
+   {
+    "id": "c09",
+    "start": 9.53,
+    "end": 10.65,
+    "text": "Updating my bankbook."
+   },
+   {
+    "id": "c10",
+    "start": 10.73,
+    "end": 12.05,
+    "text": "Are you okay with overtime?"
+   },
+   {
+    "id": "c11",
+    "start": 12.13,
+    "end": 13.05,
+    "text": "At what rate?"
+   },
+   {
+    "id": "c12",
+    "start": 13.13,
+    "end": 14.52,
+    "text": "Where do you see yourself in five years?"
+   },
+   {
+    "id": "c13",
+    "start": 14.6,
+    "end": 15.52,
+    "text": "In yen?"
+   },
+   {
+    "id": "c14",
+    "start": 15.6,
+    "end": 17.12,
+    "text": "Fine. Anything — other than money."
+   },
+   {
+    "id": "c15",
+    "start": 19.6,
+    "end": 20.95,
+    "text": "...Do you cover transport costs?"
+   },
+   {
+    "id": "c16",
+    "start": 22.58,
+    "end": 23.30,
+    "text": "What's the benefit"
+   },
+   {
+    "id": "c17",
+    "start": 23.30,
+    "end": 24.15,
+    "text": "of hiring you?"
+   },
+   {
+    "id": "c18",
+    "start": 26.42,
+    "end": 27.3,
+    "text": "I'll give you both"
+   },
+   {
+    "id": "c19",
+    "start": 27.3,
+    "end": 28.15,
+    "text": "a raise."
+   },
+   {
+    "id": "c20",
+    "start": 28.25,
+    "end": 29.95,
+    "text": "...Sir, let's hire her."
+   }
+  ]
+ },
+ "constraints": {
+  "max_lines": 1,
+  "max_chars_per_line": 42,
+  "reading_speed_cps": 20,
+  "min_duration": 0.7
+ }
+}

@@ -1,0 +1,80 @@
+1
+00:00:00,100 --> 00:00:01,620
+Why do you want to work here?
+
+2
+00:00:01,700 --> 00:00:02,800
+Because the pay is good.
+
+3
+00:00:02,870 --> 00:00:04,050
+What's your greatest strength?
+
+4
+00:00:04,130 --> 00:00:05,220
+Counting money.
+
+5
+00:00:05,300 --> 00:00:06,650
+Who do you respect most?
+
+6
+00:00:06,730 --> 00:00:07,550
+Shibusawa Eiichi.
+
+7
+00:00:07,550 --> 00:00:08,450
+Before that, Fukuzawa Yukichi.
+
+8
+00:00:08,530 --> 00:00:09,450
+Any hobbies?
+
+9
+00:00:09,530 --> 00:00:10,650
+Updating my bankbook.
+
+10
+00:00:10,730 --> 00:00:12,050
+Are you okay with overtime?
+
+11
+00:00:12,130 --> 00:00:13,050
+At what rate?
+
+12
+00:00:13,130 --> 00:00:14,520
+Where do you see yourself in five years?
+
+13
+00:00:14,600 --> 00:00:15,520
+In yen?
+
+14
+00:00:15,600 --> 00:00:17,120
+Fine. Anything — other than money.
+
+15
+00:00:19,600 --> 00:00:20,950
+...Do you cover transport costs?
+
+16
+00:00:22,580 --> 00:00:23,300
+What's the benefit
+
+17
+00:00:23,300 --> 00:00:24,150
+of hiring you?
+
+18
+00:00:26,420 --> 00:00:27,300
+I'll give you both
+
+19
+00:00:27,300 --> 00:00:28,150
+a raise.
+
+20
+00:00:28,250 --> 00:00:29,950
+...Sir, let's hire her.
+

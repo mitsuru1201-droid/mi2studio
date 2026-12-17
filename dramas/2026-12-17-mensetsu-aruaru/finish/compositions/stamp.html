@@ -1,0 +1,18 @@
+<template>
+  <style>
+    @font-face{font-family:"Noto Serif JP Sub";src:url("assets/fonts/NotoSerifJP-Bold-sub.woff2") format("woff2");font-weight:700;}
+@font-face{font-family:"Inter Light";src:url("assets/fonts/inter-latin-300-italic.woff2") format("woff2");font-weight:300;font-style:italic;}
+@font-face{font-family:"Inter Body";src:url("assets/fonts/inter-latin-400-normal.woff2") format("woff2");font-weight:400;}
+    #root { position:absolute; inset:0; }
+    #stamp-mark { position:absolute; left:426px; top:910px; width:120px; height:120px; display:flex; align-items:center; justify-content:center; }
+    #stamp-mark .k { font-family:"Noto Serif JP Sub",serif; font-weight:700; font-size:84px; color:#d8262a; opacity:0; mix-blend-mode:multiply; line-height:1; }
+  </style>
+  <div id="root" data-composition-id="stamp" data-width="1080" data-height="1920">
+    <div id="stamp-mark" class="clip" data-start="0" data-duration="0.32" data-track-index="0"><span class="k">南</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#stamp-mark .k",{opacity:0},{opacity:0.88,duration:0.04},0);
+    window.__timelines["stamp"] = tl;
+  </script>
+</template>
