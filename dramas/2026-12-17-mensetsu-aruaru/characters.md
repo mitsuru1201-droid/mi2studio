@@ -58,3 +58,29 @@ Create a photorealistic candid portrait, vertical 9:16, of a fictional 29-year-o
 | 10 | 7bf0b9cd-b327-469c-9afe-a47cc3032831 |
 | 11 | ad3c9aab-5184-4bee-a581-8de6fd5cb660 |
 | 12 | 8be2e778-b9ef-435b-abad-84cf4e97da30 |
+
+## 2026-12-17 顔の基準（本人が選んだ）
+| 人物 | 番号 | ジョブID | ファイル |
+|---|---|---|---|
+| 黒田 | 4 | f2cee401-c492-4efe-91f7-057c84a2806b | `media/kuroda_face_01_master.jpg` |
+| 森 | 5 | 74317cf9-16f2-4796-a846-6adfb983540d | `media/mori_face_01_master.jpg` |
+| ミナミ | 11 | ad3c9aab-5184-4bee-a581-8de6fd5cb660 | `media/minami_face_01_master.jpg` |
+派生はすべてこのジョブIDの元画像を参照する（編集した画像を次の参照にしない）。
+
+## 次：人物シート（案。生成前に了承をもらう）
+- GPT Image 2、16:9、2k、medium、顔の基準を参照、1人2枚。見積もり：1人4クレジット、3人で12クレジット
+
+### 黒田
+```text
+Use the attached portrait as the IDENTITY reference for the same fictional adult: preserve facial proportions, eye shape, nose width, lip outline, complexion, hairline and all distinctive marks exactly. Create a photorealistic character reference sheet, 16:9, on a plain light grey seamless studio background. Top row, five panels of the same person: full-body front view, full-body left profile, full-body back view, head-and-shoulders close-up straight-on, and a three-quarter head-and-shoulders close-up. Full-body panels look like an 85mm lens at f/8, close-ups like a 100mm lens at f/5.6, all at eye level with identical white balance. One large softbox from the front-left, soft natural shadows. Bottom row, seven small labelled swatch boxes in a simple sans-serif font: HAIR, JACKET, TIE, ACCESSORY, SKIN TEXTURE, EYE COLOUR, COLOUR PALETTE. Outfit: a tailored charcoal three-piece wool flannel suit with matching trousers, a crisp white shirt, a dark navy knit tie, a folded white linen pocket square, tortoiseshell reading glasses tucked into the breast pocket, and dark brown leather oxford shoes. Neutral standing pose, arms relaxed, calm expression. Realistic irregular pores and natural skin texture, no beauty filter, no waxy smoothing, no extra people, no logos, no other text.
+```
+
+### 森
+```text
+Use the attached portrait as the IDENTITY reference for the same fictional adult: preserve facial proportions, eye shape, nose width, lip outline, complexion, hairline and all distinctive marks exactly. Create a photorealistic character reference sheet, 16:9, on a plain light grey seamless studio background. Top row, five panels of the same person: full-body front view, full-body left profile, full-body back view, head-and-shoulders close-up straight-on, and a three-quarter head-and-shoulders close-up. Full-body panels look like an 85mm lens at f/8, close-ups like a 100mm lens at f/5.6, all at eye level with identical white balance. One large softbox from the front-left, soft natural shadows. Bottom row, seven small labelled swatch boxes in a simple sans-serif font: HAIR, SHIRT, LANYARD, ACCESSORY, SKIN TEXTURE, EYE COLOUR, COLOUR PALETTE. Outfit: a slightly oversized white cotton oxford shirt with the sleeves rolled to the forearm, a navy lanyard with a plain blank ID card with no text, navy cotton chino trousers and plain white leather sneakers. Neutral standing pose, arms relaxed, calm expression. Realistic irregular pores and natural skin texture, no beauty filter, no waxy smoothing, no extra people, no logos, no other text.
+```
+
+### ミナミ
+```text
+Use the attached portrait as the IDENTITY reference for the same fictional adult: preserve facial proportions, eye shape, nose width, lip outline, complexion, hairline and all distinctive marks exactly. Create a photorealistic character reference sheet, 16:9, on a plain light grey seamless studio background. Top row, five panels of the same person: full-body front view, full-body left profile, full-body back view, head-and-shoulders close-up straight-on, and a three-quarter head-and-shoulders close-up. Full-body panels look like an 85mm lens at f/8, close-ups like a 100mm lens at f/5.6, all at eye level with identical white balance. One large softbox from the front-left, soft natural shadows. Bottom row, seven small labelled swatch boxes in a simple sans-serif font: HAIR, JACKET, TOP, ACCESSORY, SKIN TEXTURE, EYE COLOUR, COLOUR PALETTE. Outfit: a tailored indigo-dyed denim collarless jacket over a fitted black fine-knit top with a modest scoop neckline, black tailored wide-leg trousers, small plain gold hoop earrings and black pointed low-heel pumps. Neutral standing pose, arms relaxed, calm expression. Realistic irregular pores and natural skin texture, no beauty filter, no waxy smoothing, no extra people, no logos, no other text.
+```
