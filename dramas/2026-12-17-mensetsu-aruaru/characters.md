@@ -109,3 +109,10 @@ Use the attached portrait as the IDENTITY reference for the same fictional adult
 
 ## 決定（2026-12-17、本人）
 人物シートは 黒田＝v2の1番（0200e9bb-1c87-4ef3-8390-830c173db765）、森＝v2の4番（6a2de9dd-3432-469f-b7b8-8c860a273dcc）、ミナミ＝v2の5番（c2f5189d-7417-492e-9315-4aaa0fcdc9ee）。動画ではこの3枚を人物の参照にする。
+
+## 2026-12-17 会議室の場所の画像（GPT Image 2、16:9、2k、medium、2枚・見積もり4クレジット。プロンプトは `media/location_prompt_v1.txt`）
+| 番号 | ジョブID | ファイル |
+|---|---|---|
+| 1 | 37875cac-74a8-4245-b4a0-38d5682dc2cd | `media/location/location_1.jpg` |
+| 2 | f3a2b989-730f-467e-8944-f05c9f376290 | `media/location/location_2.jpg` |
+確認：2枚とも、応募者の椅子が面接官の向かい側ではなく、机の端の横に置かれている。
