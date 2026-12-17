@@ -22,104 +22,140 @@
 | C | 16〜20 | 8秒 | 判子 → 「ご連絡します」→ 森「連れてって」→ 黒田が固まる |
 | 仕上げ | 21 | 1.2秒 | エンドカードは HyperFrames で作る（生成しない） |
 
-台本どおりの秒数でブロックの境目を切ると約31秒になる。カットの細かい秒は編集で詰める。
+台本の秒数は下の表に合わせて少し動かした（全体で約32秒）。カットの細かい秒は編集で詰める。
 
-**最初のテスト：ブロックAだけ**を1本。顔の固定、立ち位置、日本語の口の動きの3点を見てから、BとCに進む。
+**最初のテスト：ブロックAだけ**を1本。顔の固定、立ち位置、英語の口の動きの3点を見てから、BとCに進む。
 
 ---
 
-## ブロックA（12秒）
+## 言語の方針（2026-12-17 変更）
+- **台詞は英語で話す**。AI動画は英語の方が口の動きが合いやすいため。元の参考動画も英語の台詞に2か国語の字幕
+- **プロンプトは日本語で書く**。台詞だけ `{ }` の中に英語
+- 日本語字幕は仕上げで重ねる（1枚11字以内、subtitle-skill で検査）
+
+## 構成と台詞（約32秒）
+
+| # | 秒 | 誰 | ショット | 話す英語 | 日本語字幕（11字以内で区切り） |
+|---|---|---|---|---|---|
+| 1 | 0.0–1.5 | ミナミ | 正面・左右対称の寄り 85mm | Just three questions. | 質問を3つだけ。 |
+| 2 | 1.5–3.0 | ミナミ | 同じ → 右へウィップパン | What's your three-year turnover rate? | 御社の3年離職率は？ |
+| 3 | 3.0–4.3 | 森 | 斜めの寄り（ウィップの着地） | …About thirty percent. | …3割くらいです |
+| 4 | 4.3–5.6 | ミナミ | 横顔の引き、黒田の肩なめ 35mm | And where did they go? | 辞めた3割は、どこへ？ |
+| 5 | 5.6–7.0 | 黒田 | 斜めのミディアム 50mm | …To our competitors. | …同業他社に |
+| 6 | 7.0–8.4 | ミナミ | 湯呑みなめの寄り 100mm | Mr. Mori, how long have you been here? | 森さんは何年目ですか |
+| 7 | 8.4–9.6 | 森 | 寄り | Two years. | 2年目です |
+| 8 | 9.6–12.0 | ミナミ | 正面・対称の引き 35mm | So why haven't you quit? | なぜ、まだ辞めないんですか？ ※14字 → 「なぜ、まだ」／「辞めないんですか？」 |
+| 9 | 12.0–13.6 | 森 | 寄り。黒田をちらっと見る | （無言） | — |
+| 10 | 13.6–15.2 | 黒田 | 正面のミディアム | …I'd like to know that too. | …それは、私も聞きたい |
+| 11 | 15.2–16.8 | 面接官2人 | ツーショット 35mm。森が黒田を見る | （無言の間） | — |
+| 12 | 16.8–18.6 | 黒田 | 斜めの寄り 85mm（罠） | We're the ones interviewing you. | 面接しているのは、こちらだ ※13字 → 「面接しているのは」／「こちらだ」 |
+| 13 | 18.6–20.4 | ミナミ | 正面の寄り（逆転） | Yes. So, about the results… | はい。なので結果は… |
+| 14 | 20.4–21.8 | ミナミ | 引き 24mm。初めて立つ | （無言） | — |
+| 15 | 21.8–24.0 | ミナミ | 同じ引き。朱肉と判子を取り、評価シートを引き寄せる | （無言） | — |
+| 16 | 24.0–25.0 | 物 | 真上の寄り：白い紙に朱色の判子 | （判子の音） | — |
+| 17 | 25.0–27.2 | ミナミ | 正面の寄り、手前に黒田の黒いシルエット | We'll get back to you within a week. | 「1週間以内に」／「こちらからご連絡します」 |
+| 18 | 27.2–28.4 | ミナミ | 引き。一礼して歩き出す | （無言） | — |
+| 19 | 28.4–30.6 | 森 | 寄り。ゆっくり手を挙げる | …Can I come with you? | …僕も連れてってください ※12字 → 「…僕も」／「連れてってください」 |
+| 20 | 30.6–32.0 | 黒田 | 固まった顔の寄り | （無言） | — |
+| 21 | 編集で | 文字 | 黒地のエンドカード「#01 逆質問」 | — | — |
+
+台詞は全部で12行。話すのはミナミ6行、森3行、黒田3行。
+
+**流れ**：質問をくり返す（1〜8）→ 黙る（9〜11）→ 罠（12）→ 逆転（13）→ 行動のオチ（14〜18）→ 最後のひと笑い（19〜20）
+
+---
+
+## ブロックA（12秒、カット1〜8）
 
 ```
-FORMAT: Vertical 9:16 frame containing a letterboxed widescreen picture (black bars top and bottom). 12 seconds, 8 shots, hard cuts. Live-action cinematic drama, no music.
+形式：9:16の縦画面の中に横長の映画サイズの画面、上下は黒帯。12秒、8ショット、すべてカットでつなぐ。実写の映画風ドラマ。音楽なし。
 
-STYLE: Shot on Kodak Vision3 250D, spherical lenses, soft halation on highlights (1/4 Black Pro-Mist). Daylight only from a large high-rise window, blown-out white city outside. Cold palette: ultramarine wool carpet, bluish frosted-glass partitions, white terrazzo table. The only warm accent is a small vermilion inkpad and hanko case on the table edge. Dry, deadpan corporate comedy. Locked-off camera at seated eye level except one whip pan.
+スタイル：Kodak Vision3 250Dで撮ったフィルムの質感、球面レンズ、ハイライトにうっすらにじみ（Black Pro-Mist 1/4）。光は高層階の大きな窓からの昼の光だけで、外の街は白く飛んでいる。色は冷たく：群青のウールのカーペット、青みのある磨りガラスの間仕切り、白いテラゾーの長机。暖かい色は机の端の小さな朱色の朱肉と印鑑ケースだけ。真顔で進む会社のコメディ。カメラは座った人の目の高さで固定。動くのは1回のウィップパンだけ。
 
-REFERENCES:
-@Image 1 = LOCATION, BLOCKING AND GRADE ONLY, not the first frame. Keep the room, window, table and colours. Re-block it: the two interviewers sit side by side on the FAR side of the terrazzo table with the window behind them; the applicant sits alone on the NEAR side, centred, facing them.
-@Image 2 = KURODA, 52, HR director (left interviewer). Midnight-navy double-breasted suit, black turtleneck, salt-and-pepper swept-back hair, trimmed beard, mole under left eye.
-@Image 3 = MORI, 24, junior HR (right interviewer). Oversized sky-blue striped shirt buttoned to the top, cream cable-knit vest, navy lanyard, round eyes, cowlick.
-@Image 4 = MINAMI, 29, applicant. Oversized black blazer open, black knit top, cobalt satin midi skirt, gold hoops, loose waves, winged liner, red lips, freckles.
-Ignore the grid layout and text labels on the character sheets.
-Use every character sheet to restore each face precisely in every shot, at every angle and distance.
+参照：
+@Image 1 ＝ 場所・人の配置・色の参照だけ。1フレーム目にはしない。部屋、窓、机、色はそのまま。ただし配置は変える：面接官2人は窓を背にして机の奥の側に並んで座る。応募者は手前の側の中央に1人で座り、2人と向き合う。
+@Image 2 ＝ 黒田、52歳、人事部長（左の面接官）。ミッドナイトネイビーのダブルのスーツ、黒のタートルネック、白髪まじりのオールバック、短く整えたひげ、左目の下にほくろ。
+@Image 3 ＝ 森、24歳、人事の若手（右の面接官）。大きめの水色ストライプのシャツを一番上まで留める、クリーム色のケーブル編みベスト、紺のネックストラップ、丸い目、寝ぐせ。
+@Image 4 ＝ ミナミ、29歳、応募者。大きめの黒いジャケットを前を開けて着る、黒のニット、コバルトブルーのサテンのミディスカート、金のフープピアス、ゆるいウェーブの髪、跳ね上げたアイライン、赤い口紅、そばかす。
+キャラクターシートの並べ方と文字のラベルは無視する。
+すべてのショットで、どの角度・どの距離でも、キャラクターシートどおりに3人の顔を正確に再現する。
 
-VIDEO PROMPT:
-[0.0–1.5s] Shot 1: Frontal symmetrical close-up of MINAMI, 85mm, perfectly centred, calm and expressionless. She says: {質問を3つだけ。}
-[1.5–3.0s] Shot 2: Same framing, she continues: {御社の3年離職率は？} — then a fast whip pan to the right.
-[3.0–4.3s] Shot 3: The whip lands on MORI, three-quarter close-up, 85mm. He blinks, caught off guard: {…3割くらいです}
-[4.3–5.6s] Shot 4: MINAMI in profile, medium-wide 35mm, KURODA's shoulder soft in the foreground. {辞めた3割は、どこへ？}
-[5.6–7.0s] Shot 5: KURODA, three-quarter medium, 50mm, a slight tightening of the jaw. {…同業他社に}
-[7.0–8.4s] Shot 6: MINAMI close-up, 100mm, a white teacup soft in the foreground. {森さんは何年目ですか}
-[8.4–9.6s] Shot 7: MORI close-up, straightening slightly. {2年目です}
-[9.6–12.0s] Shot 8: Frontal symmetrical wide, 35mm, MINAMI small and centred on the near side, both interviewers across the table. She asks evenly: {なぜ、まだ辞めないんですか？}
+動画の流れ：
+[0.0–1.5秒] ショット1：ミナミの正面、左右対称の寄り、85mm。真ん中に置く。落ち着いて無表情。ミナミ：{Just three questions.}
+[1.5–3.0秒] ショット2：同じ構図で続けて：{What's your three-year turnover rate?} 言い終わると右へ素早くウィップパン。
+[3.0–4.3秒] ショット3：ウィップが森に着地、斜めの寄り、85mm。不意をつかれてまばたき。森：{...About thirty percent.}
+[4.3–5.6秒] ショット4：ミナミの横顔、やや引き、35mm。手前に黒田の肩がぼけて入る。ミナミ：{And where did they go?}
+[5.6–7.0秒] ショット5：黒田、斜めのミディアム、50mm。あごが少しこわばる。黒田：{...To our competitors.}
+[7.0–8.4秒] ショット6：ミナミの寄り、100mm。手前に白い湯呑みがぼけて入る。ミナミ：{Mr. Mori, how long have you been here?}
+[8.4–9.6秒] ショット7：森の寄り。少し背すじを伸ばす。森：{Two years.}
+[9.6–12.0秒] ショット8：正面・左右対称の引き、35mm。手前の中央に小さくミナミ、机の向こうに面接官2人。ミナミが淡々と：{So why haven't you quit?}
 
-AUDIO: Quiet room tone, faint air-conditioning hum, distant city. A soft whoosh on the whip pan. No music.
+音：静かな部屋の空気、かすかな空調の音、遠くの街の音。ウィップパンに小さな風切り音。音楽なし。
 
-VOICES:
-MINAMI: calm, low, polite standard Japanese, never raises her voice.
-MORI: young male, soft, slightly unsure.
-KURODA: deep, measured, mature male, clipped.
+声（台詞はすべて自然な英語）：
+ミナミ：落ち着いた低めの女性の声。丁寧で、声を張らない。
+森：若い男性。やわらかく、少し自信がない。
+黒田：低く、言葉を区切る年配の男性。
 
-CONSISTENCY: Same faces, hair and outfits in every shot. Interviewers always on the far side with the window behind them, applicant always on the near side. Only one teacup, the vermilion inkpad stays on the table edge.
+一貫性：全ショットで顔、髪型、服を変えない。面接官は常に窓を背にした奥の側、応募者は常に手前の側。湯呑みは1つだけ。朱肉は机の端から動かない。
 
-NEGATIVE PROMPT: no music, no on-screen text, no subtitles, no logos, no extra people, no face drift, no outfit changes, no warm golden grade, no handheld shake, no slow motion.
+入れないもの：音楽、画面の文字、字幕、ロゴ、余計な人物、顔の変化、服の変化、暖かい金色の色調、手持ちの揺れ、スローモーション。
 ```
 
-## ブロックB（12秒）
+## ブロックB（12秒、カット9〜15）
 
 ```
-FORMAT: Vertical 9:16 frame containing a letterboxed widescreen picture. 12 seconds, 7 shots, hard cuts. No music.
+形式：9:16の縦画面の中に横長の映画サイズの画面、上下は黒帯。12秒、7ショット、すべてカットでつなぐ。音楽なし。
 
-STYLE: (same as Block A)
+スタイル：（ブロックAと同じ文）
 
-REFERENCES: (same four images and notes as Block A)
+参照：（ブロックAと同じ4枚と説明）
 
-VIDEO PROMPT:
-[0.0–1.6s] Shot 1: MORI close-up, silent. His eyes flick sideways toward KURODA and back.
-[1.6–3.2s] Shot 2: KURODA frontal medium, a long beat, then quietly: {…それは、私も聞きたい}
-[3.2–4.8s] Shot 3: Two-shot of the interviewers, 35mm. MORI slowly turns his head to stare at KURODA. Silence.
-[4.8–6.6s] Shot 4: KURODA three-quarter close-up, 85mm, regaining control, firm: {面接しているのは、こちらだ}
-[6.6–8.4s] Shot 5: MINAMI frontal close-up, unbothered, a tiny nod: {はい。なので結果は…}
-[8.4–9.8s] Shot 6: Wide 24mm from low behind the table end. MINAMI stands up for the first time, smoothing her blazer.
-[9.8–12.0s] Shot 7: Same wide. She reaches to the table edge, picks up the vermilion inkpad and a small hanko, and slides KURODA's evaluation sheet toward herself.
+動画の流れ：
+[0.0–1.6秒] ショット1：森の寄り、無言。目だけ横の黒田をちらっと見て戻す。
+[1.6–3.2秒] ショット2：黒田の正面ミディアム。長い間のあと、静かに。黒田：{...I'd like to know that too.}
+[3.2–4.8秒] ショット3：面接官2人のツーショット、35mm。森がゆっくり首を回して黒田を見つめる。無言。
+[4.8–6.6秒] ショット4：黒田の斜めの寄り、85mm。気を取り直して、きっぱり。黒田：{We're the ones interviewing you.}
+[6.6–8.4秒] ショット5：ミナミの正面の寄り。動じず、小さくうなずく。ミナミ：{Yes. So, about the results...}
+[8.4–9.8秒] ショット6：机の端の低い位置から24mmの引き。ミナミが初めて立ち上がり、ジャケットを整える。
+[9.8–12.0秒] ショット7：同じ引き。机の端の朱色の朱肉と小さな判子を取り、黒田の前の評価シートを自分の方へ引き寄せる。
 
-AUDIO: Room tone, chair creak when she stands, the small click of the hanko case opening. No music.
+音：部屋の空気、立ち上がるときのいすのきしみ、印鑑ケースを開ける小さな音。音楽なし。
 
-VOICES: (same as Block A)
+声：（ブロックAと同じ）
 
-CONSISTENCY: (same as Block A). The evaluation sheet is a plain white A4 sheet in front of KURODA.
+一貫性：（ブロックAと同じ）。評価シートは黒田の前にある白いA4の紙1枚。
 
-NEGATIVE PROMPT: (same as Block A), no readable writing on the paper.
+入れないもの：（ブロックAと同じ）、紙の上の読める文字。
 ```
 
-## ブロックC（8秒）
+## ブロックC（8秒、カット16〜20）
 
 ```
-FORMAT: Vertical 9:16 frame containing a letterboxed widescreen picture. 8 seconds, 5 shots, hard cuts. No music.
+形式：9:16の縦画面の中に横長の映画サイズの画面、上下は黒帯。8秒、5ショット、すべてカットでつなぐ。音楽なし。
 
-STYLE: (same as Block A)
+スタイル：（ブロックAと同じ文）
 
-REFERENCES: (same four images and notes as Block A)
+参照：（ブロックAと同じ4枚と説明）
 
-VIDEO PROMPT:
-[0.0–1.0s] Shot 1: Top-down insert close-up: a vermilion hanko presses firmly onto the blank white sheet and lifts, leaving a round red mark with no legible characters.
-[1.0–3.2s] Shot 2: MINAMI frontal close-up, standing, KURODA's dark silhouette soft in the foreground. Politely: {1週間以内に、こちらからご連絡します}
-[3.2–4.4s] Shot 3: Wide. She gives a small bow and walks toward the door.
-[4.4–6.6s] Shot 4: MORI close-up. He slowly raises his hand, serious: {…僕も連れてってください}
-[6.6–8.0s] Shot 5: KURODA close-up, completely frozen, eyes fixed on the red mark. Silence.
+動画の流れ：
+[0.0–1.0秒] ショット1：真上からの寄り。朱色の判子が白い紙にしっかり押されて離れ、丸い赤い跡が残る。跡の中に読める文字は無い。
+[1.0–3.2秒] ショット2：立っているミナミの正面の寄り。手前に黒田の暗いシルエットがぼけて入る。丁寧に。ミナミ：{We'll get back to you within a week.}
+[3.2–4.4秒] ショット3：引き。小さく一礼して、ドアの方へ歩き出す。
+[4.4–6.6秒] ショット4：森の寄り。ゆっくり手を挙げ、真剣な顔で。森：{...Can I come with you?}
+[6.6–8.0秒] ショット5：黒田の寄り。完全に固まり、赤い判子の跡を見つめたまま。無言。
 
-AUDIO: A crisp hanko thud on Shot 1, footsteps on carpet, the door handle. No music.
+音：ショット1でくっきりした判子の音、カーペットの上の足音、ドアノブの音。音楽なし。
 
-VOICES: (same as Block A)
+声：（ブロックAと同じ）
 
-CONSISTENCY: (same as Block A)
+一貫性：（ブロックAと同じ）
 
-NEGATIVE PROMPT: (same as Block A), no characters or kanji inside the red stamp mark.
+入れないもの：（ブロックAと同じ）、赤い判子の跡の中の文字や漢字。
 ```
 
-- 印影の文字、字幕、エンドカードは仕上げ（HyperFrames）で重ねる
-- 送るときは「(same as Block A)」の所をブロックAの文に置き換えた全文にする
-
+- 判子の跡の文字、字幕、エンドカードは仕上げ（HyperFrames）で重ねる
+- 送るときは「（ブロックAと同じ）」の所をブロックAの文に置き換えた全文にする
 ---
 
 ## モデル比較（Higgsfield、2026-12-17 時点）
@@ -137,8 +173,8 @@ NEGATIVE PROMPT: (same as Block A), no characters or kanji inside the red stamp 
 | Kling 4.5 Preview | × 参照画像つきの依頼には使わない（Higgsfieldの指定） | — | 3〜45秒 | 〜1080p | — | 今回は対象外 |
 | Veo | Higgsfieldの一覧に無い | — | — | — | — | 今回は使えない |
 
-### 日本語の口の動き
-- AI動画は日本語のリップシンクが弱い（857の決まりごと）。台詞は短く切ってある
+### 口の動き
+- 台詞は英語に変えた。日本語より口が合いやすい。それでも合わない時は下の方法で直す
 - 口が合わなかったときの直し方：声を別に作る（Fish Audio など）→ **Sync Lipsync 3**（Higgsfield の `sync_so`）で口だけ合わせ直す。費用は別にかかるので、その時に見積もる
 
 ### 推奨の進め方
