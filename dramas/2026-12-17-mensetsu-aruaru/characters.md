@@ -95,3 +95,14 @@ Use the attached portrait as the IDENTITY reference for the same fictional adult
 | 5 | ミナミ | a0a02173-68d2-4823-91fe-6bc8e6ae4e1d | `media/sheets/minami_sheet_5.jpg` |
 | 6 | ミナミ | 812194e1-9196-4937-b949-79e2483fadde | `media/sheets/minami_sheet_6.jpg` |
 実寸 2688×1520。JPGは横1920の共有用。
+
+## 2026-12-17 人物シート v2（よりファッショナブルな服。本人の指示。プロンプトは `media/sheet_prompt_*_v2.txt`）
+| 番号 | 人物 | ジョブID | ファイル |
+|---|---|---|---|
+| 1 | 黒田 | 0200e9bb-1c87-4ef3-8390-830c173db765 | `media/sheets/kuroda_v2_sheet_1.jpg` |
+| 2 | 黒田 | 67e98fdd-5232-43c2-ab0b-727022c05795 | `media/sheets/kuroda_v2_sheet_2.jpg` |
+| 3 | 森 | 30b3b16b-b502-4381-91f4-e7f603ebdc7b | `media/sheets/mori_v2_sheet_3.jpg` |
+| 4 | 森 | 6a2de9dd-3432-469f-b7b8-8c860a273dcc | `media/sheets/mori_v2_sheet_4.jpg` |
+| 5 | ミナミ | c2f5189d-7417-492e-9315-4aaa0fcdc9ee | `media/sheets/minami_v2_sheet_5.jpg` |
+| 6 | ミナミ | 29e0da5c-74bf-43fe-951d-133aff0db019 | `media/sheets/minami_v2_sheet_6.jpg` |
+見積もり12クレジット。
