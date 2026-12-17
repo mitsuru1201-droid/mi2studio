@@ -84,3 +84,14 @@ Use the attached portrait as the IDENTITY reference for the same fictional adult
 ```text
 Use the attached portrait as the IDENTITY reference for the same fictional adult: preserve facial proportions, eye shape, nose width, lip outline, complexion, hairline and all distinctive marks exactly. Create a photorealistic character reference sheet, 16:9, on a plain light grey seamless studio background. Top row, five panels of the same person: full-body front view, full-body left profile, full-body back view, head-and-shoulders close-up straight-on, and a three-quarter head-and-shoulders close-up. Full-body panels look like an 85mm lens at f/8, close-ups like a 100mm lens at f/5.6, all at eye level with identical white balance. One large softbox from the front-left, soft natural shadows. Bottom row, seven small labelled swatch boxes in a simple sans-serif font: HAIR, JACKET, TOP, ACCESSORY, SKIN TEXTURE, EYE COLOUR, COLOUR PALETTE. Outfit: a tailored indigo-dyed denim collarless jacket over a fitted black fine-knit top with a modest scoop neckline, black tailored wide-leg trousers, small plain gold hoop earrings and black pointed low-heel pumps. Neutral standing pose, arms relaxed, calm expression. Realistic irregular pores and natural skin texture, no beauty filter, no waxy smoothing, no extra people, no logos, no other text.
 ```
+
+## 2026-12-17 人物シート（Higgsfield GPT Image 2、16:9、2k、medium、顔の基準を参照、計6枚・見積もり12クレジット）
+| 番号 | 人物 | ジョブID | ファイル |
+|---|---|---|---|
+| 1 | 黒田 | 4708b39f-4b52-4f95-b2d8-70a101c5353a | `media/sheets/kuroda_sheet_1.jpg` |
+| 2 | 黒田 | 076a2fec-eeae-434e-8ef9-f0352b3eb01a | `media/sheets/kuroda_sheet_2.jpg` |
+| 3 | 森 | 47820745-38a2-43cc-a015-117b1b60433d | `media/sheets/mori_sheet_3.jpg` |
+| 4 | 森 | 8334bac5-a743-4c81-b745-fa49a98867db | `media/sheets/mori_sheet_4.jpg` |
+| 5 | ミナミ | a0a02173-68d2-4823-91fe-6bc8e6ae4e1d | `media/sheets/minami_sheet_5.jpg` |
+| 6 | ミナミ | 812194e1-9196-4937-b949-79e2483fadde | `media/sheets/minami_sheet_6.jpg` |
+実寸 2688×1520。JPGは横1920の共有用。
