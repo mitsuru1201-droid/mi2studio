@@ -106,3 +106,6 @@ Use the attached portrait as the IDENTITY reference for the same fictional adult
 | 5 | ミナミ | c2f5189d-7417-492e-9315-4aaa0fcdc9ee | `media/sheets/minami_v2_sheet_5.jpg` |
 | 6 | ミナミ | 29e0da5c-74bf-43fe-951d-133aff0db019 | `media/sheets/minami_v2_sheet_6.jpg` |
 見積もり12クレジット。
+
+## 決定（2026-12-17、本人）
+人物シートは 黒田＝v2の1番（0200e9bb-1c87-4ef3-8390-830c173db765）、森＝v2の4番（6a2de9dd-3432-469f-b7b8-8c860a273dcc）、ミナミ＝v2の5番（c2f5189d-7417-492e-9315-4aaa0fcdc9ee）。動画ではこの3枚を人物の参照にする。
