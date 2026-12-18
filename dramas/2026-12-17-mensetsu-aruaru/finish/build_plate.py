@@ -6,9 +6,9 @@ A=[0,1.667,2.833,4.083,5.25,6.667,8.458,9.458,10.667,12.042,13.042]
 for a,b in zip(A,A[1:]): segs.append((0,a,b,(720,1280,0)))
 B=[(0,1.458,(720,1280,0)),(1.458,2.458,(720,832,232)),(2.458,4.042,(720,1206,74)),(4.042,7.875,(720,928,136)),(7.875,9.4,(720,832,232))]
 for a,b,c in B: segs.append((1,a,b,c))
-C=[0,1.667,3.042,3.833,5.667,7.458,9.042]
-for a,b in zip(C,C[1:]): segs.append((2,a,b,(720,1064,108)))
-inputs=['blockA_happywan.mp4','blockB_happywan.mp4','blockC2_happywan.mp4']
+C=[0,1.667,3.417,5.667,7.458,9.042]
+for a,b in zip(C,C[1:]): segs.append((2,a,b,(720,1280,0)))
+inputs=['blockA_happywan.mp4','blockB_happywan.mp4','blockC3_happywan.mp4']
 f=[];labels=[]
 for i,(src,a,b,(cw,ch,cy)) in enumerate(segs):
     f.append(f"[{src}:v]trim=start={a}:end={b},setpts=PTS-STARTPTS,crop={cw}:{ch}:0:{cy},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},pad=1080:1920:0:240:black,setsar=1,fps=30[v{i}]")
