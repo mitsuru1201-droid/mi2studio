@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0d0d0f;
+        --ink: #f3f1ec;
+        --accent: #f2b544;
+        --font-display: "Noto Sans JP";
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; font-family: var(--font-display); color: var(--ink); word-break: auto-phrase; }
+      #bg { position: absolute; inset: 0; background: var(--ground); }
+
+      /* split screen */
+      .half { position: absolute; top: 560px; width: 540px; height: 960px; overflow: hidden; }
+      .half img, .full img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .left { left: 0; }
+      .right { left: 540px; }
+      #divider { position: absolute; left: 538px; top: 560px; width: 4px; height: 960px; background: var(--accent); z-index: 5; }
+      .label { position: absolute; top: 584px; z-index: 6; font-size: 34px; font-weight: 900; letter-spacing: 0.08em; padding: 6px 18px; border-radius: 10px; }
+      #lab-before { left: 140px; background: rgba(0,0,0,0.65); color: #d8d6d0; }
+      #lab-after { left: 560px; background: var(--accent); color: #111; }
+
+      /* full screen ending */
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+
+      /* top band */
+      #bubble { position: absolute; left: 120px; top: 300px; width: 768px; z-index: 10; }
+      #bubble .b { display: flex; align-items: center; gap: 18px; background: #ffffff; color: #222; border-radius: 26px; padding: 18px 24px; box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
+      #bubble .av { flex: none; width: 52px; height: 52px; border-radius: 50%; background: #c9ccd3; }
+      #bubble .t { font-size: 32px; font-weight: 500; line-height: 1.35; }
+      .telop { position: absolute; left: 120px; width: 768px; z-index: 10; font-size: 52px; font-weight: 900; line-height: 1.3; text-align: center; text-shadow: 0 3px 14px rgba(0,0,0,0.6); }
+      #t-hook { top: 420px; font-size: 48px; }
+      #t-flow, #t-zero { top: 330px; }
+      .em { color: var(--accent); }
+
+      /* chat card */
+      #chat { position: absolute; left: 130px; top: 1050px; width: 750px; z-index: 12; }
+      #chat .c { background: rgba(20,20,24,0.88); border: 2px solid rgba(255,255,255,0.18); border-radius: 22px; padding: 18px 24px; }
+      #chat .h { font-size: 28px; font-weight: 500; color: #9a9aa2; }
+      #chat .msg { font-size: 30px; font-weight: 700; margin-top: 8px; line-height: 1.35; }
+      #chat .rows { display: flex; gap: 26px; margin-top: 12px; }
+      #chat .row { display: flex; align-items: center; gap: 10px; font-size: 30px; font-weight: 500; }
+      #chat .box { position: relative; flex: none; width: 34px; height: 34px; border: 3px solid #9a9aa2; border-radius: 8px; }
+      #chat .tick { position: absolute; inset: -3px; border-radius: 8px; background: var(--accent); color: #111; font-size: 26px; font-weight: 900; line-height: 34px; text-align: center; opacity: 0; }
+
+      /* CTA */
+      #cta { position: absolute; left: 120px; top: 840px; width: 768px; z-index: 10; }
+      #cta .p { background: rgba(10,10,12,0.82); border-radius: 26px; padding: 34px 30px; text-align: center; }
+      #cta .k { display: inline-block; border: 5px solid var(--accent); color: var(--accent); border-radius: 16px; padding: 0 22px; font-size: 64px; font-weight: 900; }
+      #cta .s { font-size: 46px; font-weight: 900; line-height: 1.45; margin-top: 14px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="15" data-track-index="0"></div>
+
+      <!-- BEFORE (left): same prompt, no face reference -->
+      <div id="b1" class="clip half left" data-start="0" data-duration="3" data-track-index="1"><img id="bi1" src="assets/img/b1.jpg" alt="" /></div>
+      <div id="b2" class="clip half left" data-start="3" data-duration="3" data-track-index="1"><img id="bi2" src="assets/img/b2.jpg" alt="" /></div>
+      <div id="b3" class="clip half left" data-start="6" data-duration="3" data-track-index="1"><img id="bi3" src="assets/img/b3.jpg" alt="" /></div>
+      <div id="b4" class="clip half left" data-start="9" data-duration="3" data-track-index="1"><img id="bi4" src="assets/img/b4.jpg" alt="" /></div>
+
+      <!-- AFTER (right): same prompt, face locked -->
+      <div id="a1" class="clip half right" data-start="0" data-duration="3" data-track-index="2"><img id="ai1" src="assets/img/a1.jpg" alt="" /></div>
+      <div id="a2" class="clip half right" data-start="3" data-duration="3" data-track-index="2"><img id="ai2" src="assets/img/a2.jpg" alt="" /></div>
+      <div id="a3" class="clip half right" data-start="6" data-duration="3" data-track-index="2"><img id="ai3" src="assets/img/a3.jpg" alt="" /></div>
+      <div id="a4" class="clip half right" data-start="9" data-duration="3" data-track-index="2"><img id="ai4" src="assets/img/a4.jpg" alt="" /></div>
+
+      <div id="divider" class="clip" data-start="0" data-duration="12" data-track-index="3"></div>
+      <div id="lab-before" class="clip label" data-start="0" data-duration="12" data-track-index="4">BEFORE</div>
+      <div id="lab-after" class="clip label" data-start="0" data-duration="12" data-track-index="5">AFTER</div>
+
+      <!-- ending: AFTER full screen -->
+      <div id="f1" class="clip full" data-start="12.0" data-duration="0.75" data-track-index="1"><img id="fi1" src="assets/img/a1.jpg" alt="" /></div>
+      <div id="f2" class="clip full" data-start="12.75" data-duration="0.75" data-track-index="1"><img id="fi2" src="assets/img/a2.jpg" alt="" /></div>
+      <div id="f3" class="clip full" data-start="13.5" data-duration="0.75" data-track-index="1"><img id="fi3" src="assets/img/a3.jpg" alt="" /></div>
+      <div id="f4" class="clip full" data-start="14.25" data-duration="0.75" data-track-index="1"><img id="fi4" src="assets/img/a4.jpg" alt="" /></div>
+
+      <div id="bubble" class="clip" data-start="0" data-duration="2.8" data-track-index="6">
+        <div class="b"><div class="av"></div><div class="t">AIじゃ同じ顔は出せないでしょ</div></div>
+      </div>
+      <div id="t-hook" class="clip telop" data-start="0" data-duration="2.8" data-track-index="7">『同じ顔は出せない』と<br>言われたので、<span class="em">やらせてみた</span></div>
+      <div id="t-flow" class="clip telop" data-start="2.8" data-duration="4.2" data-track-index="7">顔写真を1枚入れるだけ。<br><span class="em">あとはフローがやる</span></div>
+      <div id="t-zero" class="clip telop" data-start="7" data-duration="5" data-track-index="7">左：毎回ちがう人<br><span class="em">右：4枚とも同じ人</span></div>
+
+      <div id="chat" class="clip" data-start="2.8" data-duration="9.2" data-track-index="8">
+        <div class="c">
+          <div class="h">指示</div>
+          <div class="msg">この顔のまま、4回出して</div>
+          <div class="rows">
+          <div class="row"><div class="box"><div id="k1" class="tick">✓</div></div>顔の形</div>
+          <div class="row"><div class="box"><div id="k2" class="tick">✓</div></div>髪型</div>
+          <div class="row"><div class="box"><div id="k3" class="tick">✓</div></div>年齢感</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cta" class="clip" data-start="12" data-duration="3" data-track-index="9">
+        <div class="p"><span class="k">顔</span><div class="s">とコメントで<br>チェックリストを送ります</div></div>
+      </div>
+
+      <!-- sound -->
+      <audio id="s-chime" class="clip" src="assets/sfx/chime.mp3" data-start="0.05" data-duration="2.4" data-volume="0.8" data-track-index="20"></audio>
+      <audio id="s-cut1" class="clip" src="assets/sfx/pop.mp3" data-start="3" data-duration="0.7" data-volume="0.45" data-track-index="21"></audio>
+      <audio id="s-cut2" class="clip" src="assets/sfx/pop.mp3" data-start="6" data-duration="0.7" data-volume="0.45" data-track-index="21"></audio>
+      <audio id="s-cut3" class="clip" src="assets/sfx/pop.mp3" data-start="9" data-duration="0.7" data-volume="0.45" data-track-index="21"></audio>
+      <audio id="s-cut4" class="clip" src="assets/sfx/pop.mp3" data-start="12" data-duration="0.7" data-volume="0.45" data-track-index="21"></audio>
+      <audio id="s-tick1" class="clip" src="assets/sfx/click.mp3" data-start="4.4" data-duration="0.36" data-volume="0.9" data-track-index="22"></audio>
+      <audio id="s-tick2" class="clip" src="assets/sfx/click.mp3" data-start="6.6" data-duration="0.36" data-volume="0.9" data-track-index="22"></audio>
+      <audio id="s-tick3" class="clip" src="assets/sfx/click.mp3" data-start="8.8" data-duration="0.36" data-volume="0.9" data-track-index="22"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.from("#bubble .b", { y: -30, opacity: 0, scale: 0.92, duration: 0.35, ease: "back.out(1.7)" }, 0);
+      tl.from("#t-hook", { opacity: 0, y: 20, duration: 0.3, ease: "power3.out" }, 0.25);
+      tl.from("#t-flow", { opacity: 0, y: 20, duration: 0.3, ease: "power3.out" }, 2.8);
+      tl.from("#chat .c", { opacity: 0, x: -40, duration: 0.35, ease: "power3.out" }, 2.9);
+      tl.from("#t-zero", { opacity: 0, scale: 0.9, duration: 0.3, ease: "back.out(1.6)" }, 7);
+      tl.to("#k1", { opacity: 1, duration: 0.15 }, 4.4);
+      tl.to("#k2", { opacity: 1, duration: 0.15 }, 6.6);
+      tl.to("#k3", { opacity: 1, duration: 0.15 }, 8.8);
+      tl.from("#cta .p", { opacity: 0, y: 30, duration: 0.35, ease: "power3.out" }, 12.1);
+      tl.fromTo("#bi1, #ai1", { scale: 1.0 }, { scale: 1.06, duration: 3, ease: "none" }, 0);
+      tl.fromTo("#bi2, #ai2", { scale: 1.0 }, { scale: 1.06, duration: 3, ease: "none" }, 3);
+      tl.fromTo("#bi3, #ai3", { scale: 1.0 }, { scale: 1.06, duration: 3, ease: "none" }, 6);
+      tl.fromTo("#bi4, #ai4", { scale: 1.0 }, { scale: 1.06, duration: 3, ease: "none" }, 9);
+      tl.fromTo("#fi1", { scale: 1.04 }, { scale: 1.0, duration: 0.75, ease: "none" }, 12.0);
+      tl.fromTo("#fi2", { scale: 1.04 }, { scale: 1.0, duration: 0.75, ease: "none" }, 12.75);
+      tl.fromTo("#fi3", { scale: 1.04 }, { scale: 1.0, duration: 0.75, ease: "none" }, 13.5);
+      tl.fromTo("#fi4", { scale: 1.04 }, { scale: 1.0, duration: 0.75, ease: "none" }, 14.25);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
