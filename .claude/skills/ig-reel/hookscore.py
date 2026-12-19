@@ -23,6 +23,12 @@ hookscore.py - リールの1行目（フック）を、強いフックに共通�
   python3 hookscore.py --hook "契約書の1行で20万円損しました"
   python3 hookscore.py hooks.txt --cps 10     # 話す速さ（1秒に話すかなの数）
   python3 hookscore.py hooks.txt --json
+  python3 hookscore.py --hook "文脈の1行 / でも、止める一言 / 逆の結論" --telop "画面の文字"
+                                              # 3行の流れ（好奇心ループ）も採点する
+
+3行の流れ（" / " で区切る）: 1行目は今までの5項目で採点し、それとは別に「流れ」を
+4項目で見る。文脈で引き込む → 「でも」で止める → 逆の結論に切り返す（Kallaway の
+3ステップ公式。references/kallaway-hooks.md）。流れの点は合計点に混ぜない。
 """
 
 import argparse
@@ -184,9 +190,98 @@ def check_address(text):
     return 55.0, "誰に向けた言葉か書いていない（日本語は主語を省くのが普通なので、英語版の35点より甘くしている）"
 
 
+# ───────── 3行の流れ（好奇心ループ） ─────────
+# 文脈で引き込む → スクロールを止める一言 → 反対方向への切り返し。
+# 1行目は今までの5項目で採点し、流れは別に4項目で見る（合計点には混ぜない）。
+FLOW_SEP = re.compile(r"\s+/\s+|\s*／\s*")
+INTERJECT_RE = re.compile(r"^\s*(?:でも|だけど|けど|しかし|ところが|なのに|ただ|実は|本当は|ほんとは|じつは|が、)")
+SNAP_RE = re.compile(r"ではなく|じゃなく|じゃない|ではない|でもない|関係ない|関係なかった|違う|ちがう|逆|"
+                     r"本当は|ほんとは|実は|むしろ|だけ|ない|なかった|いらない|要らない|不要|一番|最も|のほう|の方")
+BENEFIT_RE = re.compile(r"たい(?:なら|人|方)|なら[、,]|ために|せいで|悩|困|損|失敗|ムダ|無駄|時間|お金|楽に|速く|早く|"
+                        r"よく|上手|稼|増え|減ら|伸び|バズ|再生|フォロワー|売れ")
+FLOW_CHECKS = ["CONTEXT", "INTERJECT", "SNAPBACK", "STACCATO"]
+FLOW_LABELS = {"CONTEXT": "文脈で引き込む", "INTERJECT": "止める一言", "SNAPBACK": "逆に切り返す",
+               "STACCATO": "短く切る・4秒"}
+
+
+def split_flow(text):
+    parts = [p.strip() for p in FLOW_SEP.split(text) if p.strip()]
+    return parts if len(parts) >= 2 else None
+
+
+def check_context(line):
+    """1行目：何の話か分かる目印（具体物）と、身を乗り出す理由（利益・痛み・懸かっている物）。"""
+    concrete = jp.concrete(line)
+    lean = sorted(set(BENEFIT_RE.findall(line)) | set(STAKES_RE.findall(line)))
+    score = (50.0 if concrete else 20.0) + (50.0 if lean else 0.0)
+    d = (f"目印 {len(concrete)}個" + (f"（{', '.join(concrete[:2])}）" if concrete else "（何の話か分かる言葉がない）")
+         + f"／利益・痛み {len(lean)}個" + (f"（{', '.join(lean[:3])}）" if lean else "（身を乗り出す理由がない）"))
+    return clamp(score), d
+
+
+def check_interject(line):
+    """2行目：対比の言葉で流れを止める、短い1行。"""
+    chars = len(re.sub(r"\s", "", line))
+    if INTERJECT_RE.search(line):
+        score = 100.0 if chars <= 16 else 70.0
+        d = f"対比の言葉で始まる（{chars}字）" + ("" if chars <= 16 else "。16字以内に切る")
+    elif re.search(r"でも|だけど|けど|しかし|実は|本当は", line):
+        score, d = 60.0, "対比の言葉はあるが頭にない。「でも」「実は」を行の頭へ"
+    else:
+        score, d = 20.0, "対比の言葉がない（でも／実は／ところが など）。流れが止まらない"
+    return score, d
+
+
+def check_snapback(first, last):
+    """3行目：1行目と逆の向きの結論。否定・入れ替え・「本当は」の目印。"""
+    marks = sorted(set(SNAP_RE.findall(last)))
+    same_topic = bool(set(jp.concrete(first)) & set(jp.concrete(last))) or any(
+        w in last for w in re.findall(r"[ァ-ヴー]{2,}|[A-Za-z]{2,}", first)) or bool(
+        set(re.findall(r"[一-龯]", first)) & set(re.findall(r"[一-龯]", last)) - set("一二三四五六七八九十百千万円回本人日目今"))
+    score = (70.0 if marks else 25.0) + (30.0 if same_topic else 0.0)
+    d = ("切り返しの目印: " + ", ".join(marks[:3]) if marks else "逆向きの目印がない（〜ではなく／本当は／〜だけ など）")
+    d += "／1行目と同じ話題" if same_topic else "／1行目と言葉が重ならない（話題がそれていないか確かめる）"
+    return clamp(score), d
+
+
+def check_staccato(parts, cps):
+    """冒頭は短い文で切る。3行を言い切るまで4秒以内（ショートの爆発タイマー）。"""
+    lens = [len(re.sub(r"\s", "", p)) for p in parts]
+    secs = sum(jp.yomi(p) for p in parts) / cps
+    longest = max(lens)
+    s_len = 100.0 if longest <= 18 else (70.0 if longest <= 24 else 35.0)
+    s_time = 100.0 if secs <= 4.0 else (65.0 if secs <= 5.5 else 30.0)
+    return min(s_len, s_time), f"いちばん長い行 {longest}字（18字以内）／3行で約{secs:.1f}秒（4秒以内）"
+
+
+def check_telop(telop):
+    """画面の文字：3〜5語＝日本語で12字前後まで。大きく太く。"""
+    chars = len(re.sub(r"[\s、。！？!?]", "", telop))
+    if chars <= 12:
+        return 100.0, f"テロップ {chars}字（12字以内）"
+    if chars <= 15:
+        return 70.0, f"テロップ {chars}字。12字以内に縮められないか"
+    return 30.0, f"テロップ {chars}字。長すぎる（3〜5語＝12字前後まで）"
+
+
+def run_flow(parts, cps=DEFAULT_CPS, telop=None):
+    res = {
+        "CONTEXT": check_context(parts[0]),
+        "INTERJECT": check_interject(parts[1]) if len(parts) >= 3 else (40.0, "2行しかない。真ん中に「でも」の1行を入れる"),
+        "SNAPBACK": check_snapback(parts[0], parts[-1]),
+        "STACCATO": check_staccato(parts, cps),
+    }
+    if telop:
+        res["TELOP"] = check_telop(telop)
+    scores = [v[0] for v in res.values()]
+    flow = clamp(statistics.mean(scores) * 0.6 + min(scores) * 0.4)
+    return res, flow
+
+
 CHECKS = ["LENGTH", "SPECIFICITY", "STAKES", "FRONTLOAD", "ADDRESS"]
 LABELS = {"LENGTH": "長さ", "SPECIFICITY": "具体性", "STAKES": "懸かっている物",
           "FRONTLOAD": "前に置く", "ADDRESS": "相手に向く"}
+FLOW_LABELS["TELOP"] = "テロップの長さ"
 
 
 def run(text, cps=DEFAULT_CPS):
@@ -239,6 +334,17 @@ def render_one(text, results, overall, verdict, flags, out=sys.stdout):
     print("", file=out)
 
 
+def render_flow(parts, res, flow, out=sys.stdout):
+    print("  3行の流れ（合計点とは別）", file=out)
+    for i, p in enumerate(parts, 1):
+        print(f"    {i}. {p}", file=out)
+    for k, (score, detail) in res.items():
+        print(f"  {pad(FLOW_LABELS[k], 14)} {bar(score)} {score:5.1f}", file=out)
+        print(f"  {'':<14} {detail}", file=out)
+    print(f"  {pad('流れ', 14)} {bar(flow)} {flow:5.1f}", file=out)
+    print("", file=out)
+
+
 def render_table(rows, out=sys.stdout):
     print("\nフックの順位\n" + "=" * 78, file=out)
     for i, r in enumerate(rows, 1):
@@ -248,6 +354,8 @@ def render_table(rows, out=sys.stdout):
         print(f"        いちばん弱い: {LABELS[r['weakest']]} ({r['checks'][r['weakest']]['score']:.0f})", file=out)
         for f in r["flags"]:
             print(f"        致命的: {f}", file=out)
+        if r.get("flow") is not None:
+            print(f"        3行の流れ: {r['flow']:.0f}（いちばん弱い: {FLOW_LABELS[r['flow_weakest']]}）", file=out)
     print("\n1位で撮る。1位が50点未満なら、どれもまだフックになっていない。\n", file=out)
 
 
@@ -257,6 +365,7 @@ def main():
     ap.add_argument("--hook", help="1案だけをその場で採点する")
     ap.add_argument("--cps", type=float, default=DEFAULT_CPS,
                     help=f"1秒に話すかなの数（初期値 {DEFAULT_CPS}）")
+    ap.add_argument("--telop", help="画面に出すテロップ（--hook と一緒に。12字前後まで）")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
@@ -271,9 +380,15 @@ def main():
 
     payload = []
     for line in lines:
-        results, overall, verdict, flags = run(line, args.cps)
+        parts = split_flow(line)
+        first = parts[0] if parts else line
+        results, overall, verdict, flags = run(first, args.cps)
+        fres, flow = run_flow(parts, args.cps, args.telop if args.hook else None) if parts else (None, None)
         payload.append({
             "hook": line,
+            "flow": round(flow, 1) if flow is not None else None,
+            "flow_checks": {k: {"score": round(v[0], 1), "detail": v[1]} for k, v in fres.items()} if fres else None,
+            "flow_weakest": min(fres, key=lambda k: fres[k][0]) if fres else None,
             "checks": {k: {"score": round(v[0], 1), "detail": v[1]} for k, v in results.items()},
             "weakest": min(CHECKS, key=lambda c: results[c][0]),
             "flags": flags,
@@ -286,8 +401,16 @@ def main():
         return
 
     if len(payload) == 1:
-        results, overall, verdict, flags = run(lines[0], args.cps)
-        render_one(lines[0], results, overall, verdict, flags)
+        parts = split_flow(lines[0])
+        first = parts[0] if parts else lines[0]
+        results, overall, verdict, flags = run(first, args.cps)
+        render_one(first, results, overall, verdict, flags)
+        if parts:
+            fres, flow = run_flow(parts, args.cps, args.telop)
+            render_flow(parts, fres, flow)
+        elif args.telop:
+            sc, d = check_telop(args.telop)
+            print(f"  {pad('テロップの長さ', 14)} {bar(sc)} {sc:5.1f}\n  {'':<14} {d}\n")
     else:
         render_table(sorted(payload, key=lambda r: -r["score"]))
 
