@@ -1,0 +1,5 @@
+node_modules
+.qc-cache/
+.color-grading/
+grade_tmp/
+out/
