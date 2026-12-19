@@ -9,7 +9,7 @@
 A mother washes a glass baby bottle alone at the sink late at night.
 Wide shot through the kitchen doorway, the door frame soft and dark in the foreground, she is small in the back of the frame, seen from behind, lots of empty space above.
 The whole room is cold steel blue and cobalt; warm amber only from the range-hood bulb and on her hands.
-Scratched stainless-steel sink, running water, glass baby bottle, oatmeal wool cardigan, white wooden cabinets with worn edges.
+Scratched stainless-steel sink, running water, glass baby bottle, white wooden cabinets with worn edges.
 Single range-hood bulb with faint steam haze, Kodak Vision3 500T, vintage spherical lens near wide open, 50mm, camera slightly below eye level.
 Quiet exhaustion.
 Water is already running and her hands are moving in the first frame.
@@ -21,7 +21,7 @@ Steel-blue background; amber light on the wet skin and reflected in the stainles
 Bottle brush with worn bristles, glass bottle, water droplets, unbranded hand-cream tube, plain wedding ring.
 Same range-hood bulb, Kodak Vision3 500T, 85mm, shallow focus.
 A small moment of stillness.
-Continues the hand motion from cut 1; same cardigan cuff with pilling.
+Continues the hand motion from cut 1.
 
 ## カット3（引き・夜中の授乳）
 The mother nurses the baby on the sofa in the dark living room.
@@ -39,13 +39,13 @@ Blue-grey dawn over everything; warm only on her skin, faintly.
 Plastic-free woven laundry basket, damp cotton towels, aluminium window frame, glass with fingerprints.
 Natural dawn light, no lamps, Kodak Vision3 500T, 75mm.
 The day starts again without rest.
-Same window as cut 3, time has moved to dawn; same cardigan.
+Same window as cut 3, time has moved to dawn.
 
 ## カット5（肩越し・「大丈夫？」）
 Her husband stands at the end of the hallway as if to ask something; she nods without turning.
 Over-the-shoulder shot, her shoulder and hair soft in the foreground, the husband small in the door frame at the far end, his mouth not visible.
-Steel-blue hallway; burgundy only on his sweatshirt; warm only in the thin light from the bedroom door gap.
-Painted plaster walls, wooden door frame, burgundy cotton sweatshirt, oatmeal cardigan.
+Steel-blue hallway; warm only in the thin light from the bedroom door gap.
+Painted plaster walls, wooden door frame.
 Light only from the door gap, faint haze, Kodak Vision3 500T, 85mm, compressed background.
 Words left unsaid.
 Same dawn blue as cut 4.
@@ -54,7 +54,7 @@ Same dawn blue as cut 4.
 She stands alone in the empty hallway, one hand on the wall, letting out a breath.
 Wide static shot from the same position as cut 5, the husband is gone, she is small, lots of dark wall around her.
 Blue hallway; the warm slit of light from the door is thinner now.
-Painted plaster wall, wooden floor, oatmeal cardigan.
+Painted plaster wall, wooden floor.
 Same door-gap light, Kodak Vision3 500T, 50mm, camera slightly low.
 A pause before deciding.
 Same framing as cut 5 with only the husband removed.
@@ -63,7 +63,7 @@ Same framing as cut 5 with only the husband removed.
 She turns her head and quietly says one short sentence to someone off screen.
 Close-up profile, half of her face in shadow, she does not look at the camera.
 Blue shadow on most of the face; warm amber from the bathroom door light only on her cheek and lips.
-Visible skin texture, stray hair on the forehead, dark circles, oatmeal wool collar.
+Visible skin texture, stray hair on the forehead, dark circles.
 Warm light from an open bathroom door, faint steam, Kodak Vision3 500T, 85mm, shallow focus.
 A small, brave request.
 Her shoulders are still lowered from cut 6.
@@ -71,8 +71,8 @@ Her shoulders are still lowered from cut 6.
 ## カット8（引き・浴室の光へ）
 The husband carries the baby into the bright bathroom; she watches from behind.
 Wide shot, her back soft in the foreground, the husband walking away into the doorway of warm light, the baby a small swaddled shape in his arms.
-Cold blue hallway; the open bathroom door is the brightest warm spot in the frame; burgundy on his back.
-Tiled bathroom wall, steam, unbleached gauze swaddle, burgundy sweatshirt.
+Cold blue hallway; the open bathroom door is the brightest warm spot in the frame.
+Tiled bathroom wall, steam, unbleached gauze swaddle.
 Bathroom light with soft blooming steam, Kodak Vision3 500T, 50mm.
 A little lighter.
 The light source of cut 7 is now in view.
@@ -81,7 +81,7 @@ The light source of cut 7 is now in view.
 A postpartum care visitor listens while holding a mug with both hands; across the table the mother's hands move as she talks.
 Close-up on the table, two pairs of hands and two mugs, faces out of frame or only a lower profile.
 Soft morning blue from the window; warm only in the steam of the mugs and on skin.
-White wooden dining table with ring stains, plain ceramic mugs, navy linen shirt sleeve, oatmeal cardigan sleeve.
+White wooden dining table with ring stains, plain ceramic mugs.
 Window light only, gentle haze, Kodak Vision3 500T, 75mm.
 Being heard.
 No treatment, no massage, no medical equipment. Same table as cut 10.
@@ -90,7 +90,7 @@ No treatment, no massage, no medical equipment. Same table as cut 10.
 At night she sits at the kitchen table with a mug, shoulders finally lowered.
 Wide shot from the same doorway as cut 1, she is small, sitting instead of standing, the sink empty.
 Cold steel-blue room; amber from the range-hood bulb and a tiny glow from a baby monitor on the table.
-White wooden table with ring stains, ceramic mug, oatmeal cardigan, baby monitor without logo.
+White wooden table with ring stains, ceramic mug, baby monitor without logo.
 Range-hood bulb and monitor glow, Kodak Vision3 500T, 50mm, camera slightly below eye level.
 Calm.
 Mirrors cut 1 exactly so the reel loops. Hold still for the last 1.5 seconds.
