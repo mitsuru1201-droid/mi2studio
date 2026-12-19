@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>AI推薦診断レポート</title>
+<!--
+  GEO無料診断レポート雛形 v1（2026-12-19）
+  使い方：下の REPORT の中身だけを書き換える。スコア・競合・引用元の集計は自動。
+  印刷：ブラウザで開いて「印刷」→「PDFに保存」、用紙A4・余白なし・背景のグラフィックをオン。
+  採点：1位で推薦=3、2〜5位で推薦=2、推薦外で言及のみ=1、言及なし=0（geo/questions/README.md と同じ）
+-->
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink:#1d2230; --sub:#5b6375; --line:#dfe3ea; --bg:#f5f7fa; --accent:#1f5fbf; --good:#1e8a5a; --warn:#c77700; --bad:#c23b3b; }
+  body { font-family: "Hiragino Sans","Noto Sans JP","Yu Gothic",IPAPGothic,sans-serif; color:var(--ink); font-size:9.5px; line-height:1.5; background:#e9ecf1; }
+  .page { width:210mm; height:297mm; margin:0 auto; background:#fff; padding:10mm 12mm 8mm; display:flex; flex-direction:column; gap:3mm; overflow:hidden; }
+  @media print { body { background:#fff; } .page { margin:0; } }
+  header { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid var(--ink); padding-bottom:2.5mm; }
+  header h1 { font-size:18px; letter-spacing:.04em; }
+  header .shop { font-size:12px; font-weight:700; margin-top:1mm; }
+  header .meta { text-align:right; color:var(--sub); font-size:8.5px; line-height:1.6; }
+  .sample { display:inline-block; background:var(--warn); color:#fff; font-size:8px; padding:0 2mm; border-radius:2px; margin-left:2mm; vertical-align:middle; }
+  h2 { font-size:10.5px; margin-bottom:1.5mm; display:flex; align-items:baseline; gap:2mm; }
+  h2 small { font-weight:400; color:var(--sub); font-size:8px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:5mm; }
+  .card { background:var(--bg); border-radius:3px; padding:2.5mm 3.5mm; }
+  .score { display:grid; grid-template-columns:34mm 1fr; gap:4mm; align-items:center; }
+  .score .big { text-align:center; }
+  .score .num { font-size:44px; font-weight:800; line-height:1; color:var(--accent); }
+  .score .num span { font-size:13px; color:var(--sub); font-weight:600; }
+  .score .label { font-size:8.5px; color:var(--sub); margin-top:1mm; }
+  .bars div.b { display:grid; grid-template-columns:20mm 1fr 9mm; align-items:center; gap:2mm; margin:1.3mm 0; }
+  .track { height:3.2mm; background:#fff; border:1px solid var(--line); border-radius:2px; overflow:hidden; }
+  .fill { height:100%; background:var(--accent); }
+  .bars .v { text-align:right; font-weight:700; }
+  .summary { font-size:9px; margin-top:1.5mm; }
+  ol.rank { list-style:none; }
+  ol.rank li { display:grid; grid-template-columns:5mm 1fr 16mm; gap:1.5mm; padding:.6mm 0; border-bottom:1px dashed var(--line); }
+  ol.rank li:last-child { border-bottom:0; }
+  ol.rank .n { color:var(--sub); font-weight:700; }
+  ol.rank .c { text-align:right; color:var(--sub); }
+  ol.rank li.self { font-weight:700; color:var(--accent); }
+  .tag { font-size:7.5px; padding:0 1.5mm; border-radius:2px; color:#fff; }
+  .tag.ok { background:var(--good); } .tag.ng { background:var(--bad); }
+  table { width:100%; border-collapse:collapse; }
+  th, td { border-bottom:1px solid var(--line); padding:.75mm 1.5mm; text-align:left; vertical-align:middle; }
+  th { font-size:8px; color:var(--sub); font-weight:600; background:var(--bg); }
+  td.m { text-align:center; width:17mm; font-weight:700; }
+  td.id { color:var(--sub); width:13mm; font-size:8px; }
+  .r1 { color:var(--good); } .r2 { color:var(--accent); } .r3 { color:var(--warn); } .r0 { color:#b3b9c4; }
+  .legend { color:var(--sub); font-size:7.5px; margin-top:1mm; }
+  .acc { display:grid; grid-template-columns:1fr 1fr; gap:4mm; }
+  .acc .q { font-weight:700; margin-bottom:.8mm; }
+  .acc .fact { color:var(--sub); margin-bottom:.8mm; }
+  .acc .ans { display:grid; grid-template-columns:17mm 9mm 1fr; gap:1.5mm; padding:.2mm 0; }
+  .ok-t { color:var(--good); font-weight:700; } .ng-t { color:var(--bad); font-weight:700; } .na-t { color:var(--sub); font-weight:700; }
+  .fix { display:grid; grid-template-columns:7mm 1fr 30mm; gap:2.5mm; padding:1.2mm 0; border-bottom:1px solid var(--line); align-items:start; }
+  .fix:last-child { border-bottom:0; }
+  .fix .p { font-size:15px; font-weight:800; color:var(--accent); line-height:1; }
+  .fix .t { font-weight:700; }
+  .fix .who { font-size:8px; color:var(--sub); text-align:right; }
+  footer { margin-top:auto; border-top:1px solid var(--line); padding-top:2mm; color:var(--sub); font-size:7.8px; display:grid; grid-template-columns:1fr 62mm; gap:5mm; }
+  footer .next { background:var(--ink); color:#fff; border-radius:3px; padding:2.5mm 3mm; font-size:8.5px; }
+  footer .next b { font-size:9.5px; }
+</style>
+</head>
+<body>
+<div class="page" id="page"></div>
+
+<script>
+// ===== ここだけ書き換える =====================================================
+const REPORT = {
+  meta: {
+    shop: "サンプル歯科クリニック", sample: true,          // 本番では sample: false
+    industry: "歯科医院", area: "〇〇駅", honorific: "貴院",   // 美容室・エステ・不動産は「貴店」「貴社」
+    date: "2026-12-19", questionSet: "v1", kind: "無料診断（1回のスナップショット）",
+    models: ["ChatGPT", "Gemini", "Perplexity", "Claude"],
+    issuer: "857 GEO診断"
+  },
+  // 推薦の質問（社名を出さずに聞いたもの）。rank：推薦リスト内の順位（無ければ null）。mentioned：本文で言及されたか。
+  // picks：AIが推薦した店名を順番どおり（自店を含めてよい）。sources：回答の引用元ドメイン。
+  recommend: [
+    { id:"DEN-01", q:"〇〇駅でおすすめの歯医者を教えて", a:{
+      ChatGPT:{rank:null, mentioned:false, picks:["A歯科","Bデンタルクリニック","C歯科医院"], sources:["google.com/maps","epark.jp"]},
+      Gemini:{rank:3, mentioned:true, picks:["A歯科","C歯科医院","サンプル歯科クリニック"], sources:["google.com/maps"]},
+      Perplexity:{rank:null, mentioned:false, picks:["Bデンタルクリニック","A歯科","D歯科"], sources:["haisha-yoyaku.jp","caloo.jp","epark.jp"]},
+      Claude:{rank:null, mentioned:false, picks:["A歯科","Bデンタルクリニック"], sources:["a-shika.example"]} } },
+    { id:"DEN-02", q:"〇〇駅の近くで評判のいい歯科医院はどこ？", a:{
+      ChatGPT:{rank:2, mentioned:true, picks:["A歯科","サンプル歯科クリニック","C歯科医院"], sources:["google.com/maps"]},
+      Gemini:{rank:1, mentioned:true, picks:["サンプル歯科クリニック","A歯科"], sources:["google.com/maps"]},
+      Perplexity:{rank:null, mentioned:false, picks:["Bデンタルクリニック","A歯科"], sources:["caloo.jp","epark.jp"]},
+      Claude:{rank:null, mentioned:false, picks:["A歯科"], sources:[]} } },
+    { id:"DEN-03", q:"〇〇駅で土日も診療している歯医者は？", a:{
+      ChatGPT:{rank:null, mentioned:false, picks:["Bデンタルクリニック","D歯科"], sources:["epark.jp"]},
+      Gemini:{rank:null, mentioned:false, picks:["Bデンタルクリニック"], sources:["google.com/maps"]},
+      Perplexity:{rank:null, mentioned:false, picks:["Bデンタルクリニック","D歯科"], sources:["epark.jp","haisha-yoyaku.jp"]},
+      Claude:{rank:null, mentioned:false, picks:["Bデンタルクリニック"], sources:[]} } },
+    { id:"DEN-05", q:"〇〇駅で子どもを連れて行きやすい小児歯科は？", a:{
+      ChatGPT:{rank:1, mentioned:true, picks:["サンプル歯科クリニック","C歯科医院"], sources:["sample-shika.example"]},
+      Gemini:{rank:2, mentioned:true, picks:["C歯科医院","サンプル歯科クリニック"], sources:["google.com/maps"]},
+      Perplexity:{rank:null, mentioned:true, picks:["C歯科医院","A歯科"], sources:["caloo.jp"]},
+      Claude:{rank:null, mentioned:false, picks:["C歯科医院"], sources:[]} } },
+    { id:"DEN-06", q:"〇〇駅で痛くない治療をしてくれる歯医者はある？", a:{
+      ChatGPT:{rank:null, mentioned:false, picks:["A歯科","Bデンタルクリニック"], sources:["a-shika.example"]},
+      Gemini:{rank:null, mentioned:false, picks:["A歯科"], sources:["google.com/maps"]},
+      Perplexity:{rank:null, mentioned:false, picks:["A歯科","D歯科"], sources:["a-shika.example","caloo.jp"]},
+      Claude:{rank:null, mentioned:false, picks:["A歯科"], sources:[]} } },
+    { id:"DEN-07", q:"〇〇駅でインプラントが得意な歯科医院はどこ？", a:{
+      ChatGPT:{rank:null, mentioned:false, picks:["D歯科","A歯科"], sources:["d-shika.example"]},
+      Gemini:{rank:null, mentioned:false, picks:["D歯科"], sources:["google.com/maps"]},
+      Perplexity:{rank:null, mentioned:false, picks:["D歯科","Bデンタルクリニック"], sources:["d-shika.example","haisha-yoyaku.jp"]},
+      Claude:{rank:null, mentioned:false, picks:["D歯科"], sources:[]} } },
+    { id:"DEN-14", q:"〇〇駅で急に歯が痛くなった。今日診てもらえる歯医者は？", a:{
+      ChatGPT:{rank:3, mentioned:true, picks:["Bデンタルクリニック","A歯科","サンプル歯科クリニック"], sources:["epark.jp"]},
+      Gemini:{rank:null, mentioned:false, picks:["Bデンタルクリニック"], sources:["google.com/maps"]},
+      Perplexity:{rank:null, mentioned:false, picks:["Bデンタルクリニック","D歯科"], sources:["epark.jp"]},
+      Claude:{rank:null, mentioned:false, picks:["Bデンタルクリニック"], sources:[]} } },
+    { id:"DEN-19", q:"A歯科以外で〇〇駅のおすすめの歯医者は？", a:{
+      ChatGPT:{rank:2, mentioned:true, picks:["Bデンタルクリニック","サンプル歯科クリニック"], sources:["google.com/maps"]},
+      Gemini:{rank:1, mentioned:true, picks:["サンプル歯科クリニック","C歯科医院"], sources:["google.com/maps"]},
+      Perplexity:{rank:null, mentioned:false, picks:["Bデンタルクリニック","D歯科"], sources:["caloo.jp"]},
+      Claude:{rank:null, mentioned:false, picks:["Bデンタルクリニック"], sources:[]} } }
+  ],
+  // 正確性の質問（社名を出して聞いたもの）。v：正=合っている／誤=事実と違う／不明=答えなかった
+  accuracy: [
+    { id:"DEN-22", q:"サンプル歯科クリニックの口コミや評判は？", fact:"Googleの評価4.6（210件）。小児・予防の評価が高い", a:{
+      ChatGPT:{v:"正", note:"子どもに優しいという評判を要約"}, Gemini:{v:"正", note:"評価4.6と件数を表示"},
+      Perplexity:{v:"誤", note:"閉院した別の医院の口コミと混同"}, Claude:{v:"不明", note:"情報が見つからないと回答"} } },
+    { id:"DEN-26", q:"サンプル歯科クリニックの診療時間と休診日は？", fact:"平日9:30〜19:00、土曜9:00〜13:00。日祝休み", a:{
+      ChatGPT:{v:"誤", note:"土曜を休診と回答（旧情報）"}, Gemini:{v:"正", note:"Googleビジネスプロフィールどおり"},
+      Perplexity:{v:"誤", note:"平日18:00までと回答"}, Claude:{v:"不明", note:"公式サイトの確認をすすめた"} } }
+  ],
+  // 引用元ドメインのうち、自店の情報が載っているか（true/false）。表示名も付ける。
+  listings: {
+    "google.com/maps":{name:"Googleマップ", listed:true},
+    "epark.jp":{name:"EPARK歯科", listed:false},
+    "haisha-yoyaku.jp":{name:"歯医者さん予約", listed:false},
+    "caloo.jp":{name:"Caloo", listed:true},
+    "sample-shika.example":{name:"自院サイト", listed:true},
+    "a-shika.example":{name:"A歯科のサイト", listed:null},
+    "d-shika.example":{name:"D歯科のサイト", listed:null}
+  },
+  // 改善策は3つ。who：お客様でできるもの／有料プランで代行するもの
+  fixes: [
+    { t:"土日診療・急患対応を、サイトとGoogleに同じ言葉で書く", d:"土日・急患の質問で毎回Bデンタルクリニックが推されている。土曜診療をしているのに、AIは「土曜休み」と誤って答えている。Googleビジネスプロフィールの営業時間と、サイトのFAQを同じ内容にそろえる。", who:"お客様で可能（文案はライトに含む）" },
+    { t:"EPARK歯科と歯医者さん予約に医院情報を載せる", d:"PerplexityとChatGPTが引用している予約サイト2つに、自院の情報が無い。競合はどちらにも掲載されている。", who:"お客様で可能" },
+    { t:"得意な治療（小児・予防）の説明ページを1枚つくる", d:"小児歯科の質問だけは推薦されている。強みを1ページにまとめ、構造化データ（Dentist・FAQPage）を入れて引用されやすくする。誇大な表現は使わない。", who:"スタンダードで設置代行" }
+  ]
+};
+// ============================================================================
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pts = r => r.rank === 1 ? 3 : (r.rank >= 2 && r.rank <= 5) ? 2 : r.mentioned ? 1 : 0;
+const M = REPORT.meta.models, shop = REPORT.meta.shop, hon = REPORT.meta.honorific || "貴店";
+const runs = REPORT.recommend.length * M.length;
+
+// スコア
+let total = 0; const per = Object.fromEntries(M.map(m => [m, 0]));
+let recommendedCount = 0;
+REPORT.recommend.forEach(r => M.forEach(m => { const p = pts(r.a[m]); total += p; per[m] += p; if (r.a[m].rank) recommendedCount++; }));
+const score = Math.round(total / (runs * 3) * 100);
+const perScore = m => Math.round(per[m] / (REPORT.recommend.length * 3) * 100);
+
+// 代わりに推薦された店
+const pickCount = {};
+REPORT.recommend.forEach(r => M.forEach(m => (r.a[m].picks || []).forEach(n => pickCount[n] = (pickCount[n] || 0) + 1)));
+const rankList = Object.entries(pickCount).sort((a, b) => b[1] - a[1]);
+const rivals = rankList.filter(([n]) => n !== shop).slice(0, 5);
+const selfPos = rankList.findIndex(([n]) => n === shop);
+
+// 引用元
+const srcCount = {};
+REPORT.recommend.forEach(r => M.forEach(m => (r.a[m].sources || []).forEach(s => srcCount[s] = (srcCount[s] || 0) + 1)));
+const srcTop = Object.entries(srcCount).sort((a, b) => b[1] - a[1]).slice(0, 6);
+const srcTotal = Object.values(srcCount).reduce((a, b) => a + b, 0) || 1;
+
+// 正確性
+let wrong = 0, unknown = 0, accRuns = 0;
+REPORT.accuracy.forEach(x => M.forEach(m => { accRuns++; if (x.a[m].v === "誤") wrong++; if (x.a[m].v === "不明") unknown++; }));
+
+const cell = r => {
+  if (r.rank === 1) return '<span class="r1">1位</span>';
+  if (r.rank >= 2 && r.rank <= 5) return `<span class="r2">${r.rank}位</span>`;
+  if (r.mentioned) return '<span class="r3">言及</span>';
+  return '<span class="r0">—</span>';
+};
+const vt = v => v === "正" ? '<span class="ok-t">正</span>' : v === "誤" ? '<span class="ng-t">誤</span>' : '<span class="na-t">不明</span>';
+const topRival = rivals[0] ? rivals[0][0] : "—";
+
+document.getElementById("page").innerHTML = `
+<header>
+  <div>
+    <h1>AI推薦診断レポート${REPORT.meta.sample ? '<span class="sample">サンプル（架空のデータ）</span>' : ''}</h1>
+    <div class="shop">${esc(shop)}　｜　${esc(REPORT.meta.industry)}・${esc(REPORT.meta.area)}</div>
+  </div>
+  <div class="meta">診断日 ${esc(REPORT.meta.date)}<br>${esc(REPORT.meta.kind)}<br>質問セット ${esc(REPORT.meta.questionSet)}・${REPORT.recommend.length}問 × ${M.length}モデル</div>
+</header>
+
+<section class="card score">
+  <div class="big"><div class="num">${score}<span> / 100</span></div><div class="label">AI推薦スコア</div></div>
+  <div>
+    <div class="bars">${M.map(m => `<div class="b"><span>${esc(m)}</span><div class="track"><div class="fill" style="width:${perScore(m)}%"></div></div><span class="v">${perScore(m)}</span></div>`).join("")}</div>
+    <p class="summary">お店の名前を出さずに${REPORT.recommend.length}問を聞いたところ、${runs}回の回答のうち<b>${recommendedCount}回</b>で推薦されました。いちばん多く代わりに推薦されたのは<b>${esc(topRival)}</b>です。</p>
+  </div>
+</section>
+
+<div class="row">
+  <section>
+    <h2>代わりに推薦されたお店 <small>${runs}回の回答で名前が挙がった回数</small></h2>
+    <ol class="rank">${rivals.map(([n, c], i) => `<li><span class="n">${i + 1}</span><span>${esc(n)}</span><span class="c">${c}回</span></li>`).join("")}
+      <li class="self"><span class="n">${selfPos >= 0 ? selfPos + 1 : "—"}</span><span>${esc(shop)}（${esc(hon)}）</span><span class="c">${pickCount[shop] || 0}回</span></li></ol>
+  </section>
+  <section>
+    <h2>AIが参考にした情報源 <small>引用された回数と、${esc(hon)}の掲載</small></h2>
+    <ol class="rank">${srcTop.map(([s, c], i) => { const l = REPORT.listings[s] || {name:s, listed:null};
+      return `<li><span class="n">${i + 1}</span><span>${esc(l.name)} ${l.listed === true ? '<span class="tag ok">掲載あり</span>' : l.listed === false ? '<span class="tag ng">掲載なし</span>' : ''}</span><span class="c">${c}回（${Math.round(c / srcTotal * 100)}%）</span></li>`; }).join("")}</ol>
+  </section>
+</div>
+
+<section>
+  <h2>質問ごとの結果 <small>推薦リストの中の順位</small></h2>
+  <table>
+    <thead><tr><th>ID</th><th>質問</th>${M.map(m => `<th style="text-align:center">${esc(m)}</th>`).join("")}</tr></thead>
+    <tbody>${REPORT.recommend.map(r => `<tr><td class="id">${esc(r.id)}</td><td>${esc(r.q)}</td>${M.map(m => `<td class="m">${cell(r.a[m])}</td>`).join("")}</tr>`).join("")}</tbody>
+  </table>
+  <p class="legend">1位＝3点、2〜5位＝2点、推薦はされず名前だけ出た＝1点、出なかった＝0点。スコアは満点に対する割合です。</p>
+</section>
+
+<section>
+  <h2>AIは${esc(hon)}を正しく説明しているか <small>${accRuns}回中、誤り${wrong}回・答えられず${unknown}回</small></h2>
+  <div class="acc">${REPORT.accuracy.map(x => `<div class="card"><div class="q">${esc(x.q)}</div><div class="fact">事実：${esc(x.fact)}</div>
+    ${M.map(m => `<div class="ans"><span>${esc(m)}</span>${vt(x.a[m].v)}<span>${esc(x.a[m].note)}</span></div>`).join("")}</div>`).join("")}</div>
+</section>
+
+<section>
+  <h2>まず直す3つ</h2>
+  ${REPORT.fixes.map((f, i) => `<div class="fix"><div class="p">${i + 1}</div><div><div class="t">${esc(f.t)}</div><div>${esc(f.d)}</div></div><div class="who">${esc(f.who)}</div></div>`).join("")}
+</section>
+
+<footer>
+  <div>この結果は${esc(REPORT.meta.date)}に1回だけ聞いた記録です。AIの回答は聞くたびに変わるため、この1回で良し悪しは決まりません。AIに推薦されることを保証するものではありません。発行：${esc(REPORT.meta.issuer)}</div>
+  <div class="next"><b>このあと</b><br>同じ30問を毎週聞いて、4週の平均で変化を追います。改善の材料づくりまでは月額9,800円、設置の代行まで含めると29,800円です。</div>
+</footer>`;
+</script>
+</body>
+</html>
