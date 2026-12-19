@@ -1,0 +1,39 @@
+{
+  "sample": true,
+  "issuer": "857 GEO診断",
+  "facts": {
+    "DEN-22": "Googleの評価4.6（210件）。小児・予防の評価が高い",
+    "DEN-26": "平日9:30〜19:00、土曜9:00〜13:00。日祝休み"
+  },
+  "listings": {
+    "google.com/maps": {
+      "name": "Googleマップ",
+      "listed": true
+    },
+    "epark.jp": {
+      "name": "EPARK歯科",
+      "listed": false
+    },
+    "haisha-yoyaku.jp": {
+      "name": "歯医者さん予約",
+      "listed": false
+    },
+    "caloo.jp": {
+      "name": "Caloo",
+      "listed": true
+    },
+    "sample-shika.example": {
+      "name": "自院サイト",
+      "listed": true
+    },
+    "a-shika.example": {
+      "name": "A歯科のサイト",
+      "listed": null
+    },
+    "d-shika.example": {
+      "name": "D歯科のサイト",
+      "listed": null
+    }
+  },
+  "fixes": []
+}
