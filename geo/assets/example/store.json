@@ -1,0 +1,45 @@
+{
+  "industry": "歯科医院",
+  "name": "サンプル歯科クリニック",
+  "url": "https://sample-shika.example/",
+  "telephone": "03-0000-0000",
+  "address": {"postal_code": "000-0000", "region": "東京都", "locality": "〇〇区", "street": "〇〇1-2-3 サンプルビル2階"},
+  "geo": [35.0000, 139.0000],
+  "image": "https://sample-shika.example/images/front.jpg",
+  "description": "〇〇駅から徒歩3分の歯科医院です。小児歯科と予防歯科に力を入れており、キッズスペースと保育士の見守りがあります。土曜日も13時まで診療しています。",
+  "medical_specialty": "Dentistry",
+  "hours": [
+    {"days": ["月", "火", "水", "金"], "opens": "09:30", "closes": "19:00"},
+    {"days": ["土"], "opens": "09:00", "closes": "13:00"}
+  ],
+  "holidays_closed": true,
+  "last_entry_min": 30,
+  "access": {"station": "〇〇駅", "exit": "東口", "walk_min": 3, "landmark": "1階がコンビニのビルの2階です。",
+             "parking": "提携のコインパーキング（2台分）があります。", "barrier_free": "エレベーターがあり、車椅子のままお入りいただけます。"},
+  "booking": {"text": "予約制です。お電話（03-0000-0000）かWeb予約で受け付けています。急な痛みのときは、まずお電話ください。"},
+  "services": [
+    {"name": "小児歯科", "description": "0歳から診療します"},
+    {"name": "予防歯科・定期検診"},
+    {"name": "一般歯科"},
+    {"name": "インプラント", "price_text": "1本 380,000円〜（税込・自由診療）"},
+    {"name": "ホワイトニング", "price": 22000}
+  ],
+  "staff": [{"name": "サンプル 太郎", "role": "院長・歯科医師", "profile": "〇〇大学歯学部卒業。日本小児歯科学会 会員"}],
+  "pages": [
+    {"title": "診療案内", "url": "https://sample-shika.example/menu/"},
+    {"title": "料金表", "url": "https://sample-shika.example/price/", "note": "自由診療の費用・リスク・副作用"},
+    {"title": "アクセス", "url": "https://sample-shika.example/access/"},
+    {"title": "よくある質問", "url": "https://sample-shika.example/faq/"}
+  ],
+  "same_as": ["https://www.google.com/maps/place/サンプル歯科クリニック", "https://www.instagram.com/sample_shika/"],
+  "area_served": "〇〇区",
+  "updated": "2026-12-19",
+  "faq": {
+    "FAQ-DEN-03": "はい。0歳のお子さまから診療しています。院内にキッズスペースがあり、治療中は保育士が見守ります。",
+    "FAQ-DEN-04": "治療の前に、痛みの感じ方や不安なことをお聞きします。麻酔は表面麻酔をしてから細い針で行い、治療の途中でも合図で止められます。",
+    "FAQ-DEN-05": "インプラント治療を行っています。費用は1本380,000円（税込）からで、期間は3〜6か月が目安です。手術に伴う腫れや痛み、まれに神経の損傷などのリスクがあります。詳しくは料金表のページと、カウンセリングでご説明します。",
+    "FAQ-DEN-07": "その日の予約の空きがあれば診療します。受付時間内に、まずお電話でご連絡ください。",
+    "FAQ-DEN-12": "ホームホワイトニングを行っています。費用は22,000円（税込）です。知覚過敏がある方は、事前にご相談ください。"
+  },
+  "faq_skip": ["FAQ-DEN-06"]
+}
