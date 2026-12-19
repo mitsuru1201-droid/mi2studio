@@ -23,6 +23,7 @@ def main():
     ap.add_argument("--runs", type=int, default=1, help="1モデルあたり何回聞くか（既定1）")
     ap.add_argument("--models", default=",".join(MODELS))
     ap.add_argument("--skip", default="", help="使わない質問ID（業態が違う不動産など）をカンマ区切りで")
+    ap.add_argument("--add", default="", help="無料診断に足すコアの質問ID（お店のメニューに合わせて差し替えるとき）")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
@@ -30,8 +31,12 @@ def main():
     if not qs:
         die(f"業種「{a.industry}」の質問がありません。質問セットの業種名と同じにしてください")
     skip = {s.strip() for s in a.skip.split(",") if s.strip()}
+    add = {s.strip() for s in a.add.split(",") if s.strip()}
+    unknown = add - {q["ID"] for q in qs}
+    if unknown:
+        die(f"{a.industry}の質問に無いIDです：{', '.join(sorted(unknown))}")
     if a.mode == "free":
-        qs = [q for q in qs if q["無料診断"] == "○"]
+        qs = [q for q in qs if q["無料診断"] == "○" or q["ID"] in add]
     else:
         qs = [q for q in qs if q["区分"] in ("コア", "対照")]
     qs = [q for q in qs if q["ID"] not in skip]
