@@ -5,24 +5,6 @@
 
 アスペクト比：静止画は 21:9 で作り、縦1080×1920の中央に2.39:1で置く。
 
-## 参照画像（先に作る）
-
-### R1 母親
-A Japanese woman in her mid-thirties, a few months after giving birth, standing at a kitchen sink at night, three-quarter profile, not looking at the camera.
-Medium shot at eye level, she fills the left third, dark negative space on the right.
-Cold steel-blue night across the walls; warm amber only on her skin from a single bulb above.
-Oatmeal wool cardigan with pilling at the cuffs, grey cotton t-shirt, loose low bun with stray hair, dark circles under the eyes, dry lips, slightly rough fingertips, plain wedding ring.
-Single range-hood bulb as the only light, Kodak Vision3 500T grain, vintage spherical lens near wide open, 75mm.
-Tired but quiet.
-
-### R2 夫
-A Japanese man in his late thirties standing in a dim apartment hallway doorway, slight slouch, bed hair, faint stubble, not looking at the camera.
-Medium shot at eye level, framed by the door frame, deep blue darkness around him.
-Steel-blue hallway; the only colour on him is a washed-out burgundy cotton sweatshirt with a stretched collar.
-Worn cotton, painted plaster wall, wooden door frame with scuffs.
-Thin warm light leaking from a half-open bedroom door, Kodak Vision3 500T grain, vintage spherical lens, 75mm.
-Kind, a little unaware.
-
 ## カット1（引き・台所）
 A mother washes a glass baby bottle alone at the sink late at night.
 Wide shot through the kitchen doorway, the door frame soft and dark in the foreground, she is small in the back of the frame, seen from behind, lots of empty space above.
@@ -30,7 +12,7 @@ The whole room is cold steel blue and cobalt; warm amber only from the range-hoo
 Scratched stainless-steel sink, running water, glass baby bottle, oatmeal wool cardigan, white wooden cabinets with worn edges.
 Single range-hood bulb with faint steam haze, Kodak Vision3 500T, vintage spherical lens near wide open, 50mm, camera slightly below eye level.
 Quiet exhaustion.
-Same woman as reference R1. Water is already running and her hands are moving in the first frame.
+Water is already running and her hands are moving in the first frame.
 
 ## カット2（寄り・手元）
 Her rough fingertips pause on the rim of the bottle, the brush stops.
@@ -66,7 +48,7 @@ Steel-blue hallway; burgundy only on his sweatshirt; warm only in the thin light
 Painted plaster walls, wooden door frame, burgundy cotton sweatshirt, oatmeal cardigan.
 Light only from the door gap, faint haze, Kodak Vision3 500T, 85mm, compressed background.
 Words left unsaid.
-Same woman and man as R1 and R2; same dawn blue as cut 4.
+Same dawn blue as cut 4.
 
 ## カット6（引き・ひとりの廊下）
 She stands alone in the empty hallway, one hand on the wall, letting out a breath.
