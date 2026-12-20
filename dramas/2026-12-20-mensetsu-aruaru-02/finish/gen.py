@@ -106,6 +106,13 @@ open(f'{D}/compositions/telop.html', 'w').write(f'''<template>
 </template>
 ''')
 
+# エンドカード（#01と同じ型。黒地・3秒）
+END = 3.0
+open(f'{D}/compositions/endcard.html', 'w').write(open('../../2026-12-17-mensetsu-aruaru/finish/compositions/endcard.html').read()
+    .replace('面接あるある #01', '面接あるある #02')
+    .replace('あなたなら<br><b>雇う？</b>雇わない？', '正直な志望動機、<br><b>あり？</b>なし？')
+    .replace('Would you hire her — or not?', 'An honest answer — yes or no?'))
+
 open(f'{D}/index.html', 'w').write(f'''<!doctype html>
 <html lang="ja">
   <head>
@@ -120,10 +127,11 @@ open(f'{D}/index.html', 'w').write(f'''<!doctype html>
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR+END:.3f}" data-width="1080" data-height="1920">
       <video id="plate" class="clip" src="assets/plate.mp4" data-start="0" data-duration="{DUR}" data-track-index="0" playsinline data-has-audio="true" data-volume="1"></video>
       <div id="telop" data-composition-id="telop" data-composition-src="compositions/telop.html" data-start="0" data-duration="{DUR}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
       <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{DUR}" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="{DUR}" data-duration="{END}" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
     </div>
     <script>
       window.__timelines["main"] = gsap.timeline({{ paused: true }});
@@ -143,5 +151,5 @@ for lang, i, cons in (("ja", 3, {"max_lines": 1, "max_chars_per_line": 11, "read
     json.dump(req, open(f'{D}/subs/req_{lang}.json', 'w'), ensure_ascii=False, indent=1)
 
 # フォントの部分集合に入れる文字
-txt = ''.join(c[3] for c in CUES) + '志望動機「給与がいいので」着信採用のご連絡です履歴書じゃなく、人を見る会社へ。0123456789#？！…、。・ー—'
+txt = ''.join(c[3] for c in CUES) + '志望動機「給与がいいので」着信採用のご連絡です履歴書じゃなく、人を見る会社へ。面接あるある正直な志望動機あり？なし？0123456789#？！…、。・ー—'
 open('/tmp/claude-0/s/336021626377/scratchpad/ep02/glyphs.txt', 'w').write(''.join(sorted(set(txt))))
