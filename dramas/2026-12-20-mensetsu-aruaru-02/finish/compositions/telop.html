@@ -24,10 +24,10 @@
     <div id="t-open" class="clip band" data-start="0.0" data-duration="2.30" data-track-index="0">
       <div class="in"><div class="s"><span>志望動機</span></div><div class="l"><span>「給与がいいので」</span></div><div class="bar"></div></div>
     </div>
-    <div id="t-note" class="clip band" data-start="20.75" data-duration="1.70" data-track-index="1">
+    <div id="t-note" class="clip band" data-start="23.45" data-duration="1.90" data-track-index="1">
       <div class="in"><div class="card"><div class="ic"></div><div><div class="k">着信</div><div class="m">採用のご連絡です</div></div></div></div>
     </div>
-    <div id="t-close" class="clip band" data-start="22.58" data-duration="2.59" data-track-index="2">
+    <div id="t-close" class="clip band" data-start="25.5" data-duration="2.70" data-track-index="2">
       <div class="in"><div class="l"><span>履歴書じゃなく、</span><br><span><b>人を見る</b>会社へ。</span></div></div>
     </div>
   </div>
@@ -35,9 +35,9 @@
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#t-open .in",{opacity:0,y:10},{opacity:1,y:0,duration:0.2,ease:"power2.out"},0.02);
     tl.to("#t-open .in",{opacity:0,duration:0.15,ease:"power1.in"},2.15);
-    tl.fromTo("#t-note .in",{opacity:0,y:-60},{opacity:1,y:0,duration:0.3,ease:"power3.out"},20.75);
-    tl.to("#t-note .in",{opacity:0,y:-40,duration:0.2,ease:"power2.in"},22.25);
-    tl.fromTo("#t-close .in",{opacity:0,y:12},{opacity:1,y:0,duration:0.5,ease:"power2.out"},22.58);
+    tl.fromTo("#t-note .in",{opacity:0,y:-60},{opacity:1,y:0,duration:0.3,ease:"power3.out"},23.45);
+    tl.to("#t-note .in",{opacity:0,y:-40,duration:0.2,ease:"power2.in"},25.15);
+    tl.fromTo("#t-close .in",{opacity:0,y:12},{opacity:1,y:0,duration:0.5,ease:"power2.out"},25.5);
     window.__timelines["telop"] = tl;
   </script>
 </template>

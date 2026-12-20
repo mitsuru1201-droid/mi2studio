@@ -1,7 +1,7 @@
 """#02 の字幕・テロップ・着信表示を書き出す。cues を直したらこれを実行し直す。"""
 import json, html, os
 D = os.path.dirname(os.path.abspath(__file__))
-DUR = 25.166
+DUR = 28.2
 CUES = [  # id, 始まり, 終わり, 日本語, 英語
     ("c01", 0.05, 1.25, "あの子の志望動機、", "Her reason for applying..."),
     ("c02", 1.30, 2.22, "「給与がいいので」だぞ", "\u201cBecause the pay is good.\u201d"),
@@ -13,19 +13,19 @@ CUES = [  # id, 始まり, 終わり, 日本語, 英語
     ("c08", 7.12, 8.80, "前職は手取り18万で、", "I took home 180,000 a month."),
     ("c09", 9.12, 9.85, "母の介護費が", "My mom's care"),
     ("c10", 9.85, 10.65, "月6万かかってて。", "costs 60,000."),
-    ("c11", 12.52, 13.72, "給与がいい会社で", "So I want a well-paying job"),
-    ("c12", 13.80, 14.75, "長く働きたいんです", "I can keep for years."),
-    ("c13", 15.20, 15.90, "生活を守る理由が", "People with a life"),
-    ("c14", 15.90, 16.60, "ある人は、", "to protect"),
-    ("c15", 16.60, 17.45, "簡単には辞めません", "don't quit easily."),
-    ("c16", 17.50, 18.36, "そういう人が必要です", "That's who we need."),
-    ("c17", 19.80, 20.52, "……採用だ", "...Hire her."),
-    ("c18", 23.30, 24.10, "よし、", "Okay..."),
-    ("c19", 24.15, 25.10, "母さんに電話しよ", "let me call Mom."),
+    ("c11", 13.49, 14.69, "給与がいい会社で", "So I want a well-paying job"),
+    ("c12", 14.77, 15.72, "長く働きたいんです", "I can keep for years."),
+    ("c13", 16.38, 17.09, "生活を守る理由が", "People with a life"),
+    ("c14", 17.09, 17.80, "ある人は、", "to protect"),
+    ("c15", 17.80, 18.65, "簡単には辞めません", "don't quit easily."),
+    ("c16", 19.05, 19.95, "そういう人が必要です", "That's who we need."),
+    ("c17", 22.30, 23.10, "……採用だ", "...Hire her."),
+    ("c18", 25.95, 26.75, "よし、", "Okay..."),
+    ("c19", 27.10, 28.15, "母さんに電話しよ", "let me call Mom."),
 ]
 TELOP_OPEN = (0.0, 2.3)
-NOTIFY = (20.75, 22.45)
-TELOP_CLOSE = (22.58, DUR)
+NOTIFY = (23.45, 25.35)
+TELOP_CLOSE = (25.50, DUR)
 
 FONTS = '''@font-face{font-family:"Noto Serif JP Sub";src:url("assets/fonts/NotoSerifJP-Bold-sub.woff2") format("woff2");font-weight:700;}
 @font-face{font-family:"Inter Light";src:url("assets/fonts/inter-latin-300-italic.woff2") format("woff2");font-weight:300;font-style:italic;}
