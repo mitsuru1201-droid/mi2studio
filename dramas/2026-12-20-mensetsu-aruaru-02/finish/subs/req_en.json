@@ -1,0 +1,132 @@
+{
+ "operation": "generate",
+ "workspace": "/home/user/mi2studio/dramas/2026-12-20-mensetsu-aruaru-02/finish/subs",
+ "format": "srt",
+ "output_path": "ep02_en.srt",
+ "subtitle": {
+  "id": "ep02-en",
+  "language": "en",
+  "cues": [
+   {
+    "id": "c01",
+    "start": 0.05,
+    "end": 1.25,
+    "text": "Her reason for applying..."
+   },
+   {
+    "id": "c02",
+    "start": 1.3,
+    "end": 2.22,
+    "text": "“Because the pay is good.”"
+   },
+   {
+    "id": "c03",
+    "start": 2.45,
+    "end": 3.25,
+    "text": "Yes, sir."
+   },
+   {
+    "id": "c04",
+    "start": 3.28,
+    "end": 3.99,
+    "text": "She was the most honest"
+   },
+   {
+    "id": "c05",
+    "start": 3.99,
+    "end": 4.71,
+    "text": "one today."
+   },
+   {
+    "id": "c06",
+    "start": 5.35,
+    "end": 6.1,
+    "text": "Honesty alone"
+   },
+   {
+    "id": "c07",
+    "start": 6.1,
+    "end": 7.03,
+    "text": "won't get the job done."
+   },
+   {
+    "id": "c08",
+    "start": 7.12,
+    "end": 8.8,
+    "text": "I took home 180,000 a month."
+   },
+   {
+    "id": "c09",
+    "start": 9.12,
+    "end": 9.85,
+    "text": "My mom's care"
+   },
+   {
+    "id": "c10",
+    "start": 9.85,
+    "end": 10.65,
+    "text": "costs 60,000."
+   },
+   {
+    "id": "c11",
+    "start": 12.52,
+    "end": 13.72,
+    "text": "So I want a well-paying job"
+   },
+   {
+    "id": "c12",
+    "start": 13.8,
+    "end": 14.75,
+    "text": "I can keep for years."
+   },
+   {
+    "id": "c13",
+    "start": 15.2,
+    "end": 15.9,
+    "text": "People with a life"
+   },
+   {
+    "id": "c14",
+    "start": 15.9,
+    "end": 16.6,
+    "text": "to protect"
+   },
+   {
+    "id": "c15",
+    "start": 16.6,
+    "end": 17.45,
+    "text": "don't quit easily."
+   },
+   {
+    "id": "c16",
+    "start": 17.5,
+    "end": 18.36,
+    "text": "That's who we need."
+   },
+   {
+    "id": "c17",
+    "start": 19.8,
+    "end": 20.52,
+    "text": "...Hire her."
+   },
+   {
+    "id": "c18",
+    "start": 23.3,
+    "end": 24.1,
+    "text": "Okay..."
+   },
+   {
+    "id": "c19",
+    "start": 24.15,
+    "end": 25.1,
+    "text": "let me call Mom."
+   }
+  ]
+ },
+ "constraints": {
+  "max_lines": 1,
+  "max_chars_per_line": 42,
+  "reading_speed_cps": 20,
+  "min_duration": 0.7
+ }
+}

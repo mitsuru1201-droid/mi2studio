@@ -1,0 +1,115 @@
+<template>
+  <style>
+    @font-face{font-family:"Noto Serif JP Sub";src:url("assets/fonts/NotoSerifJP-Bold-sub.woff2") format("woff2");font-weight:700;}
+@font-face{font-family:"Inter Light";src:url("assets/fonts/inter-latin-300-italic.woff2") format("woff2");font-weight:300;font-style:italic;}
+@font-face{font-family:"Inter Body";src:url("assets/fonts/inter-latin-400-normal.woff2") format("woff2");font-weight:400;}
+    #root { position:absolute; inset:0; }
+    .cap { position:absolute; left:120px; right:300px; top:1040px; height:160px; text-align:center; overflow:visible; }
+    .cap-in { opacity:0; }
+    .ja { font-family:"Noto Serif JP Sub",serif; font-weight:700; font-size:54px; line-height:1.15; color:#fff; letter-spacing:0.02em; white-space:nowrap; }
+    .ja span { background:rgba(0,0,0,0.34); padding:4px 18px 8px; border-radius:6px; text-shadow:0 2px 8px rgba(0,0,0,0.55); }
+    .en { margin-top:14px; font-family:"Inter Light",sans-serif; font-style:italic; font-weight:300; font-size:32px; color:rgba(255,255,255,0.92); text-shadow:0 1px 6px rgba(0,0,0,0.8); }
+    .en span { background:rgba(0,0,0,0.30); padding:2px 12px 4px; border-radius:5px; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-c01" class="clip cap" data-start="0.05" data-duration="1.20" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>あの子の志望動機、</span></div><div class="en"><span>Her reason for applying...</span></div></div>
+    </div>
+    <div id="cap-c02" class="clip cap" data-start="1.30" data-duration="0.92" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>「給与がいいので」だぞ</span></div><div class="en"><span>“Because the pay is good.”</span></div></div>
+    </div>
+    <div id="cap-c03" class="clip cap" data-start="2.45" data-duration="0.80" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>はい。</span></div><div class="en"><span>Yes, sir.</span></div></div>
+    </div>
+    <div id="cap-c04" class="clip cap" data-start="3.28" data-duration="0.71" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>今日の面接で、</span></div><div class="en"><span>She was the most honest</span></div></div>
+    </div>
+    <div id="cap-c05" class="clip cap" data-start="3.99" data-duration="0.72" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>一番正直でした</span></div><div class="en"><span>one today.</span></div></div>
+    </div>
+    <div id="cap-c06" class="clip cap" data-start="5.35" data-duration="0.75" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>正直なだけじゃ、</span></div><div class="en"><span>Honesty alone</span></div></div>
+    </div>
+    <div id="cap-c07" class="clip cap" data-start="6.10" data-duration="0.93" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>仕事はできんだろう</span></div><div class="en"><span>won&#x27;t get the job done.</span></div></div>
+    </div>
+    <div id="cap-c08" class="clip cap" data-start="7.12" data-duration="1.68" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>前職は手取り18万で、</span></div><div class="en"><span>I took home 180,000 a month.</span></div></div>
+    </div>
+    <div id="cap-c09" class="clip cap" data-start="9.12" data-duration="0.73" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>母の介護費が</span></div><div class="en"><span>My mom&#x27;s care</span></div></div>
+    </div>
+    <div id="cap-c10" class="clip cap" data-start="9.85" data-duration="0.80" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>月6万かかってて。</span></div><div class="en"><span>costs 60,000.</span></div></div>
+    </div>
+    <div id="cap-c11" class="clip cap" data-start="12.52" data-duration="1.20" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>給与がいい会社で</span></div><div class="en"><span>So I want a well-paying job</span></div></div>
+    </div>
+    <div id="cap-c12" class="clip cap" data-start="13.80" data-duration="0.95" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>長く働きたいんです</span></div><div class="en"><span>I can keep for years.</span></div></div>
+    </div>
+    <div id="cap-c13" class="clip cap" data-start="15.20" data-duration="0.70" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>生活を守る理由が</span></div><div class="en"><span>People with a life</span></div></div>
+    </div>
+    <div id="cap-c14" class="clip cap" data-start="15.90" data-duration="0.70" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>ある人は、</span></div><div class="en"><span>to protect</span></div></div>
+    </div>
+    <div id="cap-c15" class="clip cap" data-start="16.60" data-duration="0.85" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>簡単には辞めません</span></div><div class="en"><span>don&#x27;t quit easily.</span></div></div>
+    </div>
+    <div id="cap-c16" class="clip cap" data-start="17.50" data-duration="0.86" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>そういう人が必要です</span></div><div class="en"><span>That&#x27;s who we need.</span></div></div>
+    </div>
+    <div id="cap-c17" class="clip cap" data-start="19.80" data-duration="0.72" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>……採用だ</span></div><div class="en"><span>...Hire her.</span></div></div>
+    </div>
+    <div id="cap-c18" class="clip cap" data-start="23.30" data-duration="0.80" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>よし、</span></div><div class="en"><span>Okay...</span></div></div>
+    </div>
+    <div id="cap-c19" class="clip cap" data-start="24.15" data-duration="0.95" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>母さんに電話しよ</span></div><div class="en"><span>let me call Mom.</span></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cap-c01 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},0.05);
+    tl.to("#cap-c01 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},1.19);
+    tl.fromTo("#cap-c02 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},1.30);
+    tl.to("#cap-c02 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},2.16);
+    tl.fromTo("#cap-c03 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},2.45);
+    tl.to("#cap-c03 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},3.19);
+    tl.fromTo("#cap-c04 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},3.28);
+    tl.to("#cap-c04 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},3.93);
+    tl.fromTo("#cap-c05 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},3.99);
+    tl.to("#cap-c05 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},4.65);
+    tl.fromTo("#cap-c06 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},5.35);
+    tl.to("#cap-c06 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},6.04);
+    tl.fromTo("#cap-c07 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},6.10);
+    tl.to("#cap-c07 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},6.97);
+    tl.fromTo("#cap-c08 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},7.12);
+    tl.to("#cap-c08 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},8.74);
+    tl.fromTo("#cap-c09 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},9.12);
+    tl.to("#cap-c09 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},9.79);
+    tl.fromTo("#cap-c10 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},9.85);
+    tl.to("#cap-c10 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},10.59);
+    tl.fromTo("#cap-c11 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},12.52);
+    tl.to("#cap-c11 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},13.66);
+    tl.fromTo("#cap-c12 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},13.80);
+    tl.to("#cap-c12 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},14.69);
+    tl.fromTo("#cap-c13 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},15.20);
+    tl.to("#cap-c13 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},15.84);
+    tl.fromTo("#cap-c14 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},15.90);
+    tl.to("#cap-c14 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},16.54);
+    tl.fromTo("#cap-c15 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},16.60);
+    tl.to("#cap-c15 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},17.39);
+    tl.fromTo("#cap-c16 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},17.50);
+    tl.to("#cap-c16 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},18.30);
+    tl.fromTo("#cap-c17 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},19.80);
+    tl.to("#cap-c17 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},20.46);
+    tl.fromTo("#cap-c18 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},23.30);
+    tl.to("#cap-c18 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},24.04);
+    tl.fromTo("#cap-c19 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},24.15);
+    tl.to("#cap-c19 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},25.04);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
