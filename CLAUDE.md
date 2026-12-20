@@ -17,6 +17,8 @@
 | Remotion（React→動画） | video-shotcraft | Webサービス・アプリの宣伝動画、派手な単発の動き（クラッシュズーム、文字マスクなど） |
 | three.js（独自） | motion-design | 8〜20秒・4Kの高級感あるプロダクト／ロゴアニメ。素材生成なし |
 | C++（独自） | code-to-video-cpp | コードで作る3Dの短編映像（雨の夜の街、ミニチュア、版画風など）。630の見た目から選んで作り替える。素材生成なし |
+| HTML Canvas（独自・MG） | mg-styles | 文字・グラフ・図形が動く10秒前後のモーショングラフィック。15の型（プロンプト・見本ソース・採点基準つき）。素材生成なし |
+| HTML Canvas（独自・手描き風アニメ） | animate | 切り絵・ハッチング・リソ・スケッチブック・ピクセル等の短編アニメ。話→見た目→絵コンテの3回確認してから動画化。曲の拍に合わせたカットも可。素材生成なし |
 
 #### 2. 依頼タイプ別リコメンド
 | 依頼タイプ | 使うスキル | 注意 |
@@ -24,7 +26,7 @@
 | トーキングヘッド・インタビュー・講座のカット＋字幕 | hyperframes＋media-use（文字起こし→`transcript-cut.mjs`で無音・言い直しカット→字幕） | 字幕スタイルは hyperframes-registry の caption-style から選ぶ |
 | 店舗・車販売店の実写リール（在庫紹介、派手なテロップ） | video-shotcraft の単発ショットカード（クラッシュズーム、文字マスク、スキャン枠など） | 2026-12-07のJeepリールで採用された型。昼間の素材に暗いWaviboyグレードは使わない |
 | Webサービス・アプリ・LPの宣伝動画（実画面を使う） | video-shotcraft（完全版。モードを選ばせてから） | 実画面のキャプチャが前提。会社で使う場合はRemotionのライセンスを確認 |
-| ロゴ・ブランドの短尺アニメ、提案動画／PVの文字演出 | 8〜20秒なら motion-design、それより長い・字幕もあるなら hyperframes＋registry | motion-designはプロジェクトフォルダをスキルの隣に作るので、作業フォルダを先に決める |
+| ロゴ・ブランドの短尺アニメ、提案動画／PVの文字演出 | 8〜20秒の高級感あるロゴ・商品なら motion-design、文字・グラフが動くMGの型から選ぶなら mg-styles、それより長い・字幕もあるなら hyperframes＋registry | motion-designはプロジェクトフォルダをスキルの隣に作るので、作業フォルダを先に決める |
 | AI生成クリップ（Higgsfield・Seedance等）をつないだドラマ・CMの仕上げ | hyperframes＋media-use（並べる、効果音、BGM、色） | 企画とプロンプトは waviboy-drama／commercial-pipeline |
 | 参考動画どおりに作る・既存動画の作り直し | reverse-any-video | HyperFrames Proが必要（有料） |
 | 音だけ直す（BGM差し替え、効果音、音量） | media-use（BGMを声の下に沈める、`normalize-audio`）。完成した宣伝動画の効果音探しだけなら video-shotcraft の効果音モード | SNSは −14 LUFS、ポッドキャストは −16 LUFS |
@@ -40,6 +42,7 @@
 | 自分のクリップに既製エフェクトをのせる | HyperFrames by HeyGen（コネクタ） | |
 | 雰囲気のある3Dの短編・情景カット（実写もAI生成も使わない） | code-to-video-cpp（見た目を最大3案出して1つ推す→`extract`して作り替える→動きを試す→書き出し） | `extract` は作業フォルダに出す。スキル指定の検品（GPT-6.3-Astra）はこの環境に無いので qc-skill＋`look.py` で代え、報告に書く。テロップは仕上げの層で足す |
 | 手描き・水彩・鉛筆・木炭・ハッチングの絵を動画に入れる | hyperframes＋p5.brush（`assets/vendor/p5brush/`の単体版 `brush.js`。先に `llms.txt` と `VENDOR.md` を読む） | `hf-seek` の時刻だけから毎フレーム描き直し、線ごとに `brush.seed()` を固定する。p5版はp5.jsが外部CDNに通信するので入れていない |
+| 1本まるごと手描き風・切り絵風のアニメ短編（解説、歴史、小さな物語、曲に合わせたリール） | animate（質問→話の確認→見た目の確認→絵コンテの確認→書き出し→`review.mjs`） | 絵コンテが承認されるまで動画化しない。ナレーションはElevenLabs（有料）なので使うたびに許可を取る。自分の声を渡せば課金なし。日本語テロップは焼き込む前に subtitle-skill を通す |
 
 #### 3. 仕上げの工程と担当（二層：創作＝既存スキル、仕上げ＝Velisa系＋ffmpeg-skill）
 HyperFrames・Remotion・three.jsで**作る**ところまでは既存スキル。できた素材やMP4を**整えて納品する**工程は下の仕上げスキルを使う。1本の中で、作る工程と仕上げる工程の担当を混ぜない。
