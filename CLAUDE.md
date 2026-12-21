@@ -82,6 +82,7 @@ HyperFrames・Remotion・three.jsで**作る**ところまでは既存スキル�
 | 脚本・台本からショットリスト、絵コンテ・キーフレームのプロンプト、編集タイムラインを作る | cinematic-director | `.claude/skills/cinematic-director`。監督スタイルの見立ても使える。講座ドラマは落ち着いた演出を指定する |
 | 縦型15〜30秒のAIショートドラマ | waviboy-drama | `.claude/skills/waviboy-drama`（`waviboy/waviboy.md`、`studio857/STYLE.md`、`.agents/product-marketing.md` を参照） |
 | Instagramリール企画、フック採点 | ig-reel | `.claude/skills/ig-reel` |
+| リールの構成判断（問い、ベイトフック、見せ場の位置）、離脱位置の見立て、857の比較リール | robert | `.claude/skills/robert`（v0.1。個別ドキュメント18件は未受領で、使い方はタイトルからの解釈）。フックの文面と採点は ig-reel、集計は ig-audit |
 | AI人物の生成・顔固定・派生・動画化、ドラマ用キャラクターシート、マルチショット動画のプロンプト | character-master-portrait | `.claude/skills/character-master-portrait`（型0〜4）。架空の成人のみ。生成前にプロンプト・モデル・見込みクレジットを見せて承認を取る |
 | 30秒CM・商品PR動画の企画とプロンプト | Commercial Pipeline | `creative-skills/commercial-pipeline/` で開く、`/commercial-pipeline` |
 | アニメーション短編・参照画像で一貫性を保つ短編 | Animated Short Films | `creative-skills/animated-short-film/` で開く、`/animate` |
