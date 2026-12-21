@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>857 同じ夜を3回</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Shippori";src:url("assets/fonts/shippori.woff2") format("woff2");font-weight:800}
+html,body{margin:0;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+#root video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hook,.lab{position:absolute;left:126px;top:336px;z-index:5;font-family:"Shippori",serif;font-weight:800;color:#fff6e6;white-space:nowrap;text-shadow:0 0 6px rgba(0,0,0,.9),0 2px 24px rgba(0,0,0,.9)}
+.hook{font-size:76px;line-height:1.4}
+.lab{display:flex;align-items:baseline;gap:34px;font-size:84px;line-height:1.2}
+.lab b{font-size:150px;line-height:1;color:#ffb45c}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="18.75">
+  <video id="v0" class="clip" src="assets/b_train.mp4" data-start="0" data-duration="2.625" data-media-start="0.1" data-track-index="0" muted playsinline></video>
+  <video id="v1" class="clip" src="assets/b_train.mp4" data-start="2.75" data-duration="3.375" data-media-start="3.55" data-track-index="0" muted playsinline></video>
+  <video id="v2a" class="clip" src="assets/a_doors.mp4" data-start="6.25" data-duration="2.5" data-media-start="0.2" data-track-index="0" muted playsinline></video>
+  <video id="v2b" class="clip" src="assets/b_train.mp4" data-start="8.75" data-duration="1.5" data-media-start="0.1" data-track-index="0" muted playsinline></video>
+  <video id="v3a" class="clip" src="assets/a_doors.mp4" data-start="10.375" data-duration="2.5" data-media-start="0.2" data-track-index="0" muted playsinline></video>
+  <video id="v3b" class="clip" src="assets/b_train.mp4" data-start="12.875" data-duration="1.5" data-media-start="0.1" data-track-index="0" muted playsinline></video>
+  <video id="v4" class="clip" src="assets/d_phone.mp4" data-start="14.375" data-duration="4.375" data-media-start="0" data-track-index="0" muted playsinline></video>
+  <div id="t0" class="clip" data-start="0" data-duration="2.625" data-track-index="1"><div class="hook">同じ夜を3回。<br>変えるのは1つだけ。</div></div>
+  <div id="t1" class="clip" data-start="2.75" data-duration="3.375" data-track-index="1"><div class="lab"><b>1</b><span>時間の順</span></div></div>
+  <div id="t2" class="clip" data-start="6.25" data-duration="4" data-track-index="1"><div class="lab"><b>2</b><span>結末を先に</span></div></div>
+  <div id="t3" class="clip" data-start="10.375" data-duration="4" data-track-index="1"><div class="lab"><b>3</b><span>音を足す</span></div></div>
+  <audio id="mix" class="clip" src="assets/mix.wav" data-start="0" data-duration="18.75" data-track-index="2" data-volume="1"></audio>
+</div>
+<script>window.__timelines=window.__timelines||{};window.__timelines["main"]=gsap.timeline({paused:true});</script>
+</body></html>
