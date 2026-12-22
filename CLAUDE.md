@@ -83,6 +83,7 @@ HyperFrames・Remotion・three.jsで**作る**ところまでは既存スキル�
 | Muse Video 2で作る動画の演出、6段式プロンプト、絵コンテ | cinematic-video-master | `.claude/skills/cinematic-video-master`。先に `references/857-rules.md` を読む。生成はHiggsfieldの `muse_video_2_0`（クレジット消費）で、毎回見積もりを見せて承認を取る。モデル未定・他モデルは cinematic-director |
 | 縦型15〜30秒のAIショートドラマ | waviboy-drama | `.claude/skills/waviboy-drama`（`waviboy/waviboy.md`、`studio857/STYLE.md`、`.agents/product-marketing.md` を参照） |
 | Instagramリール企画、フック採点 | ig-reel | `.claude/skills/ig-reel` |
+| リールの構成判断（問い、ベイトフック、見せ場の位置）、離脱位置の見立て、857の比較リール | robert | `.claude/skills/robert`（v1.0。要点は `knowhow/INDEX.md`。投稿者の経験則なので事実や成果の約束にしない）。フックの文面と採点は ig-reel、集計は ig-audit |
 | AI人物の生成・顔固定・派生・動画化、ドラマ用キャラクターシート、マルチショット動画のプロンプト | character-master-portrait | `.claude/skills/character-master-portrait`（型0〜4）。架空の成人のみ。生成前にプロンプト・モデル・見込みクレジットを見せて承認を取る |
 | 30秒CM・商品PR動画の企画とプロンプト | Commercial Pipeline | `creative-skills/commercial-pipeline/` で開く、`/commercial-pipeline` |
 | アニメーション短編・参照画像で一貫性を保つ短編 | Animated Short Films | `creative-skills/animated-short-film/` で開く、`/animate` |
@@ -96,7 +97,7 @@ HyperFrames・Remotion・three.jsで**作る**ところまでは既存スキル�
 | デザインのテイスト判断 | Waviboy taste kit | `waviboy/waviboy.md`。店舗リールの昼間の素材には暗いWaviboyグレードを使わない |
 | 台本制作全般の前提数字・構成判断 | Mayaデータ | `maya-data.md`（無ければ報告） |
 | 台本・投稿の型（ループ構造・反復） | seo.bros／artgrowthclub ノウハウ | 適用先は産後セラピスト向けと857向けのみ |
-| 人物の考え方を判断補助のスキルにまとめる（蒸留） | nuwa-skill（女媧） | `.claude/skills/nuwa-skill`。先に `references/857-rules.md` を読む。Claudeの利用枠を大きく使うため、対象・規模・想定消費を示して承認を取る。結果は公開リポジトリに置かず、内部利用だけ。Robertの判断は robert スキルを優先（`claude/nifty-wozniak-xvxtg3`、未マージ） |
+| 人物の考え方を判断補助のスキルにまとめる（蒸留） | nuwa-skill（女媧） | `.claude/skills/nuwa-skill`。先に `references/857-rules.md` を読む。Claudeの利用枠を大きく使うため、対象・規模・想定消費を示して承認を取る。結果は公開リポジトリに置かず、内部利用だけ。Robertの判断は robert スキルを優先 |
 | 3D資産（人物・車・商品の固定） | Blender（MCP） | 接続できない場合は報告して止まる |
 | 営業先選定・打診文・提案資料・コピー・集客設計 | Marketing Skills（52スキル） | 統合済み（`.claude/skills/`、2026-12-16）。image は有料API（OpenAI／Replicate）のため除外 |
 | Instagram運用（ig-reel以外の12スキル） | Instagramエージェントスキル | 統合済み（`.claude/skills/ig-*`、2026-12-16）。`~/.claude/instagram/` の voice・log・swipe・plan はPCにのみあり、無ければ読まずに進む |

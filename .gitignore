@@ -9,3 +9,6 @@ next-env.d.ts
 !.env.example
 .DS_Store
 npm-debug.log*
+
+# 社内の運用方針を含む原文。公開リポジトリに入れない
+.claude/skills/robert/knowhow/knowhow-*.md
