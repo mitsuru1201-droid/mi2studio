@@ -2,10 +2,10 @@
 
 One sentence in, a painterly cinematic short film out.
 
-Run `/animate` followed by your idea, for example:
+Run `/animated-short-film` followed by your idea, for example:
 
 ```
-/animate a courier on a bicycle has to reach the ferry before the ramp lifts
+/animated-short-film a courier on a bicycle has to reach the ferry before the ramp lifts
 ```
 
 The skill writes the story, the image prompts for your character, location and
