@@ -104,7 +104,7 @@ HyperFrames・Remotion・three.jsで**作る**ところまでは既存スキル�
 | 3D資産（人物・車・商品の固定） | Blender（MCP） | 接続できない場合は報告して止まる |
 | 営業先選定・打診文・提案資料・コピー・集客設計 | Marketing Skills（52スキル） | 統合済み（`.claude/skills/`、2026-12-16）。image は有料API（OpenAI／Replicate）のため除外 |
 | Instagram運用（ig-reel以外の12スキル） | Instagramエージェントスキル | 統合済み（`.claude/skills/ig-*`、2026-12-16）。`~/.claude/instagram/` の voice・log・swipe・plan はPCにのみあり、無ければ読まずに進む |
-| ミニチュア人形3Dアニメのテイスト | ミニチュア人形リアリズム テイストキット | 未統合（`claude/gifted-johnson-kgo7s6` ブランチの `taste/miniature-doll-3d/`） |
+| ミニチュア人形3Dアニメのテイスト | ミニチュア人形リアリズム テイストキット | `taste/miniature-doll-3d/`。先に `README.md`（質感・光・プロンプト）と `characters.md`（Higgsfield登録キャラ4人）を読む。標準はオシャレ版、疲れ顔は変化劇のビフォーだけ。生成はクレジットを使うので見積もりを見せて承認を取る |
 | 冒頭フックの型 | Hook Library | 未作成。当面は `.claude/skills/ig-reel/hooks.json` を使う |
 | トーキングヘッド動画をReels化 | ghost-editor | 未構築・出どころ未確定。報告して止まる |
 | Seedance映像生成（量産レーン） | BytePlusパイプライン | 未構築。プロンプトだけなら Commercial Pipeline |
