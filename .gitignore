@@ -12,3 +12,6 @@ npm-debug.log*
 
 # 社内の運用方針を含む原文。公開リポジトリに入れない
 .claude/skills/robert/knowhow/knowhow-*.md
+
+# 実在クライアントの案件（公開リポジトリに置かない）
+studio-lite/clients/

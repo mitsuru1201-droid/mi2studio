@@ -1,0 +1,10 @@
+{
+  "context": {"brand": "", "exit": "", "sensitive": false},
+  "scored_by": "別エージェント",
+  "past_hooks": [],
+  "hooks": [
+    {"id": "A", "type": "未解決の問い", "line": "", "visual": "", "pain": "", "exit_link": "", "number_basis": "",
+     "scores": {"stop": 0, "self": 0, "open": 0, "exit": 0, "fresh": 0},
+     "reasons": {"stop": "", "self": "", "open": "", "exit": "", "fresh": ""}}
+  ]
+}
