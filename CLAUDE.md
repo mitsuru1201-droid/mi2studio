@@ -80,7 +80,7 @@ HyperFrames・Remotion・three.jsで**作る**ところまでは既存スキル�
 
 | 場面 | 使うスキル | 場所・起動 |
 |---|---|---|
-| 1文の依頼から完成動画まで、フック最優先で1本を通しで作る（進行役） | studio-lite | `.claude/skills/studio-lite`。フック5案以上→別エージェントが採点→40/50点以上の勝ち案が承認されるまで生成しない。案件は `studio-lite/cases/`、台帳は `studio-lite/ledger.jsonl`。実在クライアントの情報は公開リポジトリに置かない |
+| 1文の依頼から完成動画まで、フック最優先で1本を通しで作る（進行役） | studio-lite | `.claude/skills/studio-lite`。フック5案以上→別エージェントが採点→40/50点以上の勝ち案が承認されるまで生成しない。案件は `studio-lite/cases/`、台帳はNotionの「Studio-lite 制作台帳」（90_共通資産）。実在クライアントの情報は公開リポジトリに置かない |
 | 動画の作り方を選ぶ、AI動画モデル（Veo・Kling・Seedance等）の比較 | video | `.claude/skills/video` |
 | 週7本の縦型アニメ動画の量産 | AIcreative24hours | `AIcreative24hours/SKILL.md` を読む（パスは `AIcreative24hours/` 起点） |
 | 脚本・台本からショットリスト、絵コンテ・キーフレームのプロンプト、編集タイムラインを作る | cinematic-director | `.claude/skills/cinematic-director`。監督スタイルの見立ても使える。講座ドラマは落ち着いた演出を指定する |

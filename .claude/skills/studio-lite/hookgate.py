@@ -2,7 +2,8 @@
 """フック採点の関所。hooks.json を調べ、合格なら0、不合格なら1、入力の誤りなら2で終わる。
 
 点数の良し悪しは判断しない。形だけの採点（案不足、理由なし、全案高得点、既出）を止める。
-使い方: python3 hookgate.py hooks.json [--ledger studio-lite/ledger.jsonl]
+既出は hooks.json の past_hooks（Notionの台帳と公開済みの投稿から集めた1行目）と照合する。
+使い方: python3 hookgate.py hooks.json
 """
 import argparse
 import difflib
@@ -14,7 +15,6 @@ import unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
 HOOKSCORE = HERE.parent / "ig-reel" / "hookscore.py"
 TYPES = ["警告", "反常識", "数字対比", "属性名指し", "当事者の一言", "未解決の問い"]
 ITEMS = {"stop": "停止", "self": "自分ごと", "open": "未解決", "exit": "出口", "fresh": "既出回避"}
@@ -45,15 +45,11 @@ def text_score(line):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("file")
-    ap.add_argument("--ledger", default=str(ROOT / "studio-lite" / "ledger.jsonl"))
     a = ap.parse_args()
     try:
         data = json.loads(Path(a.file).read_text(encoding="utf-8"))
         hooks, ctx = data["hooks"], data["context"]
-        ledger = Path(a.ledger)
         past = list(data.get("past_hooks", []))
-        if ledger.exists():
-            past += [json.loads(x)["hook"] for x in ledger.read_text(encoding="utf-8").splitlines() if x.strip()]
     except (OSError, ValueError, KeyError, TypeError) as e:
         print(f"入力を読めない: {e!r}", file=sys.stderr)
         return 2

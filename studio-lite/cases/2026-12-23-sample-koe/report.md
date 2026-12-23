@@ -14,7 +14,7 @@
 | 編集・音・字幕 | hyperframes、media-use、subtitle-skill | 生成クリップをつなぐドラマの既定 | あり・未使用 |
 | 検品・書き出し | qc-skill、ffmpeg-skill | 完成MP4の検査、静止画の目視 | あり・未使用 |
 
-無かったもの：`maya-data.md`（数字は指示書とNotionの記載だけ）、Hook Library（`ig-reel/hooks.json` で代用）、過去投稿の台帳（今回新設・0件）。
+無かったもの：`maya-data.md`（数字は指示書とNotionの記載だけ）、Hook Library（`ig-reel/hooks.json` で代用）、過去投稿の台帳（検証後にNotionへ新設）。
 
 コンテキストは `context.md`。
 
