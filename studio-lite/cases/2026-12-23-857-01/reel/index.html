@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja" data-composition-variables='[{"id":"h1","type":"string","label":"1行目","default":"24枚撮りの夏。"},{"id":"h2","type":"string","label":"強調","default":"1枚だけ、"},{"id":"h3","type":"string","label":"3行目","default":"私が撮っていない。"},{"id":"m1","type":"string","label":"中盤1","default":"カメラを預けたのは、"},{"id":"m2","type":"string","label":"中盤2","default":"一度だけ。"},{"id":"e1","type":"string","label":"結末1","default":"言えなかったから、"},{"id":"e2","type":"string","label":"結末2","default":"撮った。"}]'>
+<head>
+<meta charset="utf-8">
+<title>857 24枚撮りの夏</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Shippori";src:url("assets/fonts/shippori.woff2") format("woff2");font-weight:800}
+html,body{margin:0;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+#root video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#m1,#m1g{left:-22px}#m2,#m2g{left:-22px}.cap{position:absolute;inset:0;z-index:5}
+.l{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;font:800 68px/1 "Shippori",serif;color:#fffaf0;-webkit-text-stroke:5px #140c08;paint-order:stroke fill;text-shadow:0 0 14px rgba(0,0,0,.95),0 0 30px rgba(0,0,0,.8),0 0 26px rgba(255,170,80,.45)}
+.k{font-size:86px;color:#ffbe3c;text-shadow:0 0 14px rgba(0,0,0,.9),0 0 34px rgba(0,0,0,.7),0 0 30px rgba(255,110,20,.95)}
+.g{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;font:800 68px/1 "Shippori",serif;color:#fff;text-shadow:0 0 10px #fff3d0,0 0 26px #fff0cd,0 0 50px #ffe2a8;opacity:0}
+.g.big{font-size:86px}
+.ink{color:#2a1a12;-webkit-text-stroke:0;text-shadow:none}
+.ink.k{color:#661a00}
+#paper{position:absolute;inset:0;transform:rotate(3deg);transform-origin:590px 650px}
+#paper .l{left:50px}
+#flash{position:absolute;inset:0;background:#fff6e4;opacity:0;z-index:4}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="15.875">
+  <video id="v-open" class="clip" src="assets/a_open.mp4" data-start="0" data-duration="5" data-track-index="0" muted playsinline></video>
+  <video id="v-flip" class="clip" src="assets/b_flip.mp4" data-start="5" data-duration="4.5" data-track-index="0" muted playsinline></video>
+  <video id="v-turn" class="clip" src="assets/c_turn.mp4" data-start="9.5" data-duration="4.2083" data-track-index="0" muted playsinline></video>
+  <video id="v-end" class="clip" src="assets/d_end.mp4" data-start="13.7083" data-duration="2.1667" data-track-index="0" muted playsinline></video>
+  <div id="fx" class="clip" data-start="13.7083" data-duration="2.1667" data-track-index="1"><div id="flash"></div></div>
+  <div id="cap-hook" class="clip cap" data-start="0" data-duration="5" data-track-index="2">
+    <div class="l" id="h1" style="top:511px" data-var-text="h1">24枚撮りの夏。</div>
+    <div class="l k" id="h2" style="top:607px" data-var-text="h2">1枚だけ、</div><div class="g big" id="h2g" style="top:607px" data-var-text="h2" data-layout-allow-overlap>1枚だけ、</div>
+    <div class="l" id="h3" style="top:721px" data-var-text="h3">私が撮っていない。</div><div class="g" id="h3g" style="top:721px" data-var-text="h3" data-layout-allow-overlap>私が撮っていない。</div>
+  </div>
+  <div id="cap-mid" class="clip cap" data-start="6.9" data-duration="2.6" data-track-index="2">
+    <div class="l" id="m1" style="font-size:62px;top:658px" data-var-text="m1">カメラを預けたのは、</div><div class="g" id="m1g" style="font-size:62px;top:658px" data-var-text="m1" data-layout-allow-overlap>カメラを預けたのは、</div>
+    <div class="l k" id="m2" style="top:745px" data-var-text="m2">一度だけ。</div><div class="g big" id="m2g" style="top:745px" data-var-text="m2" data-layout-allow-overlap>一度だけ。</div>
+  </div>
+  <div id="cap-back" class="clip cap" data-start="12" data-duration="1.7083" data-track-index="2">
+    <div id="paper"><div class="l ink" id="p1" style="top:590px" data-var-text="e1">言えなかったから、</div><div class="l ink k" id="p2" style="top:690px" data-var-text="e2">撮った。</div></div>
+  </div>
+  <div id="cap-end" class="clip cap" data-start="13.7083" data-duration="2.1667" data-track-index="2">
+    <div class="l" id="e1" style="top:560px" data-var-text="e1">言えなかったから、</div><div class="l k" id="e2" style="top:650px" data-var-text="e2">撮った。</div>
+  </div>
+  <audio id="a-open" class="clip" src="assets/open.wav" data-start="0" data-duration="5.3" data-track-index="3" data-volume="1"></audio>
+  <audio id="a-sea" class="clip" src="assets/sea.wav" data-start="4.8" data-duration="9.1" data-track-index="4" data-volume="1"></audio>
+  <audio id="a-flip" class="clip" src="assets/flip.wav" data-start="5" data-duration="4.6" data-track-index="5" data-volume="1"></audio>
+  <audio id="a-turn" class="clip" src="assets/turn.wav" data-start="9.5" data-duration="4.2" data-track-index="3" data-volume="1"></audio>
+  <audio id="a-end" class="clip" src="assets/end.wav" data-start="13.7083" data-duration="2.1667" data-track-index="5" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+const pop=(id,t)=>{tl.fromTo(id,{opacity:0},{opacity:1,duration:.08,ease:"none"},t+.04);
+  tl.fromTo(id+"g",{opacity:0},{opacity:1,duration:.05,ease:"none"},t);tl.to(id+"g",{opacity:0,duration:.45,ease:"power2.out"},t+.12);};
+pop("#h2",2.04);pop("#h3",2.36);pop("#m1",6.95);pop("#m2",7.75);
+tl.fromTo("#p1",{opacity:0},{opacity:1,duration:.35,ease:"power1.out"},12.02);
+tl.fromTo("#p2",{opacity:0},{opacity:1,duration:.35,ease:"power1.out"},12.6);
+tl.fromTo("#flash",{opacity:.85},{opacity:0,duration:.4,ease:"power2.out"},13.7083);
+window.__timelines["main"]=tl;
+</script>
+</body>
+</html>
