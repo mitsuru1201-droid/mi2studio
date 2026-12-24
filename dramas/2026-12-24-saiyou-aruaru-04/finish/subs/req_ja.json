@@ -1,0 +1,90 @@
+{
+ "operation": "generate",
+ "workspace": "/home/user/mi2studio/dramas/2026-12-24-saiyou-aruaru-04/finish/subs",
+ "format": "srt",
+ "output_path": "ep04_ja.srt",
+ "subtitle": {
+  "id": "ep04-ja",
+  "language": "ja",
+  "cues": [
+   {
+    "id": "c01",
+    "start": 1.55,
+    "end": 2.65,
+    "text": "来月までに、1人要る"
+   },
+   {
+    "id": "c02",
+    "start": 3.85,
+    "end": 4.95,
+    "text": "残業ほぼなし、と書け。"
+   },
+   {
+    "id": "c03",
+    "start": 5.2,
+    "end": 5.95,
+    "text": "前と同じだ"
+   },
+   {
+    "id": "c04",
+    "start": 8.1,
+    "end": 9.0,
+    "text": "……前と同じ、ですか"
+   },
+   {
+    "id": "c05",
+    "start": 9.75,
+    "end": 10.75,
+    "text": "正直に書いたら、"
+   },
+   {
+    "id": "c06",
+    "start": 10.75,
+    "end": 11.8,
+    "text": "誰も来ない"
+   },
+   {
+    "id": "c07",
+    "start": 17.35,
+    "end": 18.1,
+    "text": "彼が来たのは、"
+   },
+   {
+    "id": "c08",
+    "start": 18.1,
+    "end": 19.0,
+    "text": "これを見てです"
+   },
+   {
+    "id": "c09",
+    "start": 23.45,
+    "end": 24.55,
+    "text": "嘘で集めたら、"
+   },
+   {
+    "id": "c10",
+    "start": 25.25,
+    "end": 26.3,
+    "text": "3か月で辞めます"
+   },
+   {
+    "id": "c11",
+    "start": 28.75,
+    "end": 29.5,
+    "text": "……なら、"
+   },
+   {
+    "id": "c12",
+    "start": 29.65,
+    "end": 30.6,
+    "text": "何て書く"
+   }
+  ]
+ },
+ "constraints": {
+  "max_lines": 1,
+  "max_chars_per_line": 11,
+  "reading_speed_cps": 12,
+  "min_duration": 0.7
+ }
+}

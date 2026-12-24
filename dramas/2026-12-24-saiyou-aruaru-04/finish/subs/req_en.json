@@ -1,0 +1,90 @@
+{
+ "operation": "generate",
+ "workspace": "/home/user/mi2studio/dramas/2026-12-24-saiyou-aruaru-04/finish/subs",
+ "format": "srt",
+ "output_path": "ep04_en.srt",
+ "subtitle": {
+  "id": "ep04-en",
+  "language": "en",
+  "cues": [
+   {
+    "id": "c01",
+    "start": 1.55,
+    "end": 2.65,
+    "text": "We need someone by next month."
+   },
+   {
+    "id": "c02",
+    "start": 3.85,
+    "end": 4.95,
+    "text": "Write “almost no overtime.”"
+   },
+   {
+    "id": "c03",
+    "start": 5.2,
+    "end": 5.95,
+    "text": "Same as last time."
+   },
+   {
+    "id": "c04",
+    "start": 8.1,
+    "end": 9.0,
+    "text": "...Same as last time?"
+   },
+   {
+    "id": "c05",
+    "start": 9.75,
+    "end": 10.75,
+    "text": "Write the truth,"
+   },
+   {
+    "id": "c06",
+    "start": 10.75,
+    "end": 11.8,
+    "text": "and no one applies."
+   },
+   {
+    "id": "c07",
+    "start": 17.35,
+    "end": 18.1,
+    "text": "This is what"
+   },
+   {
+    "id": "c08",
+    "start": 18.1,
+    "end": 19.0,
+    "text": "brought him here."
+   },
+   {
+    "id": "c09",
+    "start": 23.45,
+    "end": 24.55,
+    "text": "Lie to bring them in,"
+   },
+   {
+    "id": "c10",
+    "start": 25.25,
+    "end": 26.3,
+    "text": "and they leave in three months."
+   },
+   {
+    "id": "c11",
+    "start": 28.75,
+    "end": 29.5,
+    "text": "...Then"
+   },
+   {
+    "id": "c12",
+    "start": 29.65,
+    "end": 30.6,
+    "text": "what do we write?"
+   }
+  ]
+ },
+ "constraints": {
+  "max_lines": 1,
+  "max_chars_per_line": 42,
+  "reading_speed_cps": 20,
+  "min_duration": 0.7
+ }
+}

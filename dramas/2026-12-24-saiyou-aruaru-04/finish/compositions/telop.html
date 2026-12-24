@@ -1,0 +1,24 @@
+<template>
+  <style>
+    @font-face{font-family:"Noto Serif JP Sub";src:url("assets/fonts/NotoSerifJP-Bold-sub.woff2") format("woff2");font-weight:700;}
+@font-face{font-family:"Inter Light";src:url("assets/fonts/inter-latin-300-italic.woff2") format("woff2");font-weight:300;font-style:italic;}
+@font-face{font-family:"Inter Body";src:url("assets/fonts/inter-latin-400-normal.woff2") format("woff2");font-weight:400;}
+    #root { position:absolute; inset:0; }
+    .band { position:absolute; left:120px; right:192px; text-align:center; }
+    #t-open { top:330px; }
+    #t-open .s { font-family:"Noto Serif JP Sub",serif; font-weight:700; font-size:46px; color:#fff; letter-spacing:0.2em; text-shadow:0 2px 12px rgba(0,0,0,0.7); }
+    #t-open .l { margin-top:10px; font-family:"Noto Serif JP Sub",serif; font-weight:700; font-size:72px; color:#fff; white-space:nowrap; text-shadow:0 3px 16px rgba(0,0,0,0.75); }
+    #t-open .bar { width:120px; height:6px; background:#d8262a; margin:18px auto 0; }
+  </style>
+  <div id="root" data-composition-id="telop" data-width="1080" data-height="1920">
+    <div id="t-open" class="clip band" data-start="0.0" data-duration="3.00" data-track-index="0">
+      <div class="in"><div class="s"><span>求人票「残業ほぼなし」</span></div><div class="l"><span>実際は、月40時間。</span></div><div class="bar"></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#t-open .in",{opacity:0,y:10},{opacity:1,y:0,duration:0.2,ease:"power2.out"},0.02);
+    tl.to("#t-open .in",{opacity:0,duration:0.15,ease:"power1.in"},2.85);
+    window.__timelines["telop"] = tl;
+  </script>
+</template>
