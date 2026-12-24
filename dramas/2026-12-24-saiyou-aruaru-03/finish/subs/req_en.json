@@ -1,0 +1,90 @@
+{
+ "operation": "generate",
+ "workspace": "/home/user/mi2studio/dramas/2026-12-24-saiyou-aruaru-03/finish/subs",
+ "format": "srt",
+ "output_path": "ep03_en.srt",
+ "subtitle": {
+  "id": "ep03-en",
+  "language": "en",
+  "cues": [
+   {
+    "id": "c01",
+    "start": 1.35,
+    "end": 2.1,
+    "text": "Three months."
+   },
+   {
+    "id": "c02",
+    "start": 2.1,
+    "end": 2.95,
+    "text": "You hired him."
+   },
+   {
+    "id": "c03",
+    "start": 4.45,
+    "end": 5.75,
+    "text": "...Yes. I did."
+   },
+   {
+    "id": "c04",
+    "start": 7.65,
+    "end": 8.9,
+    "text": "Then it's HR's mistake."
+   },
+   {
+    "id": "c05",
+    "start": 10.3,
+    "end": 11.5,
+    "text": "On his first day,"
+   },
+   {
+    "id": "c06",
+    "start": 11.8,
+    "end": 12.6,
+    "text": "who taught him?"
+   },
+   {
+    "id": "c07",
+    "start": 13.7,
+    "end": 15.2,
+    "text": "In his first month,"
+   },
+   {
+    "id": "c08",
+    "start": 16.8,
+    "end": 18.5,
+    "text": "who checked on him?"
+   },
+   {
+    "id": "c09",
+    "start": 20.45,
+    "end": 21.85,
+    "text": "...That's the team's job."
+   },
+   {
+    "id": "c10",
+    "start": 23.15,
+    "end": 23.95,
+    "text": "I hired him."
+   },
+   {
+    "id": "c11",
+    "start": 25.2,
+    "end": 25.98,
+    "text": "Everyone"
+   },
+   {
+    "id": "c12",
+    "start": 25.98,
+    "end": 26.72,
+    "text": "left him alone."
+   }
+  ]
+ },
+ "constraints": {
+  "max_lines": 1,
+  "max_chars_per_line": 42,
+  "reading_speed_cps": 20,
+  "min_duration": 0.7
+ }
+}

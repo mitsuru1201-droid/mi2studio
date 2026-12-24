@@ -1,0 +1,90 @@
+{
+ "operation": "generate",
+ "workspace": "/home/user/mi2studio/dramas/2026-12-24-saiyou-aruaru-03/finish/subs",
+ "format": "srt",
+ "output_path": "ep03_ja.srt",
+ "subtitle": {
+  "id": "ep03-ja",
+  "language": "ja",
+  "cues": [
+   {
+    "id": "c01",
+    "start": 1.35,
+    "end": 2.1,
+    "text": "3か月だぞ。"
+   },
+   {
+    "id": "c02",
+    "start": 2.1,
+    "end": 2.95,
+    "text": "採ったのは君だ"
+   },
+   {
+    "id": "c03",
+    "start": 4.45,
+    "end": 5.75,
+    "text": "……はい。僕です"
+   },
+   {
+    "id": "c04",
+    "start": 7.65,
+    "end": 8.9,
+    "text": "なら、人事のミスだ"
+   },
+   {
+    "id": "c05",
+    "start": 10.3,
+    "end": 11.5,
+    "text": "初日、誰が"
+   },
+   {
+    "id": "c06",
+    "start": 11.8,
+    "end": 12.6,
+    "text": "教えましたか"
+   },
+   {
+    "id": "c07",
+    "start": 13.7,
+    "end": 15.2,
+    "text": "1か月目、誰が"
+   },
+   {
+    "id": "c08",
+    "start": 16.8,
+    "end": 18.5,
+    "text": "声をかけましたか"
+   },
+   {
+    "id": "c09",
+    "start": 20.45,
+    "end": 21.85,
+    "text": "……それは現場の仕事だ"
+   },
+   {
+    "id": "c10",
+    "start": 23.15,
+    "end": 23.95,
+    "text": "採ったのは僕です。"
+   },
+   {
+    "id": "c11",
+    "start": 25.2,
+    "end": 25.98,
+    "text": "放っておいたのは、"
+   },
+   {
+    "id": "c12",
+    "start": 25.98,
+    "end": 26.72,
+    "text": "全員です"
+   }
+  ]
+ },
+ "constraints": {
+  "max_lines": 1,
+  "max_chars_per_line": 11,
+  "reading_speed_cps": 12,
+  "min_duration": 0.7
+ }
+}

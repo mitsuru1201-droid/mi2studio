@@ -1,0 +1,80 @@
+<template>
+  <style>
+    @font-face{font-family:"Noto Serif JP Sub";src:url("assets/fonts/NotoSerifJP-Bold-sub.woff2") format("woff2");font-weight:700;}
+@font-face{font-family:"Inter Light";src:url("assets/fonts/inter-latin-300-italic.woff2") format("woff2");font-weight:300;font-style:italic;}
+@font-face{font-family:"Inter Body";src:url("assets/fonts/inter-latin-400-normal.woff2") format("woff2");font-weight:400;}
+    #root { position:absolute; inset:0; }
+    .cap { position:absolute; left:120px; right:300px; top:1040px; height:160px; text-align:center; overflow:visible; }
+    .cap-in { opacity:0; }
+    .ja { font-family:"Noto Serif JP Sub",serif; font-weight:700; font-size:54px; line-height:1.15; color:#fff; letter-spacing:0.02em; white-space:nowrap; }
+    .ja span { background:rgba(0,0,0,0.34); padding:4px 18px 8px; border-radius:6px; text-shadow:0 2px 8px rgba(0,0,0,0.55); }
+    .en { margin-top:14px; font-family:"Inter Light",sans-serif; font-style:italic; font-weight:300; font-size:32px; color:rgba(255,255,255,0.92); text-shadow:0 1px 6px rgba(0,0,0,0.8); }
+    .en span { background:rgba(0,0,0,0.30); padding:2px 12px 4px; border-radius:5px; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-c01" class="clip cap" data-start="1.35" data-duration="0.75" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>3か月だぞ。</span></div><div class="en"><span>Three months.</span></div></div>
+    </div>
+    <div id="cap-c02" class="clip cap" data-start="2.10" data-duration="0.85" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>採ったのは君だ</span></div><div class="en"><span>You hired him.</span></div></div>
+    </div>
+    <div id="cap-c03" class="clip cap" data-start="4.45" data-duration="1.30" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>……はい。僕です</span></div><div class="en"><span>...Yes. I did.</span></div></div>
+    </div>
+    <div id="cap-c04" class="clip cap" data-start="7.65" data-duration="1.25" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>なら、人事のミスだ</span></div><div class="en"><span>Then it&#x27;s HR&#x27;s mistake.</span></div></div>
+    </div>
+    <div id="cap-c05" class="clip cap" data-start="10.30" data-duration="1.20" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>初日、誰が</span></div><div class="en"><span>On his first day,</span></div></div>
+    </div>
+    <div id="cap-c06" class="clip cap" data-start="11.80" data-duration="0.80" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>教えましたか</span></div><div class="en"><span>who taught him?</span></div></div>
+    </div>
+    <div id="cap-c07" class="clip cap" data-start="13.70" data-duration="1.50" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>1か月目、誰が</span></div><div class="en"><span>In his first month,</span></div></div>
+    </div>
+    <div id="cap-c08" class="clip cap" data-start="16.80" data-duration="1.70" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>声をかけましたか</span></div><div class="en"><span>who checked on him?</span></div></div>
+    </div>
+    <div id="cap-c09" class="clip cap" data-start="20.45" data-duration="1.40" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>……それは現場の仕事だ</span></div><div class="en"><span>...That&#x27;s the team&#x27;s job.</span></div></div>
+    </div>
+    <div id="cap-c10" class="clip cap" data-start="23.15" data-duration="0.80" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>採ったのは僕です。</span></div><div class="en"><span>I hired him.</span></div></div>
+    </div>
+    <div id="cap-c11" class="clip cap" data-start="25.20" data-duration="0.78" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>放っておいたのは、</span></div><div class="en"><span>Everyone</span></div></div>
+    </div>
+    <div id="cap-c12" class="clip cap" data-start="25.98" data-duration="0.74" data-track-index="0">
+      <div class="cap-in"><div class="ja"><span>全員です</span></div><div class="en"><span>left him alone.</span></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cap-c01 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},1.35);
+    tl.to("#cap-c01 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},2.04);
+    tl.fromTo("#cap-c02 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},2.10);
+    tl.to("#cap-c02 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},2.89);
+    tl.fromTo("#cap-c03 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},4.45);
+    tl.to("#cap-c03 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},5.69);
+    tl.fromTo("#cap-c04 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},7.65);
+    tl.to("#cap-c04 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},8.84);
+    tl.fromTo("#cap-c05 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},10.30);
+    tl.to("#cap-c05 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},11.44);
+    tl.fromTo("#cap-c06 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},11.80);
+    tl.to("#cap-c06 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},12.54);
+    tl.fromTo("#cap-c07 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},13.70);
+    tl.to("#cap-c07 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},15.14);
+    tl.fromTo("#cap-c08 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},16.80);
+    tl.to("#cap-c08 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},18.44);
+    tl.fromTo("#cap-c09 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},20.45);
+    tl.to("#cap-c09 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},21.79);
+    tl.fromTo("#cap-c10 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},23.15);
+    tl.to("#cap-c10 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},23.89);
+    tl.fromTo("#cap-c11 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},25.20);
+    tl.to("#cap-c11 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},25.92);
+    tl.fromTo("#cap-c12 .cap-in",{opacity:0},{opacity:1,duration:0.08,ease:"power1.out"},25.98);
+    tl.to("#cap-c12 .cap-in",{opacity:0,duration:0.06,ease:"power1.in"},26.66);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
