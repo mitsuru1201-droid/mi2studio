@@ -30,14 +30,14 @@ export function Domains({ base = '' }: { base?: string }) {
                     <Image src={s.image} alt="" fill sizes="(min-width: 64rem) 44vw, 130vw" className="object-cover transition-transform duration-700 ease-gate group-hover:scale-[1.04]" />
                   </span>
                   <span className="flex flex-1 flex-col p-5 lg:p-8">
-                    <span className="flex items-start justify-between gap-4 text-[clamp(25px,7vw,30px)] font-bold leading-[1.35] lg:text-[clamp(26px,2.2vw,40px)]">
+                    <span className="flex items-start justify-between gap-4 text-[clamp(32px,9.4vw,42px)] font-bold leading-[1.2] lg:text-[clamp(34px,3.3vw,62px)]">
                       {x.role}
                       {i < 2 && <><ArrowRight aria-hidden className="mt-1 hidden size-8 shrink-0 lg:block" /><ArrowDown aria-hidden className="mt-1 size-7 shrink-0 lg:hidden" /></>}
                       {support && <ArrowUp aria-hidden className="mt-1 size-7 shrink-0 lg:size-8" />}
                     </span>
                     {lang !== 'en' && <span lang="en" className="mt-2 block text-[13px] font-bold leading-snug [font-stretch:118%]">{s.title.join(' ')}</span>}
-                    <span className="mb-6 mt-5 block text-[16px] leading-[1.75]">{x.plain}</span>
-                    <span className="mt-auto block border-t border-current/30 pt-4 text-[15px] leading-[1.6]"><b className="mr-3">{t.what.for}</b>{x.for}</span>
+                    <span className="mb-8 mt-6 block text-[17px] font-bold leading-[1.75] lg:text-[clamp(17px,1.3vw,22px)]">{x.plain}</span>
+                    <span className="mt-auto block border-t border-current/30 pt-4 text-[14px] leading-[1.6]">{x.scope.join('  /  ')}</span>
                   </span>
                 </Link>
               </Reveal>
