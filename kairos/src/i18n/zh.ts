@@ -182,7 +182,7 @@ export const zh: Dict = {
     closing: '先从聊一聊开始。',
   },
   contact: {
-    lead: '一起思考新商业的可能性吧。',
+    lead: '一起创造有价值的事物吧。',
     body: ['事业开发、品牌创造、营销、AI应用。构想尚不清晰也没有关系。', '请先把您的创意告诉我们。'],
     fields: { name: '姓名', company: '公司名称', email: '电子邮箱', type: '咨询类型', message: '咨询内容' },
     required: '（必填）', optional: '（选填）', choose: '请选择',

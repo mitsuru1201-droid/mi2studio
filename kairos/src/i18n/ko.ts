@@ -181,7 +181,7 @@ export const ko: Dict = {
     closing: '먼저, 이야기하는 것부터.',
   },
   contact: {
-    lead: '새로운 비즈니스의 가능성을 함께 생각해 보시겠습니까?',
+    lead: '가치 있는 것을 함께 만들어 보시겠습니까?',
     body: ['사업 개발, 브랜드 창조, 마케팅, AI 활용. 아직 구상이 명확하지 않아도 괜찮습니다.', '먼저 당신의 아이디어를 들려주세요.'],
     fields: { name: '이름', company: '회사명·상호', email: '이메일 주소', type: '상담 종류', message: '상담 내용' },
     required: ' (필수)', optional: ' (선택)', choose: '선택해 주세요',

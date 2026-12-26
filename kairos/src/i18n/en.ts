@@ -181,7 +181,7 @@ export const en: Dict = {
     closing: 'Let’s start by talking.',
   },
   contact: {
-    lead: 'Shall we explore the possibility of a new business together?',
+    lead: 'Tell us where you see value. We’ll build on it together.',
     body: ['Business development, brand creation, marketing, AI. It doesn’t have to be a clear plan yet.', 'Start by telling us your idea.'],
     fields: { name: '', company: '', email: '', type: '', message: '' },
     required: '(required)', optional: '(optional)', choose: 'Please select',
