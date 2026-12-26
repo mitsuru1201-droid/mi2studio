@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { Peak } from '@/components/Figures'
 import { Go } from '@/components/Links'
 import { Closing, PageHead } from '@/components/PageHead'
 import { Parallax } from '@/components/Parallax'
@@ -35,6 +36,7 @@ export default async function Project({ params }: Props) {
     <>
       <PageHead title={[p.title]} lead={p.summary} image={p.image} alt={p.alt} />
       <section className="tone-paper band">
+        <div className="gutter mb-24 lg:mb-36"><Peak {...p.link} className="mx-auto max-w-[720px] text-[18px] lg:text-[clamp(22px,2vw,32px)]" /></div>
         <Reveal className="gutter grid gap-16 lg:grid-cols-2 lg:gap-[6vw]">
           <Items title="提供する価値" items={p.value} />
           <Items title="担当する範囲" items={p.scope} />

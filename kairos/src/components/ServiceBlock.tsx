@@ -1,18 +1,9 @@
 import type { Service } from '@/content/services'
+import { Flow } from './Figures'
 import { Parallax } from './Parallax'
 import { Lines, Reveal } from './Reveal'
 
 const TONE = { ink: 'tone-ink', concrete: 'tone-concrete', paper: 'tone-paper' }
-
-function List({ s, wide }: { s: Service; wide?: boolean }) {
-  return (
-    <ul className={wide ? 'grid gap-x-[4vw] sm:grid-cols-2' : ''}>
-      {s.services.map((x) => (
-        <li key={x} className="border-t hair py-3.5 text-[16px] font-bold leading-snug lg:text-[18px]">{x}</li>
-      ))}
-    </ul>
-  )
-}
 
 function When({ s }: { s: Service }) {
   return (
@@ -37,7 +28,7 @@ export function ServiceBlock({ s, detailed }: { s: Service; detailed?: boolean }
             <p className="lead max-w-[22em]">{s.summary}</p>
             {detailed && <When s={s} />}
           </div>
-          <List s={s} wide />
+          <Flow stages={s.flow} wide />
         </Reveal>
       </article>
     )
@@ -50,7 +41,7 @@ export function ServiceBlock({ s, detailed }: { s: Service; detailed?: boolean }
         <Lines lines={s.title} className="display-lg lg:text-[clamp(38px,3.75vw,76px)]" />
         <Reveal>
           <p className="lead max-w-[22em]">{s.summary}</p>
-          <div className="mt-9 max-w-[560px]"><List s={s} /></div>
+          <div className="mt-9 max-w-[560px]"><Flow stages={s.flow} /></div>
           {detailed && <When s={s} />}
         </Reveal>
       </div>

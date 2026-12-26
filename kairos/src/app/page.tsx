@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import meeting from '@/assets/img/meeting.jpg'
 import { ApproachSteps } from '@/components/ApproachFigure'
 import { Contact } from '@/components/Contact'
+import { ServiceMap } from '@/components/Figures'
 import { FounderText, Portrait } from '@/components/Founder'
 import { Hero } from '@/components/Hero'
 import { Go } from '@/components/Links'
@@ -40,6 +41,7 @@ export default function Home() {
           <Lines id="what" lines={['WHAT WE DO']} className="display-xl" />
           <p className="max-w-[25em]">人のつながりを起点に、事業をつくり、ブランドにし、届けて、育てる。AIはその力を広げる手段です。</p>
         </div>
+        <div className="tone-ink gutter pb-24 lg:pb-40"><ServiceMap /></div>
         {services.map((s) => <ServiceBlock key={s.id} s={s} />)}
       </section>
 
