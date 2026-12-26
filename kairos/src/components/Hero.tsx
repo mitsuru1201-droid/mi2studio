@@ -5,6 +5,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import wide from '@/assets/img/hero.jpg'
 import tall from '@/assets/img/hero-m.jpg'
 import { Logo } from './Logo'
+import { LogoGlass } from './LogoGlass'
 
 const LINES = ['人と人をつなぐ。', '人と企業をつなぐ。', '才能と可能性をつなぐ。']
 
@@ -68,8 +69,11 @@ export function Hero() {
         <motion.div className="absolute inset-0 bg-ink" style={{ opacity: dim }} />
 
         <motion.div className="gutter absolute inset-0 flex flex-col items-center justify-center pb-[6svh]" style={{ opacity: first, y: lift, visibility: firstOff }}>
-          <h1 className="w-full max-w-[1240px] lg:w-[74vw]"><Logo animate title="KAIROS" className="block h-auto w-full" /></h1>
-          <p lang="en" className="after-logo tracked mt-[clamp(18px,2.4vw,40px)] text-center text-[clamp(10.5px,2.95vw,14px)] lg:text-[clamp(14px,1.25vw,20px)]">HUMAN CONNECTION CREATIVITY</p>
+          <div className="relative w-full max-w-[1240px] lg:w-[74vw]">
+            <h1><Logo animate title="KAIROS" className="block h-auto w-full" /></h1>
+            <LogoGlass shown={first} dim={dim} />
+          </div>
+          <p lang="en" className="after-logo tracked relative mt-[clamp(18px,2.4vw,40px)] text-center text-[clamp(10.5px,2.95vw,14px)] lg:text-[clamp(14px,1.25vw,20px)]">HUMAN CONNECTION CREATIVITY</p>
         </motion.div>
 
         <motion.div className="gutter after-logo absolute inset-x-0 bottom-0 grid grid-cols-[1fr_auto] items-end gap-6 pb-8 lg:grid-cols-3 lg:pb-11" style={{ visibility: firstOff }}>
