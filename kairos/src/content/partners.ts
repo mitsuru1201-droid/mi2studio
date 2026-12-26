@@ -17,6 +17,8 @@ export type Partner = {
   id: string
   /** 大きく見せる英字表記 */
   name: string
+  /** 会社名・屋号。名前の下に小さく添える */
+  company?: string
   portrait: StaticImageData
   href?: string
   text: Record<Lang, {

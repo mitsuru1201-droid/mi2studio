@@ -36,7 +36,12 @@ export function Partners() {
                   </div>
                   <div className="min-w-0 wrap-anywhere">
                     <h3 lang="en" className={solo ? SOLO_NAME : NAME}>{x.name}</h3>
-                    {me.name && <p className={`mt-2 font-bold ${solo ? 'text-[20px]' : 'text-[14px]'}`}>{me.name}</p>}
+                    {(me.name || x.company) && (
+                      <p className={`mt-2 flex flex-wrap gap-x-[1em] font-bold ${solo ? 'text-[18px]' : 'text-[14px]'}`}>
+                        {me.name && <span>{me.name}</span>}
+                        {x.company && <span lang="en">{x.company}</span>}
+                      </p>
+                    )}
                     <p className={`border-t border-ink/30 font-bold leading-[1.6] ${solo ? 'mt-6 pt-6' : 'mt-3 pt-3 text-[14px]'}`}>{me.role}</p>
                     <p className={solo ? 'mt-3 max-w-[32em]' : 'mt-2 text-[15px] leading-[1.75]'}>{me.bio}</p>
                     {me.stats && (
