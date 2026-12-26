@@ -1,0 +1,90 @@
+'use client'
+import { useEffect, useRef, useState } from 'react'
+import { getImageProps } from 'next/image'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import wide from '@/assets/img/hero.jpg'
+import tall from '@/assets/img/hero-m.jpg'
+import { Logo } from './Logo'
+
+const LINES = ['人と人をつなぐ。', '人と企業をつなぐ。', '才能と可能性をつなぐ。']
+
+/** 光がゆっくり動く背景。静止画を先に出し、映像は読み込めた時だけ重ねる */
+function Light() {
+  const video = useRef<HTMLVideoElement>(null)
+  const still = useReducedMotion()
+  const [src, setSrc] = useState<string>()
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    const save = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+    if (still || save) return
+    const t = setTimeout(() => setSrc(innerWidth < innerHeight ? '/video/light-tall.mp4' : '/video/light-wide.mp4'), 900)
+    return () => clearTimeout(t)
+  }, [still])
+
+  // 画面の外では止める
+  useEffect(() => {
+    const v = video.current
+    if (!v) return
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? void v.play().catch(() => {}) : v.pause()))
+    io.observe(v)
+    return () => io.disconnect()
+  }, [src])
+
+  const base = { alt: '', sizes: '100vw', quality: 82 } as const
+  const { props: { srcSet: tallSet } } = getImageProps({ ...base, src: tall })
+  const { props } = getImageProps({ ...base, src: wide, loading: 'eager', fetchPriority: 'high' })
+  return (
+    <div className="absolute inset-0" aria-hidden>
+      <picture>
+        <source media="(orientation: portrait)" srcSet={tallSet} sizes="100vw" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img {...props} alt="" className="h-full w-full object-cover" />
+      </picture>
+      {src && (
+        <video ref={video} src={src} muted loop playsInline preload="auto" onPlaying={() => setReady(true)} className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1800ms] ${ready ? '' : 'opacity-0'}`} />
+      )}
+    </div>
+  )
+}
+
+export function Hero() {
+  const ref = useRef<HTMLElement>(null)
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  const first = useTransform(p, [0.04, 0.26], [1, 0])
+  const lift = useTransform(p, [0, 0.3], ['0%', '-14%'])
+  const dim = useTransform(p, [0.1, 0.4], [0.12, 0.66])
+  const zoom = useTransform(p, [0, 1], [1, 1.14])
+  const l0 = useTransform(p, [0.3, 0.42], [0, 1])
+  const l1 = useTransform(p, [0.44, 0.56], [0, 1])
+  const l2 = useTransform(p, [0.58, 0.7], [0, 1])
+  const fades = [l0, l1, l2]
+  const firstOff = useTransform(first, (v) => (v < 0.02 ? 'hidden' : 'visible'))
+
+  return (
+    <section ref={ref} className="tone-ink relative h-[270svh]" aria-label="KAIROS">
+      <div className="sticky top-0 h-svh min-h-[520px] overflow-hidden">
+        <motion.div className="absolute inset-0" style={{ scale: zoom }}><Light /></motion.div>
+        <motion.div className="absolute inset-0 bg-ink" style={{ opacity: dim }} />
+
+        <motion.div className="gutter absolute inset-0 flex flex-col items-center justify-center pb-[6svh]" style={{ opacity: first, y: lift, visibility: firstOff }}>
+          <h1 className="w-full max-w-[1240px] lg:w-[74vw]"><Logo animate title="KAIROS" className="block h-auto w-full" /></h1>
+          <p lang="en" className="after-logo tracked mt-[clamp(18px,2.4vw,40px)] text-center text-[clamp(10.5px,2.95vw,14px)] lg:text-[clamp(14px,1.25vw,20px)]">HUMAN CONNECTION CREATIVITY</p>
+        </motion.div>
+
+        <motion.div className="gutter after-logo absolute inset-x-0 bottom-0 grid grid-cols-[1fr_auto] items-end gap-6 pb-8 lg:grid-cols-3 lg:pb-11" style={{ visibility: firstOff }}>
+          <motion.p style={{ opacity: first }} lang="en" className="display text-[clamp(19px,5.4vw,26px)] leading-[1.12]! lg:text-[clamp(20px,1.65vw,30px)]">CREATE THE MOMENT.<br />CREATE THE FUTURE.</motion.p>
+          <motion.div style={{ opacity: first }} className="row-span-2 flex flex-col items-center gap-3 lg:row-auto">
+            <span className="sr-only">下へスクロール</span>
+            <span aria-hidden className="cue relative block h-16 w-[3px] overflow-hidden bg-paper/30" />
+          </motion.div>
+          <motion.p style={{ opacity: first }} lang="en" className="text-[12px] font-semibold tracking-wide [font-stretch:112%] lg:text-right lg:text-[14px]">FOUNDED BY OBA MITSURU</motion.p>
+        </motion.div>
+
+        <div className="gutter pointer-events-none absolute inset-0 flex flex-col justify-center gap-[0.5em] text-[clamp(24px,7.7vw,52px)] font-bold leading-[1.35] lg:pl-[13vw] lg:text-[clamp(48px,5vw,92px)]">
+          {LINES.map((l, i) => <motion.p key={l} data-reveal style={{ opacity: fades[i] }}>{l}</motion.p>)}
+        </div>
+      </div>
+    </section>
+  )
+}
