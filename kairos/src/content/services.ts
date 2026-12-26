@@ -15,32 +15,8 @@ export type Service = {
 }
 
 export const services: Service[] = [
-  {
-    id: 'business-development',
-    title: ['BUSINESS', 'DEVELOPMENT'],
-    image: towers,
-    layout: 'wide',
-    tone: 'ink',
-  },
-  {
-    id: 'brand-ip',
-    title: ['BRAND & IP', 'CREATION'],
-    image: fabric,
-    layout: 'left',
-    tone: 'concrete',
-  },
-  {
-    id: 'ai-marketing',
-    title: ['AI MARKETING', '& GROWTH'],
-    image: city,
-    layout: 'wide',
-    tone: 'ink',
-  },
-  {
-    id: 'creative-digital',
-    title: ['CREATIVE & DIGITAL', 'SOLUTIONS'],
-    image: screen,
-    layout: 'right',
-    tone: 'paper',
-  },
+  { id: 'awareness', title: ['GET KNOWN'], image: city, layout: 'wide', tone: 'ink' },
+  { id: 'choice', title: ['GET CHOSEN'], image: fabric, layout: 'left', tone: 'concrete' },
+  { id: 'sales', title: ['MAKE SALES'], image: towers, layout: 'wide', tone: 'ink' },
+  { id: 'talent', title: ['SHARE', 'THE TALENT'], image: screen, layout: 'right', tone: 'paper' },
 ]

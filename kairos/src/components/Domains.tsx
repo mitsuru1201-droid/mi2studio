@@ -1,16 +1,16 @@
 'use client'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowDown, ArrowRight } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUp } from 'lucide-react'
 import { services } from '@/content/services'
 import { useLang } from '@/i18n/provider'
 import { Reveal } from './Reveal'
 
 const TONE = ['bg-graphite text-paper', 'bg-concrete text-ink', 'bg-paper text-ink']
 
-/** 事業領域を1枚で見せる図。人のつながりから始まり、3つが順に進み、1つが下で支える */
+/** 事業領域を1枚で見せる図。今ある事業が認知から販売まで進み、人材の共有が下で支える */
 export function Domains({ base = '' }: { base?: string }) {
-  const { t } = useLang()
+  const { lang, t } = useLang()
   return (
     <nav aria-label={t.figure.map}>
       <p className="flex items-center gap-4 pb-5 text-[17px] font-bold leading-snug lg:text-[20px]">
@@ -33,8 +33,9 @@ export function Domains({ base = '' }: { base?: string }) {
                     <span className="flex items-start justify-between gap-4 text-[clamp(25px,7vw,30px)] font-bold leading-[1.35] lg:text-[clamp(26px,2.2vw,40px)]">
                       {x.role}
                       {i < 2 && <><ArrowRight aria-hidden className="mt-1 hidden size-8 shrink-0 lg:block" /><ArrowDown aria-hidden className="mt-1 size-7 shrink-0 lg:hidden" /></>}
+                      {support && <ArrowUp aria-hidden className="mt-1 size-7 shrink-0 lg:size-8" />}
                     </span>
-                    <span lang="en" className="mt-2 block text-[13px] font-bold leading-snug [font-stretch:118%]">{s.title.join(' ')}</span>
+                    {lang !== 'en' && <span lang="en" className="mt-2 block text-[13px] font-bold leading-snug [font-stretch:118%]">{s.title.join(' ')}</span>}
                     <span className="mb-6 mt-5 block text-[16px] leading-[1.75]">{x.plain}</span>
                     <span className="mt-auto block border-t border-current/30 pt-4 text-[15px] leading-[1.6]"><b className="mr-3">{t.what.for}</b>{x.for}</span>
                   </span>
