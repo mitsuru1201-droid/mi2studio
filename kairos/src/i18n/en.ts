@@ -172,6 +172,7 @@ export const en: Dict = {
   partners: {
     lead: 'Practitioners in their own fields, bound by trust. They move with KAIROS, business by business.',
     soon: 'Coming soon', slot: ['Title and field', 'A short introduction: what this person brings, and what they take on with KAIROS.'], link: 'Visit link',
+    ask: 'Talk to them through KAIROS',
   },
   founder: {
     intro: ['What I value most is the potential that comes from people connecting with people.', 'Different industries, different talents, different values. Combined, they raise the value of a business.'],

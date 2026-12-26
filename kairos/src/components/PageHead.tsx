@@ -29,7 +29,7 @@ export function Closing({ line, type }: { line?: string; type?: string }) {
   )
 }
 
-function ContactLink({ type }: { type?: string }) {
+export function ContactLink({ type, children }: { type?: string; children?: string }) {
   const { t, to } = useLang()
-  return <Go href={to('/contact') + (type ? `?type=${encodeURIComponent(type)}` : '')} className="shrink-0">{t.ui.cta}</Go>
+  return <Go href={to('/contact') + (type ? `?type=${encodeURIComponent(type)}` : '')} className="shrink-0">{children ?? t.ui.cta}</Go>
 }
