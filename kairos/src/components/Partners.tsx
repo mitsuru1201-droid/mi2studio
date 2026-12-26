@@ -8,7 +8,7 @@ import { Lines, Reveal } from './Reveal'
 
 const CARD = 'grid grid-cols-[42%_minmax(0,1fr)] items-start gap-5 sm:grid-cols-1 sm:gap-0'
 // 1人だけのときは、写真も文字も大きく見せる
-const SOLO = 'grid items-end gap-8 sm:grid-cols-2 sm:gap-[4vw]'
+const SOLO = 'grid items-start gap-8 lg:items-end sm:grid-cols-2 sm:gap-[4vw]'
 const NAME = 'display normal-case! text-[clamp(17px,4.9vw,24px)] leading-[1.1] wrap-anywhere sm:mt-6 lg:text-[clamp(24px,2vw,40px)]'
 const SOLO_NAME = 'display normal-case! text-[clamp(40px,12vw,64px)] wrap-anywhere lg:text-[clamp(64px,6vw,120px)]'
 
@@ -39,6 +39,22 @@ export function Partners() {
                     {me.name && <p className={`mt-2 font-bold ${solo ? 'text-[20px]' : 'text-[14px]'}`}>{me.name}</p>}
                     <p className={`border-t border-ink/30 font-bold leading-[1.6] ${solo ? 'mt-6 pt-6' : 'mt-3 pt-3 text-[14px]'}`}>{me.role}</p>
                     <p className={solo ? 'mt-3 max-w-[32em]' : 'mt-2 text-[15px] leading-[1.75]'}>{me.bio}</p>
+                    {me.stats && (
+                      <div className={solo ? 'mt-8' : 'mt-5'}>
+                        <dl className="space-y-5">
+                          {me.stats.items.map((n) => (
+                            <div key={n.label} className="flex flex-col border-t border-ink/30 pt-4">
+                              <dt className="order-2 mt-2 text-[14px] leading-[1.6]">{n.label}</dt>
+                              <dd className="font-bold leading-none">
+                                <span className={`tabular-nums tracking-[-0.035em] [font-stretch:125%] ${solo ? 'text-[clamp(44px,13vw,64px)] lg:text-[clamp(56px,5.2vw,104px)]' : 'text-[clamp(24px,6.6vw,34px)] lg:text-[clamp(32px,2.8vw,54px)]'}`}>{n.value}</span>
+                                <span className={`ml-1.5 ${solo ? 'text-[20px] lg:text-[26px]' : 'text-[14px]'}`}>{n.unit}</span>
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                        <p className="mt-4 text-[13px] leading-[1.6]">{me.stats.note}</p>
+                      </div>
+                    )}
                     {x.href && (
                       <a href={x.href} target="_blank" rel="noopener noreferrer" aria-label={`${me.name ?? x.name} ${p.link}`} className="mt-2 inline-flex min-h-11 items-center gap-2 text-[14px] font-bold underline underline-offset-4">
                         {p.link}<ArrowUpRight aria-hidden className="size-4" />

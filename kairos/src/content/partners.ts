@@ -19,7 +19,13 @@ export type Partner = {
   name: string
   portrait: StaticImageData
   href?: string
-  text: Record<Lang, { name?: string; role: string; bio: string }>
+  text: Record<Lang, {
+    name?: string
+    role: string
+    bio: string
+    /** 実績の数字。画面やURLで確認でき、関係者の了解があるものだけ。何の数字かと、注記を必ず添える */
+    stats?: { items: { value: string; unit: string; label: string }[]; note: string }
+  }>
 }
 
 export const partners: Partner[] = []
