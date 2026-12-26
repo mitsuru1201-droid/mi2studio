@@ -28,9 +28,9 @@ npm run typecheck
 
 ## 中身の編集
 
-- 文言・ナビ・創業者：`src/content/site.ts`
-- 事業領域：`src/content/services.ts`
-- 進め方：`src/content/approach.ts`
+- 文章（4言語）：`src/i18n/ja.ts`・`en.ts`・`ko.ts`・`zh.ts`。日本語を足すと、ほかの言語に足りない所が型エラーで分かる
+- ナビ・SNS・創業者の写真：`src/content/site.ts`
+- 事業領域の画像と並び：`src/content/services.ts`
 - プロジェクト領域と事例：`src/content/projects.ts`。`cases` に追加すると各領域のページに出る。**確認できていない企業名・売上・成果は書かない**
 
 CMSに移す時は、`src/content/` の配列をCMSの取得処理に置き換えます。

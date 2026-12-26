@@ -1,4 +1,6 @@
+'use client'
 import type { StaticImageData } from 'next/image'
+import { useLang } from '@/i18n/provider'
 import { Go } from './Links'
 import { Parallax } from './Parallax'
 import { Lines } from './Reveal'
@@ -15,11 +17,12 @@ export function PageHead({ title, lead, image, alt = '' }: { title: string[]; le
   )
 }
 
-export function Closing({ line = '構想がまだ言葉になっていなくても、構いません。', type }: { line?: string; type?: string }) {
+export function Closing({ line, type }: { line?: string; type?: string }) {
+  const { t } = useLang()
   return (
     <section className="tone-paper band">
       <div className="gutter flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-        <p className="max-w-[14em] text-[clamp(26px,7.4vw,42px)] font-bold leading-[1.45] lg:text-[clamp(38px,3.6vw,68px)]">{line}</p>
+        <p className="max-w-[14em] text-[clamp(26px,7.4vw,42px)] font-bold leading-[1.45] lg:text-[clamp(38px,3.6vw,68px)]">{line ?? t.ui.closing}</p>
         <ContactLink type={type} />
       </div>
     </section>
@@ -27,5 +30,6 @@ export function Closing({ line = '構想がまだ言葉になっていなくて�
 }
 
 function ContactLink({ type }: { type?: string }) {
-  return <Go href={type ? `/contact?type=${encodeURIComponent(type)}` : '/contact'} className="shrink-0">相談してみる</Go>
+  const { t, to } = useLang()
+  return <Go href={to('/contact') + (type ? `?type=${encodeURIComponent(type)}` : '')} className="shrink-0">{t.ui.cta}</Go>
 }

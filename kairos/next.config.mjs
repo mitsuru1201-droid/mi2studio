@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url'
 export default {
   reactStrictMode: true,
   poweredByHeader: false,
+  // 言語ごとに外枠（html lang）を分けているため、404ページは global-not-found.tsx で出す
+  experimental: { globalNotFound: true },
   // 親フォルダに別プロジェクトのlockfileがあるため、ルートを明示する
   turbopack: { root: dirname(fileURLToPath(import.meta.url)) },
   images: { formats: ['image/avif', 'image/webp'], qualities: [75, 82] },

@@ -1,9 +1,12 @@
+'use client'
 import door from '@/assets/img/door.jpg'
+import { useLang } from '@/i18n/provider'
 import { ContactForm } from './ContactForm'
 import { Parallax } from './Parallax'
 import { Lines, Reveal } from './Reveal'
 
-export function Contact({ as = 'h2' }: { as?: 'h1' | 'h2' }) {
+export function Contact({ as = 'h2', connected }: { as?: 'h1' | 'h2'; connected: boolean }) {
+  const { contact: c } = useLang().t
   return (
     <section id="contact" className="tone-ink grid lg:grid-cols-2">
       <div className="relative">
@@ -13,12 +16,11 @@ export function Contact({ as = 'h2' }: { as?: 'h1' | 'h2' }) {
       </div>
       <div className="gutter py-16 lg:py-32">
         <Reveal className="mx-auto max-w-[640px]">
-          <p className="lead">新しいビジネスの可能性を、一緒に考えませんか。</p>
+          <p className="lead">{c.lead}</p>
           <div className="soft mb-14 mt-5 space-y-3">
-            <p>事業開発、ブランド創造、マーケティング、AI活用。まだ明確な構想になっていなくても構いません。</p>
-            <p>まずは、あなたのアイデアを聞かせてください。</p>
+            {c.body.map((x) => <p key={x}>{x}</p>)}
           </div>
-          <ContactForm connected={Boolean(process.env.CONTACT_WEBHOOK_URL)} />
+          <ContactForm connected={connected} />
         </Reveal>
       </div>
     </section>

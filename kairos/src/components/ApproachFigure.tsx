@@ -1,7 +1,8 @@
 'use client'
 import { useRef } from 'react'
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { approach } from '@/content/approach'
+import { STAGES } from '@/content/approach'
+import { useLang } from '@/i18n/provider'
 
 /**
  * コンクリートの穴（セパ穴）の格子から、点が見つかり、線でつながり、
@@ -32,7 +33,7 @@ function Figure({ p }: { p: MotionValue<number> }) {
   const accent = useTransform(p, [0.76, 0.86], ['#ffffff', '#c7ff00'])
   const grid = useTransform(p, [0.5, 0.68], [0.4, 0.16])
   return (
-    <svg viewBox="0 0 900 900" className="h-full max-h-full w-full" role="img" aria-label="点が見つかり、線でつながり、形になり、増えていく図">
+    <svg viewBox="0 0 900 900" className="h-full max-h-full w-full" role="img" aria-label={useLang().t.figure.approach}>
       <motion.g style={{ opacity: grid }}>
         {DOTS.map((d) => isKey(d) < 0 && <circle key={d.join()} cx={d[0]} cy={d[1]} r="5" fill="#fff" />)}
       </motion.g>
@@ -45,6 +46,7 @@ function Figure({ p }: { p: MotionValue<number> }) {
 }
 
 export function ApproachSteps({ detailed }: { detailed?: boolean }) {
+  const { t } = useLang()
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.68', 'end 0.68'] })
   return (
@@ -54,10 +56,10 @@ export function ApproachSteps({ detailed }: { detailed?: boolean }) {
       </div>
       <div ref={ref}>
         <ol>
-          {approach.map((s, i) => (
-            <li key={s.word} className="flex min-h-[62svh] flex-col justify-center py-10 lg:min-h-svh">
+          {t.approach.steps.map((s, i) => (
+            <li key={STAGES[i]} className="flex min-h-[62svh] flex-col justify-center py-10 lg:min-h-svh">
               <p className="text-[15px] font-semibold [font-stretch:112%] soft" aria-hidden>0{i + 1}</p>
-              <h3 lang="en" className="display display-xl mt-3">{s.word}</h3>
+              <h3 lang="en" className="display display-xl mt-3">{STAGES[i]}</h3>
               <p className="lead mt-6 max-w-[24em]">{s.line}</p>
               {detailed && <p className="soft mt-5 max-w-[34em]">{s.detail}</p>}
             </li>

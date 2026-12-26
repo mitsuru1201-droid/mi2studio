@@ -4,10 +4,9 @@ import { getImageProps } from 'next/image'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import wide from '@/assets/img/hero.jpg'
 import tall from '@/assets/img/hero-m.jpg'
+import { useLang } from '@/i18n/provider'
 import { Logo } from './Logo'
 import { LogoGlass } from './LogoGlass'
-
-const LINES = ['人と人をつなぐ。', '人と企業をつなぐ。', '才能と可能性をつなぐ。']
 
 /** 光がゆっくり動く背景。静止画を先に出し、映像は読み込めた時だけ重ねる */
 function Light() {
@@ -50,6 +49,7 @@ function Light() {
 }
 
 export function Hero() {
+  const { t } = useLang()
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   const first = useTransform(p, [0.04, 0.26], [1, 0])
@@ -79,14 +79,14 @@ export function Hero() {
         <motion.div className="gutter after-logo absolute inset-x-0 bottom-0 grid grid-cols-[1fr_auto] items-end gap-6 pb-8 lg:grid-cols-3 lg:pb-11" style={{ visibility: firstOff }}>
           <motion.p style={{ opacity: first }} lang="en" className="display text-[clamp(19px,5.4vw,26px)] leading-[1.12]! lg:text-[clamp(20px,1.65vw,30px)]">CREATE THE MOMENT.<br />CREATE THE FUTURE.</motion.p>
           <motion.div style={{ opacity: first }} className="row-span-2 flex flex-col items-center gap-3 lg:row-auto">
-            <span className="sr-only">下へスクロール</span>
+            <span className="sr-only">{t.ui.scroll}</span>
             <span aria-hidden className="cue relative block h-16 w-[3px] overflow-hidden bg-paper/30" />
           </motion.div>
           <motion.p style={{ opacity: first }} lang="en" className="text-[12px] font-semibold tracking-wide [font-stretch:112%] lg:text-right lg:text-[14px]">FOUNDED BY OBA MITSURU</motion.p>
         </motion.div>
 
         <div className="gutter pointer-events-none absolute inset-0 flex flex-col justify-center gap-[0.5em] text-[clamp(24px,7.7vw,52px)] font-bold leading-[1.35] lg:pl-[13vw] lg:text-[clamp(48px,5vw,92px)]">
-          {LINES.map((l, i) => <motion.p key={l} data-reveal style={{ opacity: fades[i] }}>{l}</motion.p>)}
+          {t.hero.map((l, i) => <motion.p key={l} data-reveal style={{ opacity: fades[i] }}>{l}</motion.p>)}
         </div>
       </div>
     </section>

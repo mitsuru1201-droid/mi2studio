@@ -8,9 +8,10 @@ export const INQUIRY_TYPES = [
 ] as const
 
 export type ContactFields = { name: string; company: string; email: string; type: string; message: string }
-export type ContactErrors = Partial<Record<keyof ContactFields, string>>
+/** 表示する文は言語ごとの辞書にある。ここでは理由だけを返す */
+export type ContactErrors = Partial<Record<keyof ContactFields, 'required' | 'format' | 'long'>>
 
-const LIMIT: Record<keyof ContactFields, number> = { name: 100, company: 150, email: 254, type: 60, message: 5000 }
+export const LIMIT: Record<keyof ContactFields, number> = { name: 100, company: 150, email: 254, type: 60, message: 5000 }
 
 /** ブラウザとサーバーの両方で使う入力チェック */
 export function readContact(input: unknown): { data: ContactFields; errors: ContactErrors } {
@@ -24,13 +25,13 @@ export function readContact(input: unknown): { data: ContactFields; errors: Cont
     message: get('message'),
   }
   const errors: ContactErrors = {}
-  if (!data.name) errors.name = 'お名前を入力してください。'
-  if (!data.email) errors.email = 'メールアドレスを入力してください。'
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errors.email = 'メールアドレスの形式を確認してください。'
-  if (!(INQUIRY_TYPES as readonly string[]).includes(data.type)) errors.type = 'ご相談の種類を選んでください。'
-  if (!data.message) errors.message = 'ご相談内容を入力してください。'
+  if (!data.name) errors.name = 'required'
+  if (!data.email) errors.email = 'required'
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errors.email = 'format'
+  if (!(INQUIRY_TYPES as readonly string[]).includes(data.type)) errors.type = 'required'
+  if (!data.message) errors.message = 'required'
   for (const k of Object.keys(LIMIT) as (keyof ContactFields)[]) {
-    if (data[k].length > LIMIT[k]) errors[k] = `${LIMIT[k]}文字以内で入力してください。`
+    if (data[k].length > LIMIT[k]) errors[k] = 'long'
   }
   return { data, errors }
 }
