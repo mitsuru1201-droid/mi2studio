@@ -1,6 +1,5 @@
 'use client'
 import { motion } from 'framer-motion'
-import { services } from '@/content/services'
 import { useLang } from '@/i18n/provider'
 
 type Stage = { step: string; items: string[] }
@@ -43,32 +42,6 @@ export function Flow({ stages, wide }: { stages: Stage[]; wide?: boolean }) {
         )
       })}
     </ol>
-  )
-}
-
-const STEP = [
-  'w-[78%] bg-graphite text-paper lg:w-auto lg:min-h-[210px]',
-  'w-[89%] bg-concrete text-ink lg:w-auto lg:min-h-[290px]',
-  'w-full bg-paper text-ink lg:w-auto lg:min-h-[370px]',
-]
-
-/** 4つの領域の関係。3つが積み上がり、1つが全体を支える */
-export function ServiceMap({ base = '' }: { base?: string }) {
-  const { t } = useLang()
-  const block = 'flex flex-col justify-between gap-5 p-5 transition-colors duration-300 hover:bg-signal hover:text-ink lg:p-7'
-  return (
-    <nav aria-label={t.figure.map}>
-      <ul className="grid gap-[3px] lg:grid-cols-3 lg:items-end">
-        {services.map((s, i) => (
-          <motion.li key={s.id} data-reveal className={i === 3 ? 'lg:col-span-3' : ''} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={VIEW} transition={{ duration: 0.9, delay: i * 0.1, ease: EASE }}>
-            <a href={`${base}#${s.id}`} className={`${block} ${STEP[i] ?? 'border-[1.5px] border-current lg:flex-row lg:items-center'}`}>
-              <span className="text-[22px] font-bold leading-[1.4] lg:text-[clamp(24px,2vw,34px)]">{t.services[s.id].role}</span>
-              <span lang="en" className="text-[14px] font-bold leading-snug [font-stretch:118%] lg:text-[16px]">{s.title.join(' ')}</span>
-            </a>
-          </motion.li>
-        ))}
-      </ul>
-    </nav>
   )
 }
 

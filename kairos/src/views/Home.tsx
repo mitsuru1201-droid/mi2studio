@@ -1,8 +1,9 @@
 'use client'
 import meeting from '@/assets/img/meeting.jpg'
-import { ApproachSteps } from '@/components/ApproachFigure'
 import { Contact } from '@/components/Contact'
-import { ServiceMap } from '@/components/Figures'
+import { Domains } from '@/components/Domains'
+import { Flow } from '@/components/Figures'
+import { STAGES } from '@/content/approach'
 import { FounderText, Portrait } from '@/components/Founder'
 import { Hero } from '@/components/Hero'
 import { Go } from '@/components/Links'
@@ -10,8 +11,6 @@ import { Parallax } from '@/components/Parallax'
 import { useLang } from '@/i18n/provider'
 import { ProjectIndex } from '@/components/ProjectIndex'
 import { Lines, Reveal } from '@/components/Reveal'
-import { ServiceBlock } from '@/components/ServiceBlock'
-import { services } from '@/content/services'
 import { founder } from '@/content/site'
 
 export default function Home({ connected }: { connected: boolean }) {
@@ -36,16 +35,19 @@ export default function Home({ connected }: { connected: boolean }) {
       <section aria-labelledby="what">
         <div className="tone-ink gutter flex flex-col gap-8 pb-14 pt-24 lg:flex-row lg:items-end lg:justify-between lg:pb-20 lg:pt-44">
           <Lines id="what" lines={['WHAT WE DO']} className="display-xl" />
-          <p className="max-w-[25em]">{h.what}</p>
+          <p className="lead max-w-[24em]">{h.what}</p>
         </div>
-        <div className="tone-ink gutter pb-24 lg:pb-40"><ServiceMap /></div>
-        {services.map((s) => <ServiceBlock key={s.id} s={s} />)}
+        <div className="tone-ink gutter pb-24 lg:pb-40">
+          <Domains base={to('/what-we-do')} />
+          <Go href={to('/what-we-do')} className="mt-12">{t.what.more}</Go>
+        </div>
       </section>
 
-      <section className="tone-ink pt-24 lg:pt-44" aria-labelledby="approach">
+      <section className="tone-concrete band" aria-labelledby="approach">
         <div className="gutter">
           <Lines id="approach" lines={['FROM CONNECTION', 'TO CREATION.']} className="display-xl" />
-          <ApproachSteps />
+          <Reveal className="mt-14 lg:mt-20"><Flow wide stages={STAGES.map((step, i) => ({ step, items: [t.approach.steps[i].line] }))} /></Reveal>
+          <Go href={to('/approach')} className="mt-12">{t.about.aiCta}</Go>
         </div>
       </section>
 
@@ -55,7 +57,7 @@ export default function Home({ connected }: { connected: boolean }) {
             <Lines id="projects" lines={['PROJECTS']} className="display-xl" />
             <p className="soft max-w-[30em] text-[15px]">{t.caseNote}</p>
           </div>
-          <ProjectIndex />
+          <ProjectIndex compact />
         </div>
       </section>
 

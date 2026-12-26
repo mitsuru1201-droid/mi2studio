@@ -8,7 +8,7 @@ import { useLang } from '@/i18n/provider'
 import { projects } from '@/content/projects'
 
 /** 行にカーソルやフォーカスを合わせると、左の写真が入れ替わる */
-export function ProjectIndex() {
+export function ProjectIndex({ compact }: { compact?: boolean }) {
   const { t, to } = useLang()
   const [i, setI] = useState(0)
   const p = projects[i]
@@ -25,7 +25,7 @@ export function ProjectIndex() {
         {projects.map((x, n) => (
           <li key={x.slug} className="border-t hair">
             <Link href={to(`/projects/${x.slug}`)} onPointerEnter={() => setI(n)} onFocus={() => setI(n)} className="group block py-7 lg:py-9">
-              <span className="relative mb-5 block aspect-16/10 overflow-hidden lg:hidden"><Image src={x.image} alt="" fill sizes="100vw" className="object-cover" /></span>
+              {!compact && <span className="relative mb-5 block aspect-16/10 overflow-hidden lg:hidden"><Image src={x.image} alt="" fill sizes="100vw" className="object-cover" /></span>}
               <span className="flex items-start justify-between gap-5">
                 <span lang="en" className="display display-md transition-transform duration-500 ease-gate group-hover:translate-x-3">{x.title}</span>
                 <ArrowUpRight aria-hidden className="mt-0.5 size-7 shrink-0 transition-transform duration-500 ease-gate group-hover:-translate-y-1 group-hover:translate-x-1 lg:size-9" strokeWidth={1.75} />

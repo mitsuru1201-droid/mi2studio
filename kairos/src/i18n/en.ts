@@ -27,7 +27,7 @@ export const en: Dict = {
     ],
     strong: 'It’s the new possibility that comes after it.',
     cta: 'About KAIROS',
-    what: 'Starting from human connection, we build the business, make it a brand, bring it to people, and help it grow. AI is how we extend that power.',
+    what: 'KAIROS does four things. We build the business, make it a brand, and bring it to market. Film and digital support it all.',
     alt: 'Two beams of light meeting and becoming one on a concrete wall',
   },
   about: {
@@ -60,13 +60,16 @@ export const en: Dict = {
     approach: 'Diagram: points are found, joined by lines, given a form, and multiplied',
   },
   what: {
-    lead: 'Starting from human connection, we build the business, make it a brand, bring it to people, and help it grow. These four areas are not separate menus. They connect inside a single business.',
+    lead: 'KAIROS does four things. We build the business, make it a brand, and bring it to market. Film and digital support it all.',
+    start: 'It starts with human connection', for: 'For', more: 'See all four in detail',
     when: 'When to talk to us',
     closing: 'Not sure which area it falls under? Talk to us anyway.',
   },
   services: {
     'business-development': {
       role: 'Build the business',
+      plain: 'We shape a new business, find the right partners, and get it moving.',
+      for: 'Companies starting something new',
       summary: 'We find the potential in companies and individuals, then plan and build new ventures and business models.',
       flow: [
         { step: 'Plan', items: ['New business development', 'Business planning'] },
@@ -78,6 +81,8 @@ export const en: Dict = {
     },
     'brand-ip': {
       role: 'Make it a brand',
+      plain: 'We turn the character of a person or company into products and brands.',
+      for: 'People with a name or world to build on',
       summary: 'Brand and product development built on the character of influencers, celebrities, creators, and companies.',
       flow: [
         { step: 'Plan', items: ['Product planning', 'Collaboration planning'] },
@@ -88,7 +93,9 @@ export const en: Dict = {
       alt: 'Black fabric hanging in front of a concrete wall',
     },
     'ai-marketing': {
-      role: 'Reach people and grow',
+      role: 'Reach and sell',
+      plain: 'We make videos and ads with AI, and connect being seen to being bought.',
+      for: 'Companies with a good product to spread',
       summary: 'We use AI to build the whole system, from content production to customer acquisition and sales.',
       flow: [
         { step: 'Create', items: ['AI content production', 'AI drama'] },
@@ -100,7 +107,9 @@ export const en: Dict = {
       alt: 'A city at night from above, with countless lit windows',
     },
     'creative-digital': {
-      role: 'Support it all with craft and technology',
+      role: 'Support it with film and digital',
+      plain: 'Film, social media, and AI systems that support the other three.',
+      for: 'Companies that want a clearer image and less manual work',
       summary: 'Creative work and digital technology that communicate what a company is worth.',
       flow: [
         { step: 'Create', items: ['Film production', 'Social content planning'] },
