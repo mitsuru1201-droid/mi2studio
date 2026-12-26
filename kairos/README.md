@@ -29,6 +29,7 @@ npm run typecheck
 ## 中身の編集
 
 - 文章（4言語）：`src/i18n/ja.ts`・`en.ts`・`ko.ts`・`zh.ts`。日本語を足すと、ほかの言語に足りない所が型エラーで分かる
+- ビジネスパートナー：`src/content/partners.ts`（本人の許可を得た人だけ。0人の間は欄ごと非表示。空の枠を確認するときは `NEXT_PUBLIC_PARTNER_SLOTS=1`）
 - ナビ・SNS・創業者の写真：`src/content/site.ts`
 - 事業領域の画像と並び：`src/content/services.ts`
 - プロジェクト領域と事例：`src/content/projects.ts`。`cases` に追加すると各領域のページに出る。**確認できていない企業名・売上・成果は書かない**

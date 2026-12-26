@@ -169,6 +169,10 @@ export const en: Dict = {
     },
   },
   project: { value: 'What we bring', scope: 'What we handle', cases: 'Cases', none: 'There are no cases to show yet. We will add them here as we receive permission to publish.', next: 'Next: ' },
+  partners: {
+    lead: 'Practitioners in their own fields, bound by trust. They move with KAIROS, business by business.',
+    soon: 'Coming soon', slot: ['Title and field', 'A short introduction: what this person brings, and what they take on with KAIROS.'], link: 'Visit link',
+  },
   founder: {
     intro: ['What I value most is the potential that comes from people connecting with people.', 'Different industries, different talents, different values. Combine them, and a business that never existed before is born.'],
     beliefs: ['Connecting people.', 'Finding potential.', 'Giving ideas a form.'],

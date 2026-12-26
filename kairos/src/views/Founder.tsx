@@ -2,6 +2,7 @@
 import { FounderText, Portrait } from '@/components/Founder'
 import { Go } from '@/components/Links'
 import { Closing } from '@/components/PageHead'
+import { Partners } from '@/components/Partners'
 import { Lines } from '@/components/Reveal'
 import { founder } from '@/content/site'
 import { useLang } from '@/i18n/provider'
@@ -23,6 +24,7 @@ export default function Founder() {
           </div>
         </div>
       </section>
+      <Partners />
       <Closing line={t.founder.closing} />
     </>
   )

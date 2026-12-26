@@ -9,6 +9,7 @@ import { Hero } from '@/components/Hero'
 import { Go } from '@/components/Links'
 import { Parallax } from '@/components/Parallax'
 import { useLang } from '@/i18n/provider'
+import { Partners } from '@/components/Partners'
 import { ProjectIndex } from '@/components/ProjectIndex'
 import { Lines, Reveal } from '@/components/Reveal'
 import { founder } from '@/content/site'
@@ -69,6 +70,8 @@ export default function Home({ connected }: { connected: boolean }) {
           <div className="max-w-[36em]"><FounderText /></div>
         </div>
       </section>
+
+      <Partners />
 
       <Contact connected={connected} />
     </>
