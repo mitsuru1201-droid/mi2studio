@@ -7,7 +7,7 @@ export function Portrait({ className }: { className?: string }) {
   const real = founder.portrait
   return (
     <figure className={`relative overflow-hidden bg-graphite ${className ?? ''}`}>
-      <Image src={real ?? chair} alt={real ? founder.portraitAlt : ''} fill sizes="(min-width: 64rem) 50vw, 100vw" quality={82} placeholder="blur" className={`object-cover ${real ? '' : 'object-[72%_50%] lg:object-[60%_50%]'}`} />
+      <Image src={real ?? chair} alt={real ? founder.portraitAlt : ''} fill sizes="(orientation: portrait) 220vw, 100vw" quality={82} placeholder="blur" className={`object-cover ${real ? '' : 'object-[58%_50%] lg:object-[60%_50%]'}`} />
       {!real && <figcaption className="absolute bottom-0 left-0 bg-ink px-4 py-2.5 text-[13px] leading-snug">本人のポートレートは準備中です</figcaption>}
     </figure>
   )

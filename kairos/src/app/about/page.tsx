@@ -52,7 +52,7 @@ export default function About() {
             <Go href="/approach" className="pt-4">進め方を見る</Go>
           </Reveal>
         </div>
-        <Parallax src={door} alt="コンクリートの通路の先に開いた、明るい出口" sizes="(min-width: 64rem) 50vw, 100vw" className="h-[70svh] lg:h-auto" />
+        <Parallax src={door} alt="コンクリートの通路の先に開いた、明るい出口" sizes="(orientation: portrait) 240vw, 100vw" className="h-[70svh] lg:h-auto" />
       </section>
 
       <Closing line="次の瞬間を、一緒につくりませんか。" />

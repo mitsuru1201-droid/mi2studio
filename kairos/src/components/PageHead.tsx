@@ -10,7 +10,7 @@ export function PageHead({ title, lead, image, alt = '' }: { title: string[]; le
         <Lines as="h1" lines={title} className="display-xl" />
         <p className="max-w-[26em] lg:pb-1">{lead}</p>
       </div>
-      {image && <Parallax src={image} alt={alt} sizes="100vw" preload className="h-[56svh] lg:h-[78svh]" />}
+      {image && <Parallax src={image} alt={alt} sizes="(orientation: portrait) 200vw, 100vw" preload className="h-[56svh] lg:h-[78svh]" />}
     </section>
   )
 }
