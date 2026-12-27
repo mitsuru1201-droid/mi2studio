@@ -47,7 +47,10 @@ export function Partners() {
                         {x.company && <span lang="en">{x.company}</span>}
                       </p>
                     )}
-                    <p className={`border-t border-ink/30 font-bold ${solo ? 'mt-6 pt-6 text-[clamp(20px,5.4vw,26px)] leading-[1.55] lg:text-[clamp(24px,2vw,36px)]' : 'mt-3 pt-3 text-[15px] leading-[1.7]'}`}><Phrases of={me.lead} /></p>
+                    <p className={`border-t border-ink/30 ${solo ? 'mt-6 pt-6' : 'mt-3 pt-3'}`}>
+                      <span className={`inline-block bg-ink font-bold leading-none text-paper ${solo ? 'px-4 py-3 text-[22px] lg:text-[26px]' : 'px-2.5 py-2 text-[14px]'}`}>{t.services[x.area].role}</span>
+                    </p>
+                    <p className={`font-bold ${solo ? 'mt-5 text-[clamp(20px,5.4vw,26px)] leading-[1.55] lg:text-[clamp(24px,2vw,36px)]' : 'mt-3 text-[15px] leading-[1.7]'}`}><Phrases of={me.lead} /></p>
                     {me.proof && <p className={`font-bold ${solo ? 'mt-6 text-[17px] leading-[1.8] lg:text-[19px]' : 'mt-3 text-[14px] leading-[1.7]'}`}><Phrases of={me.proof} /></p>}
                     <p className={solo ? 'mt-4 max-w-[34em] leading-[1.9]' : 'mt-3 text-[14px] leading-[1.75]'}>{me.bio}</p>
                     {me.note && <p className={`text-[13px] leading-[1.6] ${solo ? 'mt-6' : 'mt-3'}`}>{me.note}</p>}

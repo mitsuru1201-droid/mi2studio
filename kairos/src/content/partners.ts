@@ -1,5 +1,6 @@
 import type { StaticImageData } from 'next/image'
 import type { Lang } from '@/i18n/config'
+import type { Service } from './services'
 
 /**
  * ビジネスパートナー。本人から掲載の許可（名前・写真・紹介文・リンク）をもらえた人だけを追加する。
@@ -9,7 +10,7 @@ import type { Lang } from '@/i18n/config'
  *   1. 写真を src/assets/img/partners/ に置く（縦長 4:5、長辺1200px以上。サイト側で白黒にそろう）
  *   2. import taro from '@/assets/img/partners/taro.jpg' を追加し、下のように書く
  *   {
- *     id: 'taro', name: 'TARO YAMADA', portrait: taro, href: 'https://…（任意）',
+ *     id: 'taro', name: 'TARO YAMADA', area: 'awareness', portrait: taro, href: 'https://…（任意）',
  *     text: { ja: { name: '山田 太郎', lead: ['…'], bio: '…' }, en: {…}, ko: {…}, zh: {…} },
  *   }
  */
@@ -19,6 +20,8 @@ export type Partner = {
   name: string
   /** 会社名・屋号。名前の下に小さく添える */
   company?: string
+  /** 担う事業領域。「認知」などのタグとして見せる（services の名前をそのまま使う） */
+  area: Service['id']
   portrait: StaticImageData
   href?: string
   text: Record<Lang, {
