@@ -10,11 +10,9 @@ import type { Lang } from '@/i18n/config'
  *   2. import taro from '@/assets/img/partners/taro.jpg' を追加し、下のように書く
  *   {
  *     id: 'taro', name: 'TARO YAMADA', portrait: taro, href: 'https://…（任意）',
- *     text: { ja: { name: '山田 太郎', role: '…', line: '…', can: ['…'] }, en: {…}, ko: {…}, zh: {…} },
+ *     text: { ja: { name: '山田 太郎', lead: ['…'], bio: '…' }, en: {…}, ko: {…}, zh: {…} },
  *   }
  */
-export type Stat = { value: string; unit: string; label: string }
-
 export type Partner = {
   id: string
   /** 大きく見せる英字表記 */
@@ -25,14 +23,11 @@ export type Partner = {
   href?: string
   text: Record<Lang, {
     name?: string
-    role: string
-    /** 一行で伝える、その人の仕事 */
-    line: string
-    /** できること。短い名詞で3つまで */
-    can: string[]
+    /** 仕事を一言で。1文ずつ分けて書く */
+    lead: string[]
     /** 実績と成果。画面やURLで確認でき、関係者の了解があるものだけ。数字を載せるときは note を必ず添える */
-    record?: Stat[]
-    result?: Stat[]
+    proof?: string[]
+    bio: string
     note?: string
   }>
 }
