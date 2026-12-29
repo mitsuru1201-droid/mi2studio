@@ -52,18 +52,24 @@ export function Hero() {
   const { lang, t } = useLang()
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-  const first = useTransform(p, [0.04, 0.26], [1, 0])
-  const lift = useTransform(p, [0, 0.3], ['0%', '-14%'])
-  const dim = useTransform(p, [0.1, 0.4], [0.12, 0.66])
+  const first = useTransform(p, [0.025, 0.16], [1, 0])
+  const lift = useTransform(p, [0, 0.18], ['0%', '-14%'])
+  const dim = useTransform(p, [0.06, 0.25], [0.12, 0.66])
   const zoom = useTransform(p, [0, 1], [1, 1.14])
-  const l0 = useTransform(p, [0.3, 0.42], [0, 1])
-  const l1 = useTransform(p, [0.44, 0.56], [0, 1])
-  const l2 = useTransform(p, [0.58, 0.7], [0, 1])
+  // 先に「つなぐ」の3行、それが消えてから「熱狂を。」の3行
+  const c0 = useTransform(p, [0.19, 0.26], [0, 1])
+  const c1 = useTransform(p, [0.27, 0.34], [0, 1])
+  const c2 = useTransform(p, [0.35, 0.42], [0, 1])
+  const joined = useTransform(p, [0.52, 0.59], [1, 0])
+  const l0 = useTransform(p, [0.61, 0.68], [0, 1])
+  const l1 = useTransform(p, [0.69, 0.76], [0, 1])
+  const l2 = useTransform(p, [0.77, 0.84], [0, 1])
+  const joins = [c0, c1, c2]
   const fades = [l0, l1, l2]
   const firstOff = useTransform(first, (v) => (v < 0.02 ? 'hidden' : 'visible'))
 
   return (
-    <section ref={ref} className="tone-ink relative h-[270svh]" aria-label="KAIROS">
+    <section ref={ref} className="tone-ink relative h-[380svh]" aria-label="KAIROS">
       <div className="sticky top-0 h-svh min-h-[520px] overflow-hidden">
         <motion.div className="absolute inset-0" style={{ scale: zoom }}><Light /></motion.div>
         <motion.div className="absolute inset-0 bg-ink" style={{ opacity: dim }} />
@@ -85,6 +91,9 @@ export function Hero() {
           <motion.p style={{ opacity: first }} lang="en" className="text-[12px] font-semibold tracking-wide [font-stretch:112%] lg:text-right lg:text-[14px]">FOUNDED BY OBA MITSURU</motion.p>
         </motion.div>
 
+        <motion.div style={{ opacity: joined }} className="gutter pointer-events-none absolute inset-0 flex flex-col justify-center gap-[0.5em] text-[clamp(24px,7.7vw,52px)] font-bold leading-[1.35] lg:pl-[13vw] lg:text-[clamp(48px,5vw,92px)]">
+          {t.about.links.map((l, i) => <motion.p key={l.text} style={{ opacity: joins[i] }}>{l.text}</motion.p>)}
+        </motion.div>
         <div className="gutter pointer-events-none absolute inset-0 flex flex-col justify-center gap-[0.3em] text-[clamp(32px,10.5vw,72px)] font-bold leading-[1.3] lg:pl-[13vw] lg:text-[clamp(56px,6vw,116px)]">
           {t.hero.map((l, i) => <motion.p key={l} data-reveal className={i === 2 ? 'text-[1.7em] leading-[1.15]' : ''} style={{ opacity: fades[i] }}>{l}</motion.p>)}
         </div>
