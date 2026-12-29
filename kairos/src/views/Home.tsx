@@ -22,7 +22,7 @@ export default function Home({ connected }: { connected: boolean }) {
       <Hero />
 
       <section className="tone-paper band">
-        <div className="gutter"><Lines lines={['BUSINESS IS BUILT', 'THROUGH', 'CONNECTIONS.']} className="display-xl lg:text-[clamp(66px,6.9vw,150px)]" /></div>
+        <div className="gutter"><Lines lines={['FERVOR STARTS', 'WITH ONE', 'PERSON.']} className="display-xl lg:text-[clamp(66px,6.9vw,150px)]" /></div>
         <div className="mt-14 grid gap-12 lg:mt-24 lg:grid-cols-12 lg:gap-[4vw]">
           <Parallax src={meeting} alt={h.alt} sizes="(min-width: 64rem) 58vw, 100vw" className="aspect-5/4 lg:col-span-7 lg:aspect-auto lg:min-h-[720px]" />
           <Reveal className="gutter flex flex-col justify-end space-y-6 lg:col-span-5 lg:pl-0">

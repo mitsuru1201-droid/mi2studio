@@ -6,7 +6,7 @@ import { Closing, PageHead } from '@/components/PageHead'
 import { Lines, Reveal } from '@/components/Reveal'
 import { useLang } from '@/i18n/provider'
 
-const WORDS = ['HUMAN', 'CONNECTION', 'CREATIVITY']
+const WORDS = ['HUMAN', 'AI', 'FERVOR']
 
 export default function About() {
   const { t, to } = useLang()
@@ -29,7 +29,7 @@ export default function About() {
         </Reveal>
       </section>
 
-      <section className="tone-concrete" aria-label="HUMAN CONNECTION CREATIVITY">
+      <section className="tone-concrete" aria-label={t.hero.join(' ')}>
         {a.words.map((w, i) => (
           <Reveal key={w.lead} className="gutter grid gap-5 border-b hair py-14 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-[5vw] lg:py-24">
             <h2 lang="en" className="display display-xl lg:text-[clamp(64px,7.2vw,146px)]">{WORDS[i]}</h2>

@@ -2,9 +2,9 @@ import type { Dict } from './ja'
 
 export const en: Dict = {
   meta: {
-    title: 'KAIROS | One line from awareness to sales',
-    description: 'KAIROS is a business producing brand that designs how a business reaches its market, from awareness to sales, and assembles the talent it needs through human connection.',
-    about: 'KAIROS is a business producing brand that builds value through human connection. What we believe in, and where AI fits.',
+    title: 'KAIROS | With people, with AI, fervor.',
+    description: 'KAIROS is a business producing brand that creates fervor around a business, through human connection and AI. We design the whole path from awareness to sales, and assemble the talent it takes.',
+    about: 'KAIROS is a business producing brand that turns the value of a business into fervor, through human connection and AI. What we mean by fervor, and where AI fits.',
     whatWeDo: 'Awareness, resonance, sales, and shared talent. The four areas through which KAIROS carries the value of a business to its market.',
     approach: 'DISCOVER, CONNECT, CREATE, GROW. How KAIROS finds potential, brings the right people together, builds the business, and grows it with AI and marketing.',
     projects: 'Influencer brands, AI drama, fashion and beauty, AI solutions, and strategic partnerships. The areas KAIROS takes on.',
@@ -17,40 +17,40 @@ export const en: Dict = {
     portraitSoon: 'Portrait coming soon', portraitAlt: 'Oba Mitsuru, founder of KAIROS',
     cta: 'Talk to us', closing: 'It’s fine if you can’t put the idea into words yet.', scroll: 'Scroll down',
   },
-  hero: ['Connect people with people.', 'Connect people with companies.', 'Connect talent with potential.'],
+  hero: ['With people,', 'with AI,', 'fervor.'],
   home: {
     intro: [
-      'Value always begins with meeting someone.',
-      'What no one can create alone takes shape when different talents and ideas cross.',
-      'KAIROS connects people with people, companies with talent, and ideas with technology, to give form to value not yet seen.',
-      'What matters to us is not connection for its own sake.',
+      'Fervor always starts with one person.',
+      'When that heat passes from one person to the next, a business becomes more than a product or a service.',
+      'KAIROS connects people with people and companies with talent, and uses AI to carry that heat further.',
+      'What we want to create is not a moment of buzz.',
     ],
-    strong: 'It’s the real value that comes after it.',
+    strong: 'It’s people who speak up, choose, and stay involved of their own accord.',
     cta: 'About KAIROS',
-    what: 'We design a single line from awareness to sales, and assemble the talent it takes through our connections.',
+    what: 'We turn the value of a business into fervor. We design a single line from awareness to sales, and assemble the talent it takes through our connections.',
     alt: 'Two beams of light meeting and becoming one on a concrete wall',
   },
   about: {
-    lead: 'KAIROS connects people with people, companies with talent, and ideas with technology, carrying the value of a business from awareness to sales.',
+    lead: 'KAIROS turns the value of a business into fervor, through human connection and AI.',
     links: [
       { from: 'People', to: 'People', text: 'Connect people with people.' },
       { from: 'People', to: 'Companies', text: 'Connect people with companies.' },
       { from: 'Talent', to: 'Potential', text: 'Connect talent with potential.' },
     ],
-    result: 'Business of value',
+    result: 'Fervor',
     body: [
-      'We combine different people, companies, technologies, and ideas to build business of value. Then, with AI, we design the whole path from awareness to sales, so that value reaches the people it is meant for.',
-      'Kairos is an ancient Greek word for the right or decisive moment. People meet, and something starts to move. Creating that moment is our work.',
+      'We combine different people, companies, technologies, and ideas to build heat inside a business. Then, with AI, we design the whole path from awareness to sales, so that heat reaches the people it is meant for.',
+      'Kairos is an ancient Greek word for the right or decisive moment. People meet, and something starts to move. Creating the moment when fervor is born is our work.',
     ],
     words: [
-      { lead: 'It always starts with a person.', text: 'The seed of a business is in people, not in documents. What have they seen, and what excites them? That is where our thinking begins.' },
-      { lead: 'Bring different things together.', text: 'Different industries, different talents, different values. The further apart they are, the greater the value that appears when they connect.' },
-      { lead: 'Give the combination a form.', text: 'Creating is not only making something from nothing. It is giving an encounter a name and a structure, and setting it in motion as a business.' },
+      { lead: 'It always starts with one person’s heat.', text: 'The seed of a business is in people, not in documents. We connect different industries, talents, and values, and grow one person’s heat into something shared.' },
+      { lead: 'AI carries the heat further.', text: 'Make, test, deliver. AI supports the speed and the reach. What to believe in, and who it is for, is decided by people.' },
+      { lead: 'Fervor is people moving on their own.', text: 'It is not passing buzz. People speak about it, choose it, and stay involved of their own accord. That is what we call fervor.' },
     ],
-    aiLead: 'Human connection is at the center. AI is how we extend its reach.',
+    aiLead: 'Human heat is at the center. AI is how we extend it.',
     aiText: 'That is why KAIROS is neither an AI production company nor an ad agency. We stand on the side of your business, and use AI, film, and marketing as the means to go from awareness to sales.',
     aiCta: 'See how we work',
-    closing: 'Shall we create the next moment together?',
+    closing: 'Shall we create the next fervor together?',
   },
   figure: {
     peak: 'Diagram: {from} and {to} connect, creating {result}',
@@ -60,7 +60,7 @@ export const en: Dict = {
     approach: 'Diagram: points are found, joined by lines, given a form, and multiplied',
   },
   what: {
-    lead: 'We design a single line from awareness to sales, and assemble the talent it takes through our connections.',
+    lead: 'We turn the value of a business into fervor. We design a single line from awareness to sales, and assemble the talent it takes through our connections.',
     start: 'The value you already have', more: 'Explore our four areas',
     when: 'Challenges we take on',
     closing: 'Let’s draw the next move together.',
@@ -120,7 +120,7 @@ export const en: Dict = {
     },
   },
   approach: {
-    lead: 'Find the points, join them with lines, give them a form, and multiply. Four stages that turn an encounter into a business.',
+    lead: 'Find the points, join them with lines, give them a form, and multiply. Four stages that turn one person’s heat into fervor.',
     section: 'Four stages',
     steps: [
       { line: 'Find the potential inside people and companies.', detail: 'We start with a conversation, not a proposal. We draw out strengths you take for granted and ideas you haven’t put into words.' },
