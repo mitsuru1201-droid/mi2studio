@@ -6,7 +6,7 @@ import wide from '@/assets/img/hero.jpg'
 import tall from '@/assets/img/hero-m.jpg'
 import { useLang } from '@/i18n/provider'
 import { Logo } from './Logo'
-import { LogoHeat } from './LogoHeat'
+import { LogoGlass } from './LogoGlass'
 
 /** 光がゆっくり動く背景。静止画を先に出し、映像は読み込めた時だけ重ねる */
 function Light() {
@@ -56,7 +56,7 @@ export function Hero() {
   const p = useTransform(scrollYProgress, (v) => v)
   const first = useTransform(p, [0.025, 0.16], [1, 0])
   const lift = useTransform(p, [0, 0.18], ['0%', '-14%'])
-  const dim = useTransform(p, [0.06, 0.25], [0.5, 0.7])
+  const dim = useTransform(p, [0.06, 0.25], [0.3, 0.7])
   const zoom = useTransform(p, [0, 1], [1, 1.14])
   // 先に「つなぐ」の3行、それが消えてから「熱狂を。」の3行
   const c0 = useTransform(p, [0.19, 0.26], [0, 1])
@@ -78,8 +78,8 @@ export function Hero() {
 
         <motion.div className="gutter absolute inset-0 flex flex-col items-center justify-center pb-[6svh]" style={{ opacity: first, y: lift, visibility: firstOff }}>
           <div className="relative w-full max-w-[1240px] lg:w-[74vw]">
-            <LogoHeat shown={first} />
             <h1 className="relative"><Logo animate title="KAIROS" className="block h-auto w-full" /></h1>
+            <LogoGlass shown={first} dim={dim} />
           </div>
           <p lang="en" className="after-logo tracked relative mt-[clamp(18px,2.4vw,40px)] text-center text-[clamp(10.5px,2.95vw,14px)] lg:text-[clamp(14px,1.25vw,20px)]">HUMAN CONNECTION CREATIVITY</p>
         </motion.div>
