@@ -5,7 +5,7 @@ import { Flow } from './Figures'
 import { Parallax } from './Parallax'
 import { Lines, Reveal } from './Reveal'
 
-const TONE = { ink: 'tone-ink', concrete: 'tone-concrete', paper: 'tone-paper' }
+const TONE = { ink: 'tone-ink', silver: 'tone-silver', coal: 'tone-coal' }
 
 function When({ s }: { s: Service }) {
   const { t } = useLang()
@@ -24,7 +24,7 @@ export function ServiceBlock({ s, detailed }: { s: Service; detailed?: boolean }
     return (
       <article id={s.id} className={TONE[s.tone]}>
         <div className="relative">
-          <Parallax src={s.image} alt={x.alt} sizes="(orientation: portrait) 250vw, 100vw" className="h-[78svh] lg:h-[96svh]" />
+          <Parallax src={s.image} alt="" sizes="(orientation: portrait) 250vw, 100vw" className="h-[78svh] lg:h-[96svh]" position="6% 50%" />
           <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/25 to-transparent" />
           <div className="gutter absolute inset-x-0 bottom-0"><Lines lines={s.title} className="display-xl" /></div>
         </div>
@@ -41,7 +41,7 @@ export function ServiceBlock({ s, detailed }: { s: Service; detailed?: boolean }
   const right = s.layout === 'right'
   return (
     <article id={s.id} className={`${TONE[s.tone]} grid lg:min-h-svh lg:grid-cols-12`}>
-      <Parallax src={s.image} alt={x.alt} sizes="(orientation: portrait) 220vw, 100vw" className={`h-[64svh] lg:h-auto lg:min-h-svh ${right ? 'lg:order-2 lg:col-span-5' : 'lg:col-span-6'}`} position={right ? '58% 50%' : '50% 50%'} />
+      <Parallax src={s.image} alt="" sizes="(orientation: portrait) 220vw, 100vw" className={`h-[64svh] lg:h-auto lg:min-h-svh ${right ? 'lg:order-2 lg:col-span-5' : 'lg:col-span-6'}`} position={right ? '58% 50%' : '50% 50%'} />
       <div className={`gutter flex flex-col justify-between gap-12 py-14 lg:py-28 ${right ? 'lg:col-span-7' : 'lg:col-span-6'}`}>
         <Lines lines={s.title} className="display-lg lg:text-[clamp(38px,3.75vw,76px)]" />
         <Reveal>

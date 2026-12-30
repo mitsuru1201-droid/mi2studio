@@ -24,15 +24,15 @@ export default function Project({ slug }: { slug: ProjectSlug }) {
   const next = projects[(i + 1) % projects.length]
   return (
     <>
-      <PageHead title={[p.title]} lead={x.summary} image={p.image} alt={x.alt} />
-      <section className="tone-paper band">
+      <PageHead title={[p.title]} lead={x.summary} image={p.image} />
+      <section className="tone-coal band">
         <div className="gutter mb-24 lg:mb-36"><Peak {...x.link} className="mx-auto max-w-[720px] text-[18px] lg:text-[clamp(22px,2vw,32px)]" /></div>
         <Reveal className="gutter grid gap-16 lg:grid-cols-2 lg:gap-[6vw]">
           <Items title={t.project.value} items={x.value} />
           <Items title={t.project.scope} items={x.scope} />
         </Reveal>
       </section>
-      <section className="tone-concrete band" aria-labelledby="cases">
+      <section className="tone-silver band" aria-labelledby="cases">
         <div className="gutter">
           <h2 id="cases" className="text-[clamp(26px,3vw,48px)] font-bold leading-snug">{t.project.cases}</h2>
           {p.cases.length === 0 ? (

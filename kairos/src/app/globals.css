@@ -4,9 +4,9 @@
   --color-*: initial;
   --color-ink: #080808;
   --color-paper: #ffffff;
-  --color-concrete: #a5a5a5;
+  --color-silver: #c3c8d0;
   --color-graphite: #242424;
-  --color-signal: #ffffff; /* 強調。明るい面では黒に替わる（tone-* を参照） */
+  --color-signal: #ffffff; /* 強調。銀の面では黒に替わる（tone-* を参照） */
   --font-sans: 'Archivo Variable', 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
   --radius-*: initial;
   --ease-gate: cubic-bezier(0.16, 1, 0.3, 1);
@@ -31,7 +31,7 @@
   p, h1, h2, h3, li { word-break: auto-phrase; text-wrap: pretty; overflow-wrap: anywhere; }
   ::selection { background: #6f6f6f; color: #fff; }
   :focus-visible { outline: 3px solid var(--color-signal); outline-offset: 4px; }
-  .tone-paper :focus-visible, .tone-concrete :focus-visible { outline-color: var(--color-ink); }
+  .tone-silver :focus-visible { outline-color: var(--color-ink); }
   button, summary, select { cursor: pointer; }
 }
 
@@ -39,10 +39,17 @@
   html { scroll-behavior: smooth; }
 }
 
-/* 地の色。ロゴと同じ「光が当たる面／影の面」の切り替えで見せる */
+/* 地の色。黒と炭色を主役に、磨いた銀の面を差し込む */
 @utility tone-ink { background: var(--color-ink); color: var(--color-paper); --color-signal: var(--color-paper); --on-signal: var(--color-ink); --line: rgb(255 255 255 / 0.22); --soft: rgb(255 255 255 / 0.68); }
-@utility tone-paper { background: var(--color-paper); color: var(--color-ink); --color-signal: var(--color-ink); --on-signal: var(--color-paper); --line: rgb(8 8 8 / 0.2); --soft: rgb(8 8 8 / 0.68); }
-@utility tone-concrete { background: var(--color-concrete); color: var(--color-ink); --color-signal: var(--color-ink); --on-signal: var(--color-paper); --line: rgb(8 8 8 / 0.35); --soft: rgb(8 8 8 / 0.82); }
+@utility tone-coal { background: #121315; color: var(--color-paper); --color-signal: var(--color-paper); --on-signal: var(--color-ink); --line: rgb(255 255 255 / 0.22); --soft: rgb(255 255 255 / 0.7); }
+@utility tone-silver { @apply metal; color: var(--color-ink); --color-signal: var(--color-ink); --on-signal: var(--color-paper); --line: rgb(8 8 8 / 0.35); --soft: rgb(8 8 8 / 0.82); }
+
+/* 磨いた金属の板。細い研ぎ目と、斜めに走る映り込み */
+@utility metal {
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 3px, rgb(8 8 8 / 0.03) 3px 4px, transparent 4px 7px),
+    linear-gradient(112deg, #a3a9b3 0%, #dfe2e7 17%, #b4bac3 34%, #eef0f3 52%, #c0c5cd 68%, #989ea8 84%, #cfd3d9 100%);
+}
 
 @utility gutter { padding-inline: max(20px, 4vw); }
 @utility band { padding-block: clamp(88px, 13vw, 208px); }
@@ -84,13 +91,19 @@
   .go:hover svg { transform: translate(3px, -3px); }
 }
 
-/* 色を使うのはロゴのガラスと「熱狂を。」だけ。白い芯から水色、紫へ、上に抜ける */
-.heat { text-shadow: 0 -0.01em 0.03em #dcf9ff, 0 -0.05em 0.09em #78d6ff, 0 -0.13em 0.2em #a85cff, 0 -0.26em 0.36em #7026e2, 0 -0.42em 0.6em #4a12b0; }
+/* 「熱狂を。」だけは銀の文字。映り込みがゆっくり流れる */
+.heat {
+  padding-block: 0.08em;
+  background: linear-gradient(105deg, #fff 0%, #a4abb7 14%, #fff 26%, #8a919e 40%, #f2f4f7 50%, #fff 58%, #a4abb7 72%, #fff 84%, #fff 100%) 0 0 / 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 7s ease-in-out infinite alternate;
+}
+@keyframes shine { to { background-position: 100% 0; } }
+@media (forced-colors: active) { .heat { color: CanvasText; } }
 
-/* ヒーローのロゴ：1文字ずつ、影から光へ */
-.logo-in path { animation: letter 1.5s var(--ease-gate) both; animation-delay: calc(0.15s + var(--i) * 0.11s); }
-@keyframes letter { from { opacity: 0; transform: translateY(26px); } }
-.after-logo { animation: after 1.2s 1.15s ease-out both; }
+.after-logo { animation: after 0.7s 0.25s ease-out both; }
 @keyframes after { from { opacity: 0; } }
 .cue::after { content: ''; position: absolute; inset: 0; background: var(--color-signal); animation: cue 2.4s var(--ease-gate) infinite; }
 @keyframes cue { 0% { transform: translateY(-101%); } 55% { transform: none; } 100% { transform: translateY(101%); } }

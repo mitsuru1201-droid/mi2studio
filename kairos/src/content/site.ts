@@ -32,7 +32,7 @@ export const nav = [
  * 本人の写真に差し替えるとき：
  *   1. src/assets/img/founder.jpg を置く（縦長 4:5、長辺1600px以上）
  *   2. import portrait from '@/assets/img/founder.jpg' を追加し、portrait に入れる
- * nullの間は、空の椅子の画像と「準備中」の表示になる
+ * nullの間は、銀の光の画像と「準備中」の表示になる
  */
 export const founder: {
   name: string

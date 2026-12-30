@@ -28,7 +28,6 @@ export const en: Dict = {
     strong: 'It’s people who speak up, choose, and stay involved of their own accord.',
     cta: 'About KAIROS',
     what: 'We turn the value of a business into fervor. We design a single line from awareness to sales, and assemble the talent it takes through our connections.',
-    alt: 'Two beams of light meeting and becoming one on a concrete wall',
   },
   about: {
     lead: 'KAIROS turns the value of a business into fervor, through human connection and AI.',
@@ -77,7 +76,6 @@ export const en: Dict = {
         { step: 'Reach', items: ['Social media marketing', 'Ad operations'] },
       ],
       when: ['Awareness that lags behind the value', 'Communication that does not travel', 'No team in place to tell the story on film'],
-      alt: 'A city at night from above, with countless lit windows',
     },
     resonance: {
       role: 'Resonance',
@@ -90,7 +88,6 @@ export const en: Dict = {
         { step: 'Expand', items: ['Collaboration planning', 'Influencer partnerships'] },
       ],
       when: ['A distinct value not yet put into words', 'Expression without consistency', 'A business to build with an influential individual'],
-      alt: 'Black fabric hanging in front of a concrete wall',
     },
     sales: {
       role: 'Sales',
@@ -103,7 +100,6 @@ export const en: Dict = {
         { step: 'Grow', items: ['Marketing automation', 'Measurement and refinement'] },
       ],
       when: ['Awareness that does not lead to sales', 'No designed path after an inquiry', 'A need for new sales channels'],
-      alt: 'Concrete high-rise buildings seen from directly below',
     },
     talent: {
       role: 'Shared talent',
@@ -116,7 +112,6 @@ export const en: Dict = {
         { step: 'Move', items: ['Team assembly', 'Project management'] },
       ],
       when: ['A vision without the people to carry it out', 'Expertise needed only for a defined period', 'Production, advertising, and sales working apart'],
-      alt: 'A figure standing before a glowing screen in a concrete hall',
     },
   },
   approach: {
@@ -137,35 +132,30 @@ export const en: Dict = {
       link: { from: 'Influential individuals', to: 'Companies', result: 'A brand only they could make' },
       value: ['Make personality the reason the product exists', 'A shared business, not an ad appearance', 'Carry the bond with fans through to sales'],
       scope: ['Concept design', 'Product planning', 'Finding partner companies', 'Sales path design'],
-      alt: 'Black fabric hanging in front of a concrete wall',
     },
     'ai-drama-social-marketing': {
       summary: 'With AI-made short dramas and social media, we turn stories people watch into reasons people choose you.',
       link: { from: 'Stories made with AI', to: 'Social media', result: 'A reason to be chosen' },
       value: ['Stories people want to continue, not ads they skip', 'A production setup that tests often with little filming', 'One path from viewing to inquiry and purchase'],
       scope: ['Planning and scripts', 'AI film production', 'Social media planning', 'LINE and ad integration'],
-      alt: 'A figure standing before a glowing screen in a concrete hall',
     },
     'fashion-beauty-business': {
       summary: 'In fashion and beauty, we build brands where a distinct world and a sound business go together.',
       link: { from: 'A distinct world', to: 'A sound business', result: 'A brand that lasts past launch' },
       value: ['One consistent world, in store and on screen', 'Makers, sellers, and voices as a single team', 'Plans designed to continue after launch'],
       scope: ['Brand producing', 'Product planning', 'Collaboration planning', 'Visual direction'],
-      alt: 'A single line of light through a gap in a concrete wall',
     },
     'ai-business-solutions': {
       summary: 'Adopting AI is not the goal. We work backward from the part of the business you want to grow.',
       link: { from: 'The business you want to grow', to: 'AI', result: 'A system your team keeps using' },
       value: ['Give time back to the work people should do', 'Join production, service, and reporting in one flow', 'Leave something your team can keep using'],
       scope: ['Finding where AI fits', 'Workflow design', 'Marketing automation', 'Operational support'],
-      alt: 'A city at night from above, with countless lit windows',
     },
     'strategic-partnerships': {
       summary: 'Partner with someone outside your industry, and turn a move neither could make alone into a business for both.',
       link: { from: 'Your company', to: 'A partner outside your industry', result: 'A business for both' },
       value: ['Meet partners you had no way to reach', 'Terms designed so both sides benefit', 'Support from agreement through to execution'],
       scope: ['Partner search', 'Clarifying terms', 'Joint business planning', 'Project management'],
-      alt: 'Concrete high-rise buildings seen from directly below',
     },
   },
   project: { value: 'What we bring', scope: 'What we handle', cases: 'Cases', none: 'There are no cases to show yet. We will add them here as we receive permission to publish.', next: 'Next: ' },

@@ -1,5 +1,5 @@
 'use client'
-import meeting from '@/assets/img/meeting.jpg'
+import meet from '@/assets/img/meet.jpg'
 import { Peak, Reach } from '@/components/Figures'
 import { Go } from '@/components/Links'
 import { Closing, PageHead } from '@/components/PageHead'
@@ -13,9 +13,9 @@ export default function About() {
   const a = t.about
   return (
     <>
-      <PageHead title={['CREATE', 'THE MOMENT.']} lead={a.lead} image={meeting} alt={t.home.alt} />
+      <PageHead title={['CREATE', 'THE MOMENT.']} lead={a.lead} image={meet} />
 
-      <section className="tone-paper band">
+      <section className="tone-coal band">
         <div className="gutter grid gap-14 lg:grid-cols-3 lg:gap-[5vw]">
           {a.links.map((l, i) => (
             <div key={l.text} className="grid grid-cols-[150px_1fr] items-center gap-7 lg:block">
@@ -29,7 +29,7 @@ export default function About() {
         </Reveal>
       </section>
 
-      <section className="tone-concrete" aria-label={t.hero.join(' ')}>
+      <section className="tone-silver" aria-label={t.hero.join(' ')}>
         {a.words.map((w, i) => (
           <Reveal key={w.lead} className="gutter grid gap-5 border-b hair py-14 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-[5vw] lg:py-24">
             <h2 lang="en" className="display display-xl lg:text-[clamp(64px,7.2vw,146px)]">{WORDS[i]}</h2>

@@ -52,10 +52,11 @@ export function Header() {
 
   const active = (href: string) => (href === '/' ? path === '/' : path.startsWith(href))
 
+  // 完全な不透明にすると、動く光の画面下がブラウザ側で欠けることがある（隠れる分を上下逆に省くため）
   return (
     <header
       onFocusCapture={() => setHidden(false)}
-      className={`fixed inset-x-0 top-0 z-50 text-paper transition-[translate,background-color] duration-500 ease-gate ${hidden && !open ? '-translate-y-full' : ''} ${solid || open ? 'bg-ink' : ''}`}
+      className={`fixed inset-x-0 top-0 z-50 text-paper transition-[translate,background-color] duration-500 ease-gate ${hidden && !open ? '-translate-y-full' : ''} ${open ? 'bg-ink' : solid ? 'bg-ink/96' : ''}`}
     >
       <div className="gutter relative z-10 flex h-[72px] items-center justify-between">
         <Link href={to('/')} aria-label={t.ui.home} className="py-3">

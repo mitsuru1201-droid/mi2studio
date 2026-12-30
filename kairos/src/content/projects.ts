@@ -2,11 +2,11 @@ import type { StaticImageData } from 'next/image'
 import type { Lang } from '@/i18n/config'
 import type { Dict } from '@/i18n/ja'
 import type { INQUIRY_TYPES } from '@/lib/contact'
-import fabric from '@/assets/img/fabric.jpg'
-import screen from '@/assets/img/screen.jpg'
-import towers from '@/assets/img/towers.jpg'
-import city from '@/assets/img/city.jpg'
-import slot from '@/assets/img/slot.jpg'
+import resonance from '@/assets/img/resonance.jpg'
+import awareness from '@/assets/img/awareness.jpg'
+import meet from '@/assets/img/meet.jpg'
+import sales from '@/assets/img/sales.jpg'
+import fashion from '@/assets/img/fashion.jpg'
 
 /** 文章は src/i18n の各言語の辞書にある */
 export type ProjectSlug = keyof Dict['projects']
@@ -43,35 +43,35 @@ export const projects: ProjectCategory[] = [
   {
     slug: 'influencer-brand-development',
     title: 'Influencer Brand Development',
-    image: fabric,
+    image: resonance,
     inquiry: 'Influencer Collaboration',
     cases: [],
   },
   {
     slug: 'ai-drama-social-marketing',
     title: 'AI Drama & Social Marketing',
-    image: screen,
+    image: awareness,
     inquiry: 'AI Marketing',
     cases: [],
   },
   {
     slug: 'fashion-beauty-business',
     title: 'Fashion & Beauty Business',
-    image: slot,
+    image: fashion,
     inquiry: 'Brand & Product Creation',
     cases: [],
   },
   {
     slug: 'ai-business-solutions',
     title: 'AI Business Solutions',
-    image: city,
+    image: sales,
     inquiry: 'AI Marketing',
     cases: [],
   },
   {
     slug: 'strategic-partnerships',
     title: 'Strategic Partnerships',
-    image: towers,
+    image: meet,
     inquiry: 'Partnership',
     cases: [],
   },

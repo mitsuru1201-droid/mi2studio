@@ -21,10 +21,6 @@ export default {
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
         ],
       },
-      {
-        source: '/video/:path*',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }],
-      },
     ]
   },
 }

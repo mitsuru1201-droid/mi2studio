@@ -8,7 +8,7 @@ export default function Projects() {
   return (
     <>
       <PageHead title={['PROJECTS']} lead={t.caseNote} />
-      <section className="tone-paper py-20 lg:py-32"><div className="gutter"><ProjectIndex /></div></section>
+      <section className="tone-coal py-20 lg:py-32"><div className="gutter"><ProjectIndex /></div></section>
       <Closing />
     </>
   )

@@ -1,5 +1,5 @@
 'use client'
-import meeting from '@/assets/img/meeting.jpg'
+import meet from '@/assets/img/meet.jpg'
 import { Contact } from '@/components/Contact'
 import { Domains } from '@/components/Domains'
 import { Flow } from '@/components/Figures'
@@ -21,10 +21,10 @@ export default function Home({ connected }: { connected: boolean }) {
     <>
       <Hero />
 
-      <section className="tone-paper band">
+      <section className="tone-coal band">
         <div className="gutter"><Lines lines={['FERVOR STARTS', 'WITH ONE', 'PERSON.']} className="display-xl lg:text-[clamp(66px,6.9vw,150px)]" /></div>
         <div className="mt-14 grid gap-12 lg:mt-24 lg:grid-cols-12 lg:gap-[4vw]">
-          <Parallax src={meeting} alt={h.alt} sizes="(min-width: 64rem) 58vw, 100vw" className="aspect-5/4 lg:col-span-7 lg:aspect-auto lg:min-h-[720px]" />
+          <Parallax src={meet} alt="" sizes="(min-width: 64rem) 58vw, 100vw" className="aspect-5/4 lg:col-span-7 lg:aspect-auto lg:min-h-[720px]" />
           <Reveal className="gutter flex flex-col justify-end space-y-6 lg:col-span-5 lg:pl-0">
             {h.intro.map((x) => <p key={x}>{x}</p>)}
             <p className="lead">{h.strong}</p>
@@ -44,7 +44,7 @@ export default function Home({ connected }: { connected: boolean }) {
         </div>
       </section>
 
-      <section className="tone-concrete band" aria-labelledby="approach">
+      <section className="tone-silver band" aria-labelledby="approach">
         <div className="gutter">
           <Lines id="approach" lines={['FROM CONNECTION', 'TO CREATION.']} className="display-xl" />
           <Reveal className="mt-14 lg:mt-20"><Flow wide stages={STAGES.map((step, i) => ({ step, items: [t.approach.steps[i].line] }))} /></Reveal>
@@ -52,7 +52,7 @@ export default function Home({ connected }: { connected: boolean }) {
         </div>
       </section>
 
-      <section className="tone-paper band" aria-labelledby="projects">
+      <section className="tone-coal band" aria-labelledby="projects">
         <div className="gutter">
           <div className="mb-14 flex flex-col gap-7 lg:mb-20 lg:flex-row lg:items-end lg:justify-between">
             <Lines id="projects" lines={['PROJECTS']} className="display-xl" />

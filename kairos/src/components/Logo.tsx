@@ -10,17 +10,17 @@ export const LETTERS = [
 export const LOGO_W = 2206
 export const LOGO_H = 300
 
-export function Logo({ className, animate, title }: { className?: string; animate?: boolean; title?: string }) {
+export function Logo({ className, title }: { className?: string; title?: string }) {
   return (
     <svg
       viewBox={`0 0 ${LOGO_W} ${LOGO_H}`}
-      className={`${className ?? ''} ${animate ? 'logo-in' : ''}`}
+      className={className}
       fill="currentColor"
       fillRule="evenodd"
       {...(title ? { role: 'img', 'aria-label': title } : { 'aria-hidden': true })}
     >
       {LETTERS.map((d, i) => (
-        <path key={i} d={d} style={{ '--i': i } as React.CSSProperties} />
+        <path key={i} d={d} />
       ))}
     </svg>
   )

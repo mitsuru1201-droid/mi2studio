@@ -24,7 +24,7 @@ export function Partners() {
   if (!partners.length && !partnerSlots) return null
   const solo = partners.length === 1
   return (
-    <section className="tone-concrete band" aria-labelledby="partners">
+    <section className="tone-silver band" aria-labelledby="partners">
       <div className="gutter">
         <div className="mb-14 flex flex-col gap-7 lg:mb-20 lg:flex-row lg:items-end lg:justify-between">
           <Lines id="partners" lines={['BUSINESS', 'PARTNERS']} className="display-xl" />

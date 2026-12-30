@@ -38,17 +38,20 @@ CMSに移す時は、`src/content/` の配列をCMSの取得処理に置き換�
 
 ## デザインの決まり
 
-- 色：`#080808` `#ffffff` `#a5a5a5` `#242424`。`#c7ff00` は「いま動く場所」だけ（送信ボタン、現在地、GROW、フォーカス）
+- 色：黒 `#080808`、炭色 `#121315`、白 `#ffffff`、銀 `#c3c8d0`。ほかの色は使わない。「熱狂を。」だけは銀の文字（`.heat`）
 - 書体：見出しは Archivo の幅125%・700。和文は Zen Kaku Gothic New 500 / 700。どちらもサイト内に同梱（SIL OFL）
-- 地は `tone-ink` / `tone-paper` / `tone-concrete` の3種。大きな面で切り替える
+- 地は `tone-ink`（黒）/ `tone-coal`（炭色）/ `tone-silver`（磨いた銀）の3種。黒を主役に、銀は差し込みで使う
 - ロゴ：`src/components/Logo.tsx`。支給画像から起こしたベクター。正式なデータがあれば差し替える
 
-## 画像
+## 画像と動き
 
-`src/assets/img/` と `public/video/` は、すべてBlender（Cycles）で作ったオリジナルのCGです。実在の場所・人物・実績の写真ではありません。
-同じファイル名で上書きすれば差し替わります。作り直す時は `tools/scenes.py` を使います。
+- 銀の光：`src/lib/silver.ts` の1つの式から、トップの動く背景（`Silver.tsx`、WebGL）と `src/assets/img/` の画像を作っている。写真や素材は使っていない
+- 伸び縮みするロゴ：`src/components/LogoStretch.tsx`。開いた時に1回動き、文字に触れるとその文字が伸びる
+- 端末で「視差効果を減らす」を選んでいる人には、動かさずに見せる
+
+画像を作り直す時（Playwright と esbuild が要る）：
 
 ```bash
-pip install bpy   # Python 3.13
-python tools/scenes.py towers 1600 1000 30 /絶対パス/towers.png
+node tools/silver.mjs                       # すべて
+node tools/silver.mjs src/assets/img sales  # 1枚だけ
 ```

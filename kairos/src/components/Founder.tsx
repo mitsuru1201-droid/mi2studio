@@ -1,6 +1,6 @@
 'use client'
 import Image from 'next/image'
-import chair from '@/assets/img/chair.jpg'
+import blank from '@/assets/img/blank.jpg'
 import { founder } from '@/content/site'
 import { useLang } from '@/i18n/provider'
 import { Reveal } from './Reveal'
@@ -10,7 +10,7 @@ export function Portrait({ className }: { className?: string }) {
   const real = founder.portrait
   return (
     <figure className={`relative overflow-hidden bg-graphite ${className ?? ''}`}>
-      <Image src={real ?? chair} alt={real ? t.ui.portraitAlt : ''} fill sizes="(orientation: portrait) 220vw, 100vw" quality={82} placeholder="blur" className={`object-cover ${real ? '' : 'object-[58%_50%] lg:object-[60%_50%]'}`} />
+      <Image src={real ?? blank} alt={real ? t.ui.portraitAlt : ''} fill sizes="(orientation: portrait) 220vw, 100vw" quality={82} placeholder="blur" className={`object-cover`} />
       {!real && <figcaption className="absolute bottom-0 left-0 bg-ink px-4 py-2.5 text-[13px] leading-snug">{t.ui.portraitSoon}</figcaption>}
     </figure>
   )

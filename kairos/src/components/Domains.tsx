@@ -6,7 +6,7 @@ import { services } from '@/content/services'
 import { useLang } from '@/i18n/provider'
 import { Reveal } from './Reveal'
 
-const TONE = ['bg-graphite text-paper', 'bg-concrete text-ink', 'bg-paper text-ink']
+const TONE = ['bg-graphite text-paper', 'metal text-ink', 'bg-paper text-ink']
 
 /** 事業領域を1枚で見せる図。今ある事業が認知から販売まで進み、人材の共有が下で支える */
 export function Domains({ base = '' }: { base?: string }) {
