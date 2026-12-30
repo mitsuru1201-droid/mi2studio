@@ -6,7 +6,7 @@
   --color-paper: #ffffff;
   --color-concrete: #a5a5a5;
   --color-graphite: #242424;
-  --color-signal: #c7ff00;
+  --color-signal: #ffffff; /* 強調。明るい面では黒に替わる（tone-* を参照） */
   --font-sans: 'Archivo Variable', 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
   --radius-*: initial;
   --ease-gate: cubic-bezier(0.16, 1, 0.3, 1);
@@ -29,7 +29,7 @@
     overflow-x: clip;
   }
   p, h1, h2, h3, li { word-break: auto-phrase; text-wrap: pretty; overflow-wrap: anywhere; }
-  ::selection { background: var(--color-signal); color: var(--color-ink); }
+  ::selection { background: #6f6f6f; color: #fff; }
   :focus-visible { outline: 3px solid var(--color-signal); outline-offset: 4px; }
   .tone-paper :focus-visible, .tone-concrete :focus-visible { outline-color: var(--color-ink); }
   button, summary, select { cursor: pointer; }
@@ -40,9 +40,9 @@
 }
 
 /* 地の色。ロゴと同じ「光が当たる面／影の面」の切り替えで見せる */
-@utility tone-ink { background: var(--color-ink); color: var(--color-paper); --line: rgb(255 255 255 / 0.22); --soft: rgb(255 255 255 / 0.68); }
-@utility tone-paper { background: var(--color-paper); color: var(--color-ink); --line: rgb(8 8 8 / 0.2); --soft: rgb(8 8 8 / 0.68); }
-@utility tone-concrete { background: var(--color-concrete); color: var(--color-ink); --line: rgb(8 8 8 / 0.35); --soft: rgb(8 8 8 / 0.82); }
+@utility tone-ink { background: var(--color-ink); color: var(--color-paper); --color-signal: var(--color-paper); --on-signal: var(--color-ink); --line: rgb(255 255 255 / 0.22); --soft: rgb(255 255 255 / 0.68); }
+@utility tone-paper { background: var(--color-paper); color: var(--color-ink); --color-signal: var(--color-ink); --on-signal: var(--color-paper); --line: rgb(8 8 8 / 0.2); --soft: rgb(8 8 8 / 0.68); }
+@utility tone-concrete { background: var(--color-concrete); color: var(--color-ink); --color-signal: var(--color-ink); --on-signal: var(--color-paper); --line: rgb(8 8 8 / 0.35); --soft: rgb(8 8 8 / 0.82); }
 
 @utility gutter { padding-inline: max(20px, 4vw); }
 @utility band { padding-block: clamp(88px, 13vw, 208px); }
@@ -80,9 +80,12 @@
 .go i { display: grid; place-items: center; width: 56px; height: 56px; flex: none; border: 1.5px solid currentColor; transition: background 0.3s, color 0.3s, border-color 0.3s; }
 .go svg { transition: transform 0.5s var(--ease-gate); }
 @media (hover: hover) {
-  .go:hover i { background: var(--color-signal); border-color: var(--color-signal); color: var(--color-ink); }
+  .go:hover i { background: var(--color-signal); border-color: var(--color-signal); color: var(--on-signal); }
   .go:hover svg { transform: translate(3px, -3px); }
 }
+
+/* 色を使うのはロゴと「熱狂を。」だけ。白い芯から水色、紫へ、上に抜ける */
+.heat { text-shadow: 0 -0.01em 0.03em #dcf9ff, 0 -0.05em 0.09em #78d6ff, 0 -0.13em 0.2em #a85cff, 0 -0.26em 0.36em #7026e2, 0 -0.42em 0.6em #4a12b0; }
 
 /* ヒーローのロゴ：1文字ずつ、影から光へ */
 .logo-in path { animation: letter 1.5s var(--ease-gate) both; animation-delay: calc(0.15s + var(--i) * 0.11s); }

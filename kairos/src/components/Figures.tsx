@@ -7,7 +7,7 @@ type Stage = { step: string; items: string[] }
 const EASE = [0.16, 1, 0.3, 1] as const
 const VIEW = { once: true, margin: '0px 0px -15% 0px' } as const
 
-/** 2つの点がつながり、頂点で新しいものになる。形はロゴの「Λ」 */
+/** 2つの点がつながり、頂点で新しいものになる。山の形 */
 export function Peak({ from, to, result, className, delay = 0 }: { from: string; to: string; result: string; className?: string; delay?: number }) {
   const { t } = useLang()
   const d = 'M20 268 L200 24 L380 268'

@@ -97,7 +97,7 @@ export function ContactForm({ connected }: { connected: boolean }) {
         <label htmlFor="website">Website</label>
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
-      <button type="submit" disabled={state === 'sending'} className="flex min-h-[76px] w-full items-center justify-between bg-signal px-7 text-[19px] font-bold text-ink transition-colors [font-stretch:118%] hover:bg-paper disabled:opacity-60">
+      <button type="submit" disabled={state === 'sending'} className="flex min-h-[76px] w-full items-center justify-between bg-signal px-7 text-[19px] font-bold text-ink transition-colors [font-stretch:118%] hover:bg-concrete disabled:opacity-60">
         {state === 'sending' ? c.sending : c.send}
         <ArrowUpRight aria-hidden size={28} />
       </button>

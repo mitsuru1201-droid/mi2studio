@@ -6,7 +6,7 @@ import { useLang } from '@/i18n/provider'
 
 /**
  * コンクリートの穴（セパ穴）の格子から、点が見つかり、線でつながり、
- * ロゴの「Λ」になり、上へ増えていく。4つの段階をスクロールで1枚の図にする。
+ * ひとつの山になり、上へ増えていく。4つの段階をスクロールで1枚の図にする。
  */
 const V: [number, number][] = [[150, 650], [450, 250], [750, 650], [650, 650], [450, 350], [250, 650]]
 const D = `M${V.map((v) => v.join(' ')).join('L')}Z`
@@ -30,7 +30,6 @@ function Figure({ p }: { p: MotionValue<number> }) {
   const line = useTransform(p, [0.27, 0.47], [0, 1])
   const lineOn = useTransform(p, [0.26, 0.28], [0, 1])
   const fill = useTransform(p, [0.51, 0.66], [0, 1])
-  const accent = useTransform(p, [0.76, 0.86], ['#ffffff', '#c7ff00'])
   const grid = useTransform(p, [0.5, 0.68], [0.4, 0.16])
   return (
     <svg viewBox="0 0 900 900" className="h-full max-h-full w-full" role="img" aria-label={useLang().t.figure.approach}>
@@ -38,8 +37,8 @@ function Figure({ p }: { p: MotionValue<number> }) {
         {DOTS.map((d) => isKey(d) < 0 && <circle key={d.join()} cx={d[0]} cy={d[1]} r="5" fill="#fff" />)}
       </motion.g>
       {[1, 2, 3].map((k) => <Echo key={k} p={p} k={k} />)}
-      <motion.path d={D} fill={accent} style={{ opacity: fill }} />
-      <motion.path d={D} fill="none" stroke={accent} strokeWidth="5" style={{ pathLength: line, opacity: lineOn }} />
+      <motion.path d={D} fill="#fff" style={{ opacity: fill }} />
+      <motion.path d={D} fill="none" stroke="#fff" strokeWidth="5" style={{ pathLength: line, opacity: lineOn }} />
       {V.map((v, n) => <Dot key={n} p={p} at={v} n={n} />)}
     </svg>
   )
