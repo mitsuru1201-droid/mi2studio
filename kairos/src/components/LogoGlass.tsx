@@ -12,15 +12,22 @@ import { LETTERS, LOGO_H, LOGO_W } from './Logo'
 const FIRST = 1.8 // 現れるまで（ロゴの登場を待つ）
 const BLOBS = 9
 
-/** 体をつくる玉の位置と大きさ。単位はロゴの半幅、原点はロゴ中心、y は上向き */
-function body(t: number, size: number, out: Float32Array) {
+/** 体をつくる玉の位置と大きさ。単位はロゴの半幅、原点はロゴ中心、y は上向き。edge は画面の端までの距離 */
+function body(t: number, size: number, edge: number, out: Float32Array) {
   const grow = 1 - Math.pow(1 - Math.min(t / 2.2, 1), 3)
   // 進んでは止まる、這うような歩み。両端では縮んで向きを変える
   const crawl = (lag: number) => {
     const w = 0.4 * t - 0.27 * Math.sin(1.45 * t) - lag - 1.25
     return [1.16 * Math.sin(w), 0.045 * Math.sin(w * 2.3 + 0.6) + 0.025 * Math.sin(t * 0.8 + lag * 4)]
   }
-  const put = (i: number, x: number, y: number, r: number) => out.set([x, y * size, r * size * (0.25 + 0.75 * grow)], i * 3)
+  const put = (i: number, x: number, y: number, r: number) => {
+    // 画面の端では壁に触れたように止まり、体が切れて見えないようにする
+    const wall = edge - r * size * 1.12 - 0.075
+    const from = wall - 0.22
+    const over = Math.abs(x) - from
+    const inside = over > 0 ? Math.sign(x) * (from + 0.22 * (1 - Math.exp(-over / 0.22))) : x
+    out.set([inside, y * size, r * size * (0.25 + 0.75 * grow)], i * 3)
+  }
   const stretch = 0.16 + 0.07 * Math.sin(t * 0.72)
   const radii = [0.085, 0.122, 0.138, 0.115, 0.078]
   const at = radii.map((r, i) => {
@@ -172,7 +179,7 @@ export function LogoGlass({ shown, dim }: { shown: MotionValue<number>; dim: Mot
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
     texture(gl, 0)
 
-    let raf = 0, clock = 0, last = 0, scale = 1, slow = 0, frames = 0, visible = true
+    let raf = 0, clock = 0, last = 0, scale = 1, spent = 0, frames = 0, visible = true, stopped = false
     let source: HTMLImageElement | HTMLVideoElement | null = null
 
     const draw = (now: number) => {
@@ -180,20 +187,19 @@ export function LogoGlass({ shown, dim }: { shown: MotionValue<number>; dim: Mot
       const gap = last ? now - last : 16
       last = now
       if (shown.get() < 0.02) return
-      clock += Math.min(gap, 50) / 1000
+      clock += Math.min(gap, 100) / 1000
 
       const beat = clock - FIRST
       if (beat < 0) return
 
-      // 重い端末では解像度を落とし、それでも重ければやめる
+      // 省電力などの毎秒30コマは正常。それより遅い時だけ解像度を落とし、ほとんど動かない端末でだけ消す
       frames++
-      if (gap > 30) slow++
+      spent += Math.min(gap, 400)
       if (frames === 40) {
-        if (slow > 20) {
-          if (scale <= 0.5) return stop()
-          scale -= 0.25
-        }
-        frames = slow = 0
+        const mean = spent / frames
+        if (scale > 0.5 && mean > 42) scale -= 0.25
+        else if (scale <= 0.5 && mean > 160) return stop()
+        frames = spent = 0
       }
 
       const box = canvas.getBoundingClientRect()
@@ -229,8 +235,8 @@ export function LogoGlass({ shown, dim }: { shown: MotionValue<number>; dim: Mot
       gl.uniform1f(U.h, H)
       gl.uniform1f(U.dim, dim.get())
       gl.uniform1f(U.t, beat + 1)
-      const size = innerWidth < 1024 ? 1.4 : 1
-      body(beat, size, blobs)
+      const size = innerWidth < 1024 ? 1.18 : 1
+      body(beat, size, innerWidth / mark.width, blobs)
       gl.uniform3fv(U.b, blobs)
       gl.uniform1f(U.size, size)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
@@ -238,12 +244,13 @@ export function LogoGlass({ shown, dim }: { shown: MotionValue<number>; dim: Mot
     const stop = () => {
       cancelAnimationFrame(raf)
       raf = 0
-      canvas.hidden = true
+      stopped = true
+      canvas.style.opacity = '0' // ふっと消す
     }
     const toggle = () => {
       cancelAnimationFrame(raf)
       last = 0
-      raf = visible && !canvas.hidden ? requestAnimationFrame(draw) : 0
+      raf = visible && !stopped ? requestAnimationFrame(draw) : 0
     }
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; toggle() })
     io.observe(canvas)
@@ -256,5 +263,5 @@ export function LogoGlass({ shown, dim }: { shown: MotionValue<number>; dim: Mot
     }
   }, [still, shown, dim])
 
-  return <canvas ref={ref} aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[max(300px,48vw)] max-h-svh w-screen -translate-x-1/2 -translate-y-1/2" />
+  return <canvas ref={ref} aria-hidden className="pointer-events-none absolute left-1/2 transition-opacity duration-1000 top-1/2 h-[max(300px,48vw)] max-h-svh w-screen -translate-x-1/2 -translate-y-1/2" />
 }
