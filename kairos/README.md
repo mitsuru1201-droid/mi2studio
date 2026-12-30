@@ -46,7 +46,7 @@ CMSに移す時は、`src/content/` の配列をCMSの取得処理に置き換�
 ## 画像と動き
 
 - 銀の光：`src/lib/silver.ts` の1つの式から、トップの動く背景（`Silver.tsx`、WebGL）と `src/assets/img/` の画像を作っている。写真や素材は使っていない
-- 伸び縮みするロゴ：`src/components/LogoStretch.tsx`。開いた時に1回動き、文字に触れるとその文字が伸びる
+- ロゴ：`src/components/Logo.tsx`。お預かりした画像から起こした形で、動かさない
 - 端末で「視差効果を減らす」を選んでいる人には、動かさずに見せる
 
 画像を作り直す時（Playwright と esbuild が要る）：

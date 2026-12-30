@@ -5,7 +5,7 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import wide from '@/assets/img/hero.jpg'
 import tall from '@/assets/img/hero-m.jpg'
 import { useLang } from '@/i18n/provider'
-import { LogoStretch } from './LogoStretch'
+import { Logo } from './Logo'
 import { Silver } from './Silver'
 
 /** 動く光の後ろに敷く静止画。最初に見え、動かせない環境ではそのまま残る */
@@ -32,7 +32,6 @@ export function Hero() {
   const lift = useTransform(p, [0, 0.18], ['0%', '-14%'])
   const logo = useRef<HTMLHeadingElement>(null)
   const words = useRef<HTMLDivElement>(null)
-  const kick = useRef(0)
   // 光が避ける場所を、ロゴから文章へ移す。「熱狂を。」で一気に強くなる
   const turn = useTransform(p, [0.1, 0.24], [0, 1])
   const heat = useTransform(p, [0.1, 0.22, 0.75, 0.84], [0, -0.3, -0.3, 1])
@@ -52,16 +51,16 @@ export function Hero() {
     <section ref={ref} className="tone-ink relative h-[380svh]" aria-label="KAIROS">
       <div className="sticky top-0 h-svh min-h-[520px] overflow-hidden">
         <Still />
-        <Silver logo={logo} words={words} turn={turn} heat={heat} kick={kick} />
+        <Silver logo={logo} words={words} turn={turn} heat={heat} />
 
         <motion.div className="gutter absolute inset-0 flex flex-col items-center justify-center pb-[6svh]" style={{ opacity: first, y: lift, visibility: firstOff }}>
           <div className="relative w-full max-w-[1240px] lg:w-[74vw]">
-            <h1 ref={logo}><LogoStretch kick={kick} className="block h-auto w-full" /></h1>
+            <h1 ref={logo}><Logo title="KAIROS" className="block h-auto w-full" /></h1>
           </div>
-          <p lang="en" className="after-logo tracked relative mt-[clamp(18px,2.4vw,40px)] text-center text-[clamp(10.5px,2.95vw,14px)] lg:text-[clamp(14px,1.25vw,20px)]">HUMAN CONNECTION CREATIVITY</p>
+          <p lang="en" className="tracked relative mt-[clamp(18px,2.4vw,40px)] text-center text-[clamp(10.5px,2.95vw,14px)] lg:text-[clamp(14px,1.25vw,20px)]">HUMAN CONNECTION CREATIVITY</p>
         </motion.div>
 
-        <motion.div className="gutter after-logo absolute inset-x-0 bottom-0 grid grid-cols-[1fr_auto] items-end gap-6 pb-8 lg:grid-cols-3 lg:pb-11" style={{ visibility: firstOff }}>
+        <motion.div className="gutter absolute inset-x-0 bottom-0 grid grid-cols-[1fr_auto] items-end gap-6 pb-8 lg:grid-cols-3 lg:pb-11" style={{ visibility: firstOff }}>
           <motion.p style={{ opacity: first }} className="text-[clamp(20px,5.8vw,28px)] font-bold leading-[1.3] lg:text-[clamp(22px,1.9vw,36px)]">{t.hero.map((l) => <span key={l} className="inline-block">{l}{lang === 'ja' || lang === 'zh' ? '' : '\u00a0'}</span>)}</motion.p>
           <motion.div style={{ opacity: first }} className="row-span-2 flex flex-col items-center gap-3 lg:row-auto">
             <span className="sr-only">{t.ui.scroll}</span>

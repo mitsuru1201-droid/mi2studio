@@ -103,8 +103,6 @@
 @keyframes shine { to { background-position: 100% 0; } }
 @media (forced-colors: active) { .heat { color: CanvasText; } }
 
-.after-logo { animation: after 0.7s 0.25s ease-out both; }
-@keyframes after { from { opacity: 0; } }
 .cue::after { content: ''; position: absolute; inset: 0; background: var(--color-signal); animation: cue 2.4s var(--ease-gate) infinite; }
 @keyframes cue { 0% { transform: translateY(-101%); } 55% { transform: none; } 100% { transform: translateY(101%); } }
 

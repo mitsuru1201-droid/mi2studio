@@ -9,9 +9,9 @@ type Box = [number, number, number, number]
  * トップで流れ続ける銀の光。描けない環境では、後ろの静止画がそのまま見える。
  * logo と words の位置を毎回測り、その後ろだけ黒に沈める（turn が 0 でロゴ、1 で文章）
  */
-export function Silver({ logo, words, turn, heat, kick }: {
+export function Silver({ logo, words, turn, heat }: {
   logo: RefObject<HTMLElement | null>; words: RefObject<HTMLElement | null>
-  turn: MotionValue<number>; heat: MotionValue<number>; kick: RefObject<number>
+  turn: MotionValue<number>; heat: MotionValue<number>
 }) {
   const ref = useRef<HTMLCanvasElement>(null)
   const still = useReducedMotion()
@@ -49,9 +49,8 @@ export function Silver({ logo, words, turn, heat, kick }: {
       const gap = last ? now - last : 16
       last = now
       const dt = Math.min(gap, 100) / 1000
-      const goal = heat.get() + kick.current
+      const goal = heat.get()
       k += (goal - k) * Math.min(1, dt * (goal > k ? 6 : 1.8))
-      kick.current = Math.max(0, kick.current - dt * 0.55)
       t += dt
       flow += dt * (0.055 + Math.max(0, k) * 0.6)
       // 重い端末では、止めずに細かさだけ下げる
@@ -87,7 +86,7 @@ export function Silver({ logo, words, turn, heat, kick }: {
       offs.forEach((f) => f())
       silver.free()
     }
-  }, [still, logo, words, turn, heat, kick])
+  }, [still, logo, words, turn, heat])
 
   return <canvas ref={ref} aria-hidden className={`absolute inset-0 h-full w-full transition-opacity duration-1000 ${on ? '' : 'opacity-0'}`} />
 }
