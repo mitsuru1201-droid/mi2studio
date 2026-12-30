@@ -4,9 +4,8 @@ import { Peak, Reach } from '@/components/Figures'
 import { Go } from '@/components/Links'
 import { Closing, PageHead } from '@/components/PageHead'
 import { Lines, Reveal } from '@/components/Reveal'
+import { Words } from '@/components/Words'
 import { useLang } from '@/i18n/provider'
-
-const WORDS = ['HUMAN', 'AI', 'FERVOR']
 
 export default function About() {
   const { t, to } = useLang()
@@ -29,14 +28,7 @@ export default function About() {
         </Reveal>
       </section>
 
-      <section className="tone-silver" aria-label={t.hero.join(' ')}>
-        {a.words.map((w, i) => (
-          <Reveal key={w.lead} className="gutter grid gap-5 border-b hair py-14 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-[5vw] lg:py-24">
-            <h2 lang="en" className="display display-xl lg:text-[clamp(64px,7.2vw,146px)]">{WORDS[i]}</h2>
-            <div><p className="lead">{w.lead}</p><p className="mt-3">{w.text}</p></div>
-          </Reveal>
-        ))}
-      </section>
+      <Words />
 
       <section className="tone-ink grid lg:min-h-svh lg:grid-cols-2">
         <div className="gutter flex flex-col justify-center py-20 lg:py-36">

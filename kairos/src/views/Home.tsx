@@ -12,6 +12,7 @@ import { useLang } from '@/i18n/provider'
 import { Partners } from '@/components/Partners'
 import { ProjectIndex } from '@/components/ProjectIndex'
 import { Lines, Reveal } from '@/components/Reveal'
+import { Words } from '@/components/Words'
 import { founder } from '@/content/site'
 
 export default function Home({ connected }: { connected: boolean }) {
@@ -32,6 +33,8 @@ export default function Home({ connected }: { connected: boolean }) {
           </Reveal>
         </div>
       </section>
+
+      <Words brief />
 
       <section aria-labelledby="what">
         <div className="tone-ink gutter flex flex-col gap-8 pb-14 pt-24 lg:flex-row lg:items-end lg:justify-between lg:pb-20 lg:pt-44">
