@@ -64,6 +64,26 @@ python3 geo/tracking/make_sheet.py --industry 歯科医院 --shop "さくら歯�
 
 1回の質問と記録で1〜2分として、無料診断（40回）は1店で約1時間、週次（128回）は1店で約3〜4時間。週次を手作業で続けるのは2〜3店が限度なので、契約が増えたら聞く作業をAPIで自動にする（下の「次の段階」）。
 
+### APIで自動で聞く（Claude・Gemini、2027-01-01追加）
+
+ChatGPTとPerplexityは今まで通り手で聞く。ClaudeとGeminiは、次のスクリプトで記録用紙の空欄を埋められる。
+
+```
+pip install -r tracking/requirements.txt
+python tracking/ask_claude.py --in clients/店/日付_free.csv --city 鎌倉 --alias Sereina --dry-run   # 聞く質問の確認（無料）
+python tracking/ask_claude.py --in clients/店/日付_free.csv --city 鎌倉 --alias Sereina --limit 1  # 1問だけ試す
+python tracking/ask_gemini.py --in clients/店/日付_free.csv --alias Sereina
+```
+
+- 認証：Claudeは `ant auth login`（ブラウザでサインイン）か環境変数 `ANTHROPIC_API_KEY`。ant CLI：https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart 。Geminiは Google AI Studio で作ったキーを `GEMINI_API_KEY` に入れる
+- 聞き方：Claudeは `claude-opus-5-6`（考える深さ medium）にウェブ検索をつけ、位置を日本（`--city` があればその市）にする。Geminiは `gemini-flash-latest` にGoogle検索をつける。どちらも `--model` で変えられる。Claudeが回答を断ったときは、別のClaudeモデルが代わりに答える設定にしてあり、答えたモデルはメモ欄に残る
+- 書き込むもの：回答全文、検索、引用元、推薦店、自店順位、自店言及。推薦店・順位・言及はClaudeが回答から抜き出した**下書き**で、メモ欄に「API自動・抜き出しは下書き」と入る。正確性の質問の「判定」は人が入れる
+- 競合A：【競合A…】の入った質問は後回しにし、最初の推薦の質問で1位に推された店（自店以外）を自動で差し込んでから聞く
+- 途中で止まっても、1問ごとに保存しているので、もう一度実行すれば空欄の続きから聞く
+- 費用：`記録用紙.csv.cost.csv` に1問ごとの推定費用（USD）を記録する。Claudeは公開価格（`geo_extract.py` の料金表）とトークン数・検索回数から計算する。Geminiはトークン数だけをメモ欄に残す
+- **APIの答えは画面の答えと同じにはならない**（検索の仕方・位置情報・モデルの版が違う）。最初の数週は、手で聞いた結果と並べて差を確かめ、レポートにも「API経由で計測」と書く
+- 記入していない行（例：まだ手で聞いていないChatGPT）は、レポートと週次の集計から外す。0点としては数えない
+
 ## 3. 無料診断のレポートを作る
 
 店ごとに `client.json` を1つ作る（見本：`example/client.json`）。
@@ -106,5 +126,5 @@ python3 geo/tracking/weekly.py geo/clients/sakura/*_weekly.csv --out geo/clients
 
 ## 次の段階（まだ作っていない）
 
-- **聞く作業の自動化**：各社のAPIで同じ質問を投げ、記録用紙を埋める。APIの答えは画面で使うAIと同じにならない（検索の有無、位置情報、モデルの版が違う）ので、最初の数週は手作業と並べて差を確かめる。APIキーと利用料が要る
+- **聞く作業の自動化（残り）**：ChatGPT（OpenAI）とPerplexityのAPI。ClaudeとGeminiは上の「APIで自動で聞く」で済み
 - **Googleスプレッドシート連携**：今はCSVで書き出して戻す

@@ -26,6 +26,13 @@ def load(records_path):
     if any(r["回"] not in ("", "1") for r in rows):
         warn("2回目以降の記録はレポートでは使いません（週次の集計は weekly.py で）")
         rows = [r for r in rows if r["回"] in ("", "1")]
+    blank = [r for r in rows if not any(r[k].strip() for k in ("回答全文", "自店順位", "自店言及", "推薦店", "判定"))]
+    if blank:
+        left = sorted({r["モデル"] for r in blank})
+        warn(f"まだ記入していない行が{len(blank)}行あるので外しました（{', '.join(left)}）。0点としては数えません")
+        rows = [r for r in rows if r not in blank]
+        if not rows:
+            die("記入済みの行がありません")
     for r in rows:
         if "【競合A" in r["質問文"]:
             die(f"{r['質問ID']}：質問文の【競合A…】が置き換えられていません")

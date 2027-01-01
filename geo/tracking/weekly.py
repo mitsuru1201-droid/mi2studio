@@ -17,6 +17,10 @@ def main():
     a = ap.parse_args()
 
     rows = [r for p in a.records for r in read_csv(p)]
+    blank = [r for r in rows if not any(r[k].strip() for k in ("回答全文", "自店順位", "自店言及", "推薦店", "判定"))]
+    if blank:
+        warn(f"まだ記入していない行が{len(blank)}行あるので外しました。0点としては数えません")
+        rows = [r for r in rows if r not in blank]
     shops = {r["顧客"] for r in rows}
     if len(shops) != 1:
         die(f"1店ずつ集計してください（入っていた店：{', '.join(sorted(shops))}）")
