@@ -23,3 +23,10 @@ Same faces, hair and outfits in every shot. Her single red hair streak is on her
 [00:12-00:13] Shot 13: from far below, he smashes up through the ceiling like paper and becomes a tiny black silhouette against a huge round cream moon; torn cream paper scraps rain down.
 [00:13-00:15] Shot 14: low heroic angle sweeping half around the fighter, her leg still raised high, paper scraps falling; she lowers her leg and the frame is swallowed by plain solid black ink.
 ```
+
+## 生成結果と通し版4（2027-01-01、67.5クレジット）
+- ジョブID：466298e4-fb8f-4f9c-ba07-9b2d7a5f6413。14カットすべて出た。手足の崩れは見当たらない
+- 使った秒数：0–2.25、2.54–7.92 → Happy Wanのボス（23e9119a）4.29–5.04 → 8.38–11.38、11.58–14.92 → 「完」1.4秒
+- 手のひらで止める場面は、Seedance版だと拳が顔に重なり殴られたように見えるため、横から見た既存カットを0.75秒挟んだ
+- 通し版4：36.8秒、720×1280、24fps、−14.1 LUFS、最大 −0.9 dBTP
+- 店の床と壁は生成り色が残り、指定した「黒地に白線」にはなりきっていない
