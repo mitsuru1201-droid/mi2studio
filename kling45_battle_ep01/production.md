@@ -1,6 +1,6 @@
 # 歌舞伎町 格闘アニメ ep01 制作記録
 
-状態：台本 v2 承認済み（2027-01-02 JST）。カラー清書2枚まで生成済み、**マスター承認待ち**。動画は未生成。
+状態：台本 v3（結末を続きものに変更、**承認待ち**。Shot 1〜22はv2のまま承認済み）。マスター4枚承認済み。G1の1回目を生成中。
 
 - モデル：Kling 4.5 Preview（Higgsfield、Precision、9:16、36秒）
 - 前の台本の全文は手元に無い。指示書の山場6点とShot 18〜20の実例、旧バー版の映像をもとに組み直した
@@ -9,6 +9,10 @@
 ## 芯になる仕掛け
 
 左手に缶を1本持ったまま、右手と足だけで3人を片づける。ボスに缶を潰されて、初めて両手が空く。ボスの拳を止めるのは、缶を持っていた左手。
+
+## 続きものの引き（v3）
+
+最後に謎の人物 STRANGER を黒い影だけで出す。髪に主人公と同じ赤い筋が1本ある。冒頭で瞬きもしなかった主人公が、初めて動揺して終わる。正体は決めていない。顔を出す回までにマスター画像を作る。「つづく」の文字は生成せず、編集で載せる。
 
 ## ショットリスト
 
@@ -36,9 +40,10 @@
 | 20 | 26.1–27.7 | 静止。缶を持っていた左の掌で、拳が止まる | 固定・静止 |
 | 21 | 27.7–28.9 | 指が1本ずつ拳を握り込む | 拳の周りを速く回る |
 | 22 | 28.9–30.5 | 真上への蹴り上げ。ボスがネオンの間を垂直に飛ぶ | 見上げて追う |
-| 23 | 30.5–32.5 | 満月の前に、ボスの黒い影が小さく止まる | 固定・スロー |
-| 24 | 32.5–34.3 | Shot 1と同じ構図。新しい缶が落ち、左手で受ける | 固定 |
-| 25 | 34.3–36.0 | カメラを見る。黒い墨が四辺から閉じる。缶を開ける音 | 固定 |
+| 23 | 30.5–31.9 | 満月の前をボスの黒い影が横切り、画面の外へ落ちる | 固定・スロー |
+| 24 | 31.9–33.1 | Shot 1と同じ構図。新しい缶が落ち、左手で受ける | 固定 |
+| 25 | 33.1–34.6 | 静止。屋上の月の前に、黒い影だけの謎の人物。長い髪に、主人公と同じ赤い筋が1本 | 見上げ・固定 |
+| 26 | 34.6–36.0 | 主人公が初めて目を見開く。黒い墨が閉じ、画面の外で缶が落ちる音 | 固定 |
 
 ## 参照画像
 
@@ -46,8 +51,8 @@
 |---|---|---|
 | image_1 | FIGHTER `4f20ec8c-27a7-4c5d-994e-c7d2de78a56b` | マスター承認済み |
 | image_2 | BOSS `d1c32f1b-67c0-4cde-9ff0-36353da20143` | マスター承認済み |
-| image_3 | 手下3人・カラー版 `e5a3d955-0dc3-436f-93dc-6230e2cbe577`（元の線画 `dad6acbb-7c3e-4ac0-9360-e74be2a02c89`） | 承認待ち |
-| image_4 | 歌舞伎町の路地・カラー版 `2992e1c8-32af-4468-80ee-81584c18f3dd` | 承認待ち |
+| image_3 | 手下3人・カラー版 `e5a3d955-0dc3-436f-93dc-6230e2cbe577`（元の線画 `dad6acbb-7c3e-4ac0-9360-e74be2a02c89`） | マスター承認済み |
+| image_4 | 歌舞伎町の路地・カラー版 `2992e1c8-32af-4468-80ee-81584c18f3dd` | マスター承認済み |
 | image_5〜6 | キーカット（任意） | 未作成 |
 
 ## 本編プロンプト（36秒）
@@ -60,7 +65,7 @@ Style: Japanese fashion-illustration manga, 2D animation, vertical 9:16. Bold bl
 <<<image_3>>> = three henchmen, left to right: GIANT (bald, huge, mustard double-breasted suit), COAT (tall, thin, purple long coat), HAT (short, bearded, olive jacket, brown hat).
 <<<image_4>>> = LOCATION: the Kabukicho alley, with one plain vending machine, one steel shutter, one iron door at the far end, paper lanterns, blank signs.
 
-RULES: Exactly one FIGHTER, one GIANT, one COAT, one HAT, one BOSS. The plain white can stays in FIGHTER's LEFT hand from Shot 2 to Shot 14. In Shot 15 it leaves her hand. A new can appears only in Shot 24. A fallen person never gets up. Bodies fly in the direction they were hit. BOSS first appears in Shot 16. Costume colours never swap between people. No dialogue, no lip movement, no blood, no text, no logo, no music.
+RULES: Exactly one FIGHTER, one GIANT, one COAT, one HAT, one BOSS. The plain white can stays in FIGHTER's LEFT hand from Shot 2 to Shot 14. In Shot 15 it leaves her hand. A new can appears only in Shot 24. STRANGER appears only in Shot 25, always as a solid black silhouette. A fallen person never gets up. Bodies fly in the direction they were hit. BOSS first appears in Shot 16. Costume colours never swap between people. No dialogue, no lip movement, no blood, no text, no logo, no music.
 
 Shot 1 (0.0-1.5s): Medium shot, front. GIANT (mustard suit)'s fist smashes into the plain vending machine right beside <<<image_1>>> FIGHTER (turquoise and cobalt blouson)'s head. The metal caves in. She does not blink. Camera locked. Sound: one huge metal crunch.
 Shot 2 (1.5-2.7s): Close-up insert. One plain white can drops into the tray of the broken vending machine and <<<image_1>>> FIGHTER (turquoise and cobalt blouson)'s LEFT hand closes around it. Slow push-in. Sound: a single can clunk in silence.
@@ -84,9 +89,10 @@ Shot 19 (25.3-26.1s): POV of the fighter. <<<image_2>>> BOSS (vermilion suit)'s 
 Shot 20 (26.1-27.7s): Medium shot. Complete stillness. The fist is stopped dead in <<<image_1>>> FIGHTER (turquoise and cobalt blouson)'s open LEFT palm, the hand that held the can. A ring of ink drops hangs in the air. Camera locked. Sound: single deep impact, then silence.
 Shot 21 (27.7-28.9s): Extreme close-up. <<<image_1>>> FIGHTER (turquoise and cobalt blouson)'s fingers close one by one around <<<image_2>>> BOSS (vermilion suit)'s fist. Fast orbit around the held fist. Sound: leather creak.
 Shot 22 (28.9-30.5s): Worm's-eye, straight up. <<<image_1>>> FIGHTER (turquoise and cobalt blouson) drives one vertical kick up under <<<image_2>>> BOSS (vermilion suit)'s chin. He shoots straight up between the neon signs. Camera tilts up with him. Sound: one cannon-like hit.
-Shot 23 (30.5-32.5s): Extreme wide. <<<image_2>>> BOSS (vermilion suit) hangs as a small black silhouette in front of a huge full moon above the alley. Camera locked, very slow. Sound: everything drops out, only wind.
-Shot 24 (32.5-34.3s): Medium shot, same framing as Shot 1. <<<image_1>>> FIGHTER (turquoise and cobalt blouson) stands by the broken vending machine. A new plain white can drops out and her left hand catches it. Camera locked. Sound: a single can clunk.
-Shot 25 (34.3-36.0s): Close-up. <<<image_1>>> FIGHTER (turquoise and cobalt blouson) looks straight into the lens, calm. Solid black brush ink closes in from all four edges until the frame is fully black. Camera locked. Sound: a can tab opens, then silence.
+Shot 23 (30.5-31.9s): Extreme wide. <<<image_2>>> BOSS (vermilion suit) is a small black silhouette crossing in front of a huge full moon above the alley, then drops out of frame. Camera locked, slow motion. Sound: everything drops out, only wind.
+Shot 24 (31.9-33.1s): Medium shot, same framing as Shot 1. <<<image_1>>> FIGHTER (turquoise and cobalt blouson) stands by the broken vending machine. A new plain white can drops out and her left hand catches it. Camera locked. Sound: a single can clunk.
+Shot 25 (33.1-34.6s): Worm's-eye wide, looking up. Complete stillness. STRANGER stands on the rooftop edge in front of the full moon: a slim, solid black silhouette with long loose hair moving in the wind and one single red streak. No face visible. Camera locked. Sound: wind, one low hum.
+Shot 26 (34.6-36.0s): Extreme close-up. <<<image_1>>> FIGHTER (turquoise and cobalt blouson)'s eyes widen for the first time. Solid black brush ink closes in from all four edges until the frame is fully black. Camera locked. Sound: a can hits wet asphalt off screen, then silence.
 
 Total duration 36 seconds.
 ```
