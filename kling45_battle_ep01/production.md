@@ -1,48 +1,42 @@
 # 歌舞伎町 格闘アニメ ep01 制作記録
 
-状態：台本 v4（ボスと最初から一騎打ち、**承認待ち**）。動画の生成は止めている。v3は `production_v3.md` に残してある。
+状態：台本 v5（20秒・ボスと一騎打ち・場所が変わる高速版、**承認待ち**）。動画の生成は止めている。旧版は `production_v3.md`（手下戦・36秒）と `production_v4.md`（一騎打ち・36秒）。
 
-- モデル：Kling 4.5 Preview（Higgsfield、Precision、9:16、36秒）
-- 手下3人は今回出ない。カラーマスターは残しておく
-- G1の1回目で、板の上を走る動きと背負い投げは成功した。v4ではどちらもボス相手に使う
+- モデル：Kling 4.5 Preview（Higgsfield、Precision、9:16、20秒）
+- 手下3人は今回出ない
 
 ## 芯になる仕掛け
 
-左手に缶を持ったまま遊ぶように戦う主人公が、缶を潰されて本気になる。前半は余裕、中盤でボスが逆転、終盤で缶を持っていた左手が拳を止める。
+路地裏 → 大通り → ビルの壁 → 屋上 → 落下 → 大通り、と止まらずに場所が変わる。止まるのはShot 13の1回だけ。缶を潰された左手が、ボスの拳を止める。
 
-## 続きものの引き（v3）
+## 続きものの引き
 
-最後に謎の人物 STRANGER を黒い影だけで出す。髪に主人公と同じ赤い筋が1本ある。冒頭で瞬きもしなかった主人公が、初めて動揺して終わる。正体は決めていない。顔を出す回までにマスター画像を作る。「つづく」の文字は生成せず、編集で載せる。
+最後に謎の人物 STRANGER を黒い影だけで出す。髪に主人公と同じ赤い筋が1本ある。立っているのは、さっきまで2人が戦っていた屋上。缶を落としたのもこの人物。冒頭で瞬きもしなかった主人公が、初めて動揺して終わる。正体は決めていない。顔を出す回までにマスター画像を作る。「つづく」の文字は生成せず、編集で載せる。
 
 ## ショットリスト
 
-| # | 秒 | 動き | カメラ |
-|---|---|---|---|
-| 1 | 0.0–1.5 | ボスの拳が、主人公の顔のすぐ横の自販機を潰す。主人公は瞬きもしない | 固定 |
-| 2 | 1.5–2.7 | 壊れた自販機から白い缶が1本落ちる。左手で取る | ゆっくり寄る |
-| 3 | 2.7–4.0 | 静止。拳を自販機に埋めたまま見下ろすボスと、缶を持って見上げる主人公 | 固定・静止 |
-| 4 | 4.0–5.6 | ボスの連打。主人公は足を動かさず、首の傾きだけで全部かわす | 固定 |
-| 5 | 5.6–7.2 | ボスの大きな回し蹴り。その脚の下を、膝で滑り抜ける。缶は水平のまま | 低い位置で並走 |
-| 6 | 7.2–8.4 | 空振りした蹴りが、シャッターを真っ二つに折り曲げる | 固定 |
-| 7 | 8.4–9.7 | ボスが壁から無地の看板を引きはがし、横なぎに振る | 一気に寄る |
-| 8 | 9.7–11.2 | 振られた看板に飛び乗り、その上を3歩走ってボスへ向かう | 並走・傾いた画 |
-| 9 | 11.2–12.7 | 看板から跳んで、回転かかと蹴りがボスの顎に入る。ボスは倒れない | 蹴った方向へ振る |
-| 10 | 12.7–14.5 | 静止。ボスがゆっくり顔を戻し、袖口を直す。まるで効いていない | ごくゆっくり寄る |
-| 11 | 14.5–15.8 | ボスが地面を踏み抜く。ネオン色の水の壁が立ち、姿が消える | 固定 |
-| 12 | 15.8–17.1 | 水の壁から手が飛び出し、主人公の左手から缶を弾き飛ばす | 固定 |
-| 13 | 17.1–18.5 | 転がった缶を、ボスの黒い靴が踏み潰す | 地面すれすれ・固定 |
-| 14 | 18.5–20.1 | 重い一発。防いだまま路地の奥まで飛ばされ、背中で鉄扉がへこむ | 後退に合わせる |
-| 15 | 20.1–21.7 | 静止。主人公の目だけが上がり、細くなる。初めて両手が空いた | ごくゆっくり寄る |
-| 16 | 21.7–23.2 | 真上から。路地の両端から2人が走り、水しぶきの線が一直線に近づく | 真上・固定 |
-| 17 | 23.2–24.0 | 拳が画面いっぱいに迫る | 固定・主観 |
-| 18 | 24.0–25.8 | 静止。缶を持っていた左の掌で、拳が止まる | 固定・静止 |
-| 19 | 25.8–26.9 | 指が1本ずつ拳を握り込む | 拳の周りを速く回る |
-| 20 | 26.9–28.7 | その腕のまま背負い投げ。巨体が頭上に大きな弧を描く | 弧に沿って回り込む |
-| 21 | 28.7–30.5 | 地面に落ちる前に、真上へ蹴り上げる。ボスがネオンの間を垂直に飛ぶ | 見上げて追う |
-| 22 | 30.5–31.9 | 満月の前をボスの黒い影が横切り、画面の外へ落ちる | 固定・スロー |
-| 23 | 31.9–33.1 | Shot 1と同じ構図。新しい缶が落ち、左手で受ける | 固定 |
-| 24 | 33.1–34.6 | 静止。屋上の月の前に、黒い影だけの謎の人物。長い髪に、主人公と同じ赤い筋が1本 | 見上げ・固定 |
-| 25 | 34.6–36.0 | 主人公が初めて目を見開く。黒い墨が閉じ、画面の外で缶が落ちる音 | 固定 |
+| # | 秒 | 場所 | 動き | カメラ |
+|---|---|---|---|---|
+| 1 | 0.0–1.1 | 路地裏 | ボスの拳が顔のすぐ横の自販機を潰す。主人公は瞬きもしない | 固定 |
+| 2 | 1.1–1.8 | 路地裏 | 飛び出した白い缶を、左手でつかむ | 固定 |
+| 3 | 1.8–2.8 | 路地裏 | ボスの高速連打。下がりながら全部かわす。缶は水平のまま | 高速で並走 |
+| 4 | 2.8–3.8 | 路地裏→大通り | ボスの体当たり。シャッターを突き破り、2人とも大通りへ飛び出す | 固定 |
+| 5 | 3.8–4.9 | 大通り | ボスが無地の立て看板を引き抜き、横なぎに振る | 一気に寄る |
+| 6 | 4.9–5.9 | 大通り | その看板に飛び乗り、上を3歩走ってボスへ突っ込む | 並走・傾いた画 |
+| 7 | 5.9–6.8 | 大通り | 回転かかと蹴りが顎に入る。ボスは倒れない | 蹴りに合わせて振る |
+| 8 | 6.8–7.8 | 大通り→壁 | ボスが足首をつかみ、ビルに沿って真上へ放り投げる | 見上げて追う |
+| 9 | 7.8–8.9 | ビルの壁 | 主人公が壁を駆け上がり、ボスが窓を踏み割りながら真後ろを追う | 壁に沿って並走 |
+| 10 | 8.9–9.9 | 屋上 | 満月の屋上。ボスが空から降ってきて、床が円形に割れる | 固定 |
+| 11 | 9.9–10.7 | 屋上 | ボスが左手の缶を奪い、一握りで潰す | 固定 |
+| 12 | 10.7–11.4 | 屋上 | 拳が画面いっぱいに迫る | 固定・主観 |
+| 13 | 11.4–12.6 | 屋上 | この動画で唯一の静止。缶を持っていた左の掌で、拳が止まる | 固定・静止 |
+| 14 | 12.6–13.7 | 屋上 | その腕のまま背負い投げ。巨体が満月を横切り、屋上の外へ | 弧に沿って回り込む |
+| 15 | 13.7–14.8 | 落下 | 主人公も飛び降りる。ネオンの間を真っ逆さまに落ちながら打ち合う | 一緒に落ちる |
+| 16 | 14.8–15.8 | 落下 | かかとを胸に叩き込む。ボスがはるか下の道路へ撃ち出される | 見下ろし・固定 |
+| 17 | 15.8–16.7 | 大通り | 道路に激突。ネオン色の水が輪になって跳ね上がる | 固定 |
+| 18 | 16.7–17.8 | 大通り | 急に静か。立つ主人公の左手に、はるか上から新しい白い缶が落ちてくる | 固定 |
+| 19 | 17.8–19.0 | 屋上 | さっきまで戦っていた屋上に、黒い影だけの謎の人物。髪に、主人公と同じ赤い筋が1本 | 見上げ・固定 |
+| 20 | 19.0–20.0 | 大通り | 主人公が初めて目を見開く。黒い墨が閉じ、画面の外で缶が落ちる音 | 固定 |
 
 ## 参照画像
 
@@ -50,69 +44,53 @@
 |---|---|---|
 | image_1 | FIGHTER `4f20ec8c-27a7-4c5d-994e-c7d2de78a56b` | マスター承認済み |
 | image_2 | BOSS `d1c32f1b-67c0-4cde-9ff0-36353da20143` | マスター承認済み |
-| image_3 | 歌舞伎町の路地・カラー版 `2992e1c8-32af-4468-80ee-81584c18f3dd` | マスター承認済み |
+| image_3 | 路地裏 `2992e1c8-32af-4468-80ee-81584c18f3dd` | マスター承認済み |
+| image_4 | 大通り | 未作成 |
+| image_5 | 屋上 | 未作成 |
 
-## 本編プロンプト（36秒）
+## 本編プロンプト（20秒）
 
 ```text
-Style: Japanese fashion-illustration manga, 2D animation, vertical 9:16. Bold black ink outlines, solid ink masses, flat colour, no gradients. Night alley with wet asphalt, deep navy sky, magenta and amber neon as blank colour shapes, always darker and less saturated than the characters. Sound effects only.
+Style: Japanese fashion-illustration manga, 2D animation, vertical 9:16. Bold black ink outlines, solid ink masses, flat colour, no gradients. Kabukicho at night, wet asphalt, deep navy sky, magenta and amber neon as blank colour shapes, always darker and less saturated than the characters. Sound effects only. Very fast pace, hard cuts, strong speed lines.
 
 <<<image_1>>> = FIGHTER: silver bob hair, one red streak on her own right side, turquoise and cobalt blouson, black trousers.
 <<<image_2>>> = BOSS: slicked black hair, scarred cheek, vermilion double-breasted suit, black shirt.
-<<<image_3>>> = LOCATION: the Kabukicho alley, with one plain vending machine, one steel shutter, one iron door at the far end, paper lanterns, blank signs.
+<<<image_3>>> = ALLEY: narrow Kabukicho back alley, one plain vending machine, one steel shutter.
+<<<image_4>>> = STREET: wide empty Kabukicho street between tall buildings, blank neon signs.
+<<<image_5>>> = ROOFTOP: flat concrete rooftop above the same street, huge full moon.
 
-RULES: Exactly two people: one FIGHTER and one BOSS, no one else. BOSS is much taller and wider than FIGHTER in every shot. The plain white can stays in FIGHTER's LEFT hand from Shot 2 to Shot 11. In Shot 12 it leaves her hand. A new can appears only in Shot 23. STRANGER appears only in Shot 24, always as a solid black silhouette. Bodies fly in the direction they were hit. Costume colours never swap. No dialogue, no lip movement, no blood, no text, no logo, no music.
+RULES: Exactly two people, one FIGHTER and one BOSS, no crowd, no cars. STRANGER appears only in Shot 19, always as a solid black silhouette. BOSS is much taller and wider than FIGHTER in every shot. The white can stays in FIGHTER's LEFT hand from Shot 2 to Shot 10. Shot 11 destroys it. A new can appears only in Shot 18. Bodies fly in the direction they were hit. Costume colours never swap. No dialogue, no lip movement, no blood, no text, no logo, no music.
 
-Shot 1 (0.0-1.5s): Medium shot, front. <<<image_2>>> BOSS (vermilion suit)'s fist smashes into the plain vending machine right beside <<<image_1>>> FIGHTER (turquoise and cobalt blouson)'s head. The metal caves in. She does not blink. Camera locked. Sound: one huge metal crunch.
-Shot 2 (1.5-2.7s): Close-up insert. One plain white can drops into the tray of the broken vending machine and <<<image_1>>> FIGHTER (turquoise and cobalt blouson)'s LEFT hand closes around it. Slow push-in. Sound: a single can clunk in silence.
-Shot 3 (2.7-4.0s): Side profile two-shot. Complete stillness. <<<image_2>>> BOSS (vermilion suit) towers over <<<image_1>>> FIGHTER (turquoise and cobalt blouson), his fist still buried in the machine. She looks up at him, white can in her left hand. Camera locked. Sound: one neon hum.
-Shot 4 (4.0-5.6s): Medium side view. <<<image_2>>> BOSS (vermilion suit) throws a fast flurry of straight punches. <<<image_1>>> FIGHTER (turquoise and cobalt blouson) slips every one by tilting only her head, feet planted, white can level in her left hand. Camera locked. Sound: rapid air cuts.
-Shot 5 (5.6-7.2s): Ground-level side view. <<<image_2>>> BOSS (vermilion suit) swings one huge roundhouse kick and <<<image_1>>> FIGHTER (turquoise and cobalt blouson) slides on her knees under his leg, leaning far back, white can level in her left hand. Low tracking at her speed. Sound: rubber scraping on wet asphalt.
-Shot 6 (7.2-8.4s): Wide from behind. <<<image_2>>> BOSS (vermilion suit)'s kick lands on the closed steel shutter and folds it in half. Camera locked. Sound: shutter boom.
-Shot 7 (8.4-9.7s): Medium shot, front. <<<image_2>>> BOSS (vermilion suit) rips a long blank signboard off the wall and swings it sideways, edge toward the camera. Fast push-in toward him. Sound: wood cutting the air.
-Shot 8 (9.7-11.2s): Side wide, tilted horizon. <<<image_1>>> FIGHTER (turquoise and cobalt blouson) leaps onto the swinging signboard and runs three steps along it toward <<<image_2>>> BOSS (vermilion suit), white can in her left hand. Tracking at her speed. Sound: three boot steps on wood.
-Shot 9 (11.2-12.7s): Low angle. <<<image_1>>> FIGHTER (turquoise and cobalt blouson) jumps off the signboard and lands one spinning heel kick across <<<image_2>>> BOSS (vermilion suit)'s jaw. His head snaps to the side. He stays on his feet. Whip pan in the direction of the kick. Sound: one clean crack.
-Shot 10 (12.7-14.5s): Low front medium. Complete stillness. <<<image_2>>> BOSS (vermilion suit) slowly turns his face back to the front and straightens his cuff, unhurt. Very slow push-in. Sound: silence, one cloth rustle.
-Shot 11 (14.5-15.8s): Ground-level wide. <<<image_2>>> BOSS (vermilion suit) stamps once. The wet asphalt cracks and a wall of water, flat magenta and amber, rises and hides him. Camera locked. Sound: deep ground crack, water burst.
-Shot 12 (15.8-17.1s): Close-up. <<<image_2>>> BOSS (vermilion suit)'s hand bursts through the wall of water and knocks the white can out of <<<image_1>>> FIGHTER (turquoise and cobalt blouson)'s left hand. Camera locked. Sound: water slap, metal ping.
-Shot 13 (17.1-18.5s): Ground-level close-up. The white can rolls to a stop. <<<image_2>>> BOSS (vermilion suit)'s black shoe crushes it flat. Camera locked. Sound: can crushing slowly.
-Shot 14 (18.5-20.1s): Deep alley view. <<<image_2>>> BOSS (vermilion suit) drives one straight punch into <<<image_1>>> FIGHTER (turquoise and cobalt blouson)'s crossed forearms. She flies backwards down the alley and her back dents the iron door at the far end. Tracking backwards with her. Sound: deep impact, then iron boom.
-Shot 15 (20.1-21.7s): Extreme close-up. Complete stillness. <<<image_1>>> FIGHTER (turquoise and cobalt blouson)'s eyes lift and narrow. Very slow push-in. Sound: silence, one neon hum.
-Shot 16 (21.7-23.2s): High top-down wide. <<<image_1>>> FIGHTER (turquoise and cobalt blouson) and <<<image_2>>> BOSS (vermilion suit) sprint straight at each other from opposite ends of the alley, each cutting one line of spray in the wet asphalt. Camera locked. Sound: two sets of running footsteps, rising.
-Shot 17 (23.2-24.0s): POV of the fighter. <<<image_2>>> BOSS (vermilion suit)'s fist rockets straight at the camera until it covers the frame. Camera locked. Sound: rushing air.
-Shot 18 (24.0-25.8s): Medium shot. Complete stillness. The fist is stopped dead in <<<image_1>>> FIGHTER (turquoise and cobalt blouson)'s open LEFT palm, the hand that held the can. A ring of ink drops hangs in the air. Camera locked. Sound: single deep impact, then silence.
-Shot 19 (25.8-26.9s): Extreme close-up. <<<image_1>>> FIGHTER (turquoise and cobalt blouson)'s fingers close one by one around <<<image_2>>> BOSS (vermilion suit)'s fist. Fast orbit around the held fist. Sound: leather creak.
-Shot 20 (26.9-28.7s): Low angle, three-quarter. <<<image_1>>> FIGHTER (turquoise and cobalt blouson) throws <<<image_2>>> BOSS (vermilion suit) over her shoulder by the held arm. His huge body draws one big arc above the camera. Orbit following the arc. Sound: cloth whip, rushing air.
-Shot 21 (28.7-30.5s): Worm's-eye, straight up. Before <<<image_2>>> BOSS (vermilion suit) can touch the ground, <<<image_1>>> FIGHTER (turquoise and cobalt blouson) drives one vertical kick up into him. He shoots straight up between the neon signs. Camera tilts up with him. Sound: one cannon-like hit.
-Shot 22 (30.5-31.9s): Extreme wide. <<<image_2>>> BOSS (vermilion suit) is a small black silhouette crossing in front of a huge full moon above the alley, then drops out of frame. Camera locked, slow motion. Sound: everything drops out, only wind.
-Shot 23 (31.9-33.1s): Medium shot, same framing as Shot 1. <<<image_1>>> FIGHTER (turquoise and cobalt blouson) stands by the broken vending machine. A new plain white can drops out and her left hand catches it. Camera locked. Sound: a single can clunk.
-Shot 24 (33.1-34.6s): Worm's-eye wide, looking up. Complete stillness. STRANGER stands on the rooftop edge in front of the full moon: a slim, solid black silhouette with long loose hair moving in the wind and one single red streak. No face visible. Camera locked. Sound: wind, one low hum.
-Shot 25 (34.6-36.0s): Extreme close-up. <<<image_1>>> FIGHTER (turquoise and cobalt blouson)'s eyes widen for the first time. Solid black brush ink closes in from all four edges until the frame is fully black. Camera locked. Sound: a can hits wet asphalt off screen, then silence.
+Shot 1 (0.0-1.1s): ALLEY. Medium shot, front. <<<image_2>>> BOSS (vermilion suit)'s fist smashes into the vending machine right beside <<<image_1>>> FIGHTER (turquoise and cobalt blouson)'s head. She does not blink. Camera locked. Sound: one huge metal crunch.
+Shot 2 (1.1-1.8s): ALLEY. Close-up insert. One plain white can shoots out of the broken machine and <<<image_1>>> FIGHTER (turquoise and cobalt blouson)'s LEFT hand catches it. Camera locked. Sound: a can slapped into a palm.
+Shot 3 (1.8-2.8s): ALLEY. Medium side view. <<<image_2>>> BOSS (vermilion suit) throws a rapid flurry of punches. <<<image_1>>> FIGHTER (turquoise and cobalt blouson) slips every one while stepping backwards, white can level in her left hand. Fast tracking with them. Sound: rapid air cuts.
+Shot 4 (2.8-3.8s): STREET. Wide from outside the alley. The closed steel shutter bursts outwards as <<<image_2>>> BOSS (vermilion suit) tackles <<<image_1>>> FIGHTER (turquoise and cobalt blouson) through it and out onto the wide street. Camera locked. Sound: shutter explosion.
+Shot 5 (3.8-4.9s): STREET. Medium shot, front. <<<image_2>>> BOSS (vermilion suit) rips a tall blank signboard out of the pavement and swings it sideways, edge toward the camera. Fast push-in toward him. Sound: heavy air cut.
+Shot 6 (4.9-5.9s): STREET. Side wide, tilted horizon. <<<image_1>>> FIGHTER (turquoise and cobalt blouson) leaps onto the swinging signboard and runs three steps along it toward <<<image_2>>> BOSS (vermilion suit), white can in her left hand. Tracking at her speed. Sound: three fast boot steps.
+Shot 7 (5.9-6.8s): STREET. Low angle. <<<image_1>>> FIGHTER (turquoise and cobalt blouson) lands one spinning heel kick across <<<image_2>>> BOSS (vermilion suit)'s jaw. He stays on his feet. Whip pan with the kick. Sound: one clean crack.
+Shot 8 (6.8-7.8s): STREET. Worm's-eye, straight up. <<<image_2>>> BOSS (vermilion suit) catches <<<image_1>>> FIGHTER (turquoise and cobalt blouson)'s ankle and hurls her straight up along the face of a tall building. Camera tilts up with her. Sound: rising rush of air.
+Shot 9 (7.8-8.9s): BUILDING FACE. View turned sideways so the wall looks like the ground. <<<image_1>>> FIGHTER (turquoise and cobalt blouson) runs up the vertical building face and <<<image_2>>> BOSS (vermilion suit) sprints up right behind her, windows cracking under his shoes. Fast tracking along the wall. Sound: pounding steps, cracking glass.
+Shot 10 (8.9-9.9s): ROOFTOP. Wide, huge full moon behind. <<<image_2>>> BOSS (vermilion suit) drops out of the sky and lands in front of <<<image_1>>> FIGHTER (turquoise and cobalt blouson), the concrete cracking in a ring around him. Camera locked. Sound: concrete blast.
+Shot 11 (9.9-10.7s): ROOFTOP. Extreme close-up. <<<image_2>>> BOSS (vermilion suit)'s hand snatches the white can from <<<image_1>>> FIGHTER (turquoise and cobalt blouson)'s left hand and crushes it flat. Camera locked. Sound: can crushed in one squeeze.
+Shot 12 (10.7-11.4s): ROOFTOP. POV of the fighter. <<<image_2>>> BOSS (vermilion suit)'s fist rockets straight at the camera until it covers the frame. Camera locked. Sound: rushing air.
+Shot 13 (11.4-12.6s): ROOFTOP. Medium shot. Complete stillness. The fist is stopped dead in <<<image_1>>> FIGHTER (turquoise and cobalt blouson)'s open LEFT palm, the hand that held the can. A ring of ink drops hangs in the air. Camera locked. Sound: single deep impact, then silence.
+Shot 14 (12.6-13.7s): ROOFTOP. Low angle. <<<image_1>>> FIGHTER (turquoise and cobalt blouson) throws <<<image_2>>> BOSS (vermilion suit) over her shoulder by the held arm, off the edge of the roof. His huge body arcs across the full moon. Orbit following the arc. Sound: cloth whip, rushing air.
+Shot 15 (13.7-14.8s): MID-AIR between two buildings. <<<image_1>>> FIGHTER (turquoise and cobalt blouson) dives after <<<image_2>>> BOSS (vermilion suit). Both plunge headfirst between blank neon signs, trading fast blows. Camera falls with them. Sound: roaring wind, rapid hits.
+Shot 16 (14.8-15.8s): MID-AIR. High angle looking down. <<<image_1>>> FIGHTER (turquoise and cobalt blouson) drives one heel straight down into <<<image_2>>> BOSS (vermilion suit)'s chest. He shoots away from her toward the street far below. Camera locked. Sound: one cannon-like hit.
+Shot 17 (15.8-16.7s): STREET. Wide. <<<image_2>>> BOSS (vermilion suit) hits the street on his back. The wet asphalt bursts into a ring of water, flat magenta and amber. He stays down. Camera locked. Sound: ground-shaking boom.
+Shot 18 (16.7-17.8s): STREET. Medium shot. Sudden quiet. <<<image_1>>> FIGHTER (turquoise and cobalt blouson) stands still in falling water drops. One new plain white can drops from high above into her open LEFT hand. Camera locked. Sound: a can slapped into a palm, then silence.
+Shot 19 (17.8-19.0s): Worm's-eye wide, looking up from the street. STRANGER stands on the rooftop edge in front of the full moon: a slim, solid black silhouette with long loose hair moving in the wind and one single red streak. No face visible. Camera locked. Sound: wind, one low hum.
+Shot 20 (19.0-20.0s): Extreme close-up. <<<image_1>>> FIGHTER (turquoise and cobalt blouson)'s eyes widen for the first time. Solid black brush ink closes in from all four edges until the frame is fully black. Camera locked. Sound: a can hits wet asphalt off screen, then silence.
 
-Total duration 36 seconds.
+Total duration 20 seconds.
 ```
 
-## G1プロンプト（10秒、本編のShot 16〜21）
-
-参照画像は本編と同じ3枚。Shot 21だけ10秒に合わせて3.0秒に延ばした。
+## 背景プロンプト（参照画像は路地裏マスター）
 
 ```text
-Style: Japanese fashion-illustration manga, 2D animation, vertical 9:16. Bold black ink outlines, solid ink masses, flat colour, no gradients. Night alley with wet asphalt, deep navy sky, magenta and amber neon as blank colour shapes, always darker and less saturated than the characters. Sound effects only.
+大通り：Redraw in exactly the drawing style of the reference image: Japanese manga background, clean flat cel colour, every surface one flat tone plus one hard-edged shadow shape, bold black ink outlines, solid black shadow masses, no gradients, no glow, no texture. Same palette: flat slate blue-grey buildings, grey-violet wet ground, deep navy sky, plain cream full moon, blank neon signs in flat magenta, pink, amber and cream. Empty location, no people, no cars. No text, no letters, no symbols, no logo, no turquoise, no red. New location: a wide empty Kabukicho street in Shinjuku, Tokyo, at night. Eye-level one-point perspective down the middle of the street, tall narrow buildings on both sides densely covered with many blank vertical neon signboards, a closed steel shutter at the left, one tall freestanding blank signboard on the right pavement, wide open wet asphalt in the foreground with simple flat angular neon reflections.
 
-<<<image_1>>> = FIGHTER: silver bob hair, one red streak on her own right side, turquoise and cobalt blouson, black trousers.
-<<<image_2>>> = BOSS: slicked black hair, scarred cheek, vermilion double-breasted suit, black shirt.
-<<<image_3>>> = LOCATION: the Kabukicho alley, with one plain vending machine, one steel shutter, one iron door at the far end, paper lanterns, blank signs.
-
-RULES: Exactly two people: one FIGHTER and one BOSS, no one else. BOSS is much taller and wider than FIGHTER in every shot. Both of FIGHTER's hands are empty. Bodies fly in the direction they were hit. Costume colours never swap. No dialogue, no lip movement, no blood, no text, no logo, no music.
-
-Shot 1 (0.0-1.5s): High top-down wide. <<<image_1>>> FIGHTER (turquoise and cobalt blouson) and <<<image_2>>> BOSS (vermilion suit) sprint straight at each other from opposite ends of the alley, each cutting one line of spray in the wet asphalt. Camera locked. Sound: two sets of running footsteps, rising.
-Shot 2 (1.5-2.3s): POV of the fighter. <<<image_2>>> BOSS (vermilion suit)'s fist rockets straight at the camera until it covers the frame. Camera locked. Sound: rushing air.
-Shot 3 (2.3-4.1s): Medium shot. Complete stillness. The fist is stopped dead in <<<image_1>>> FIGHTER (turquoise and cobalt blouson)'s open LEFT palm, the hand that held the can. A ring of ink drops hangs in the air. Camera locked. Sound: single deep impact, then silence.
-Shot 4 (4.1-5.2s): Extreme close-up. <<<image_1>>> FIGHTER (turquoise and cobalt blouson)'s fingers close one by one around <<<image_2>>> BOSS (vermilion suit)'s fist. Fast orbit around the held fist. Sound: leather creak.
-Shot 5 (5.2-7.0s): Low angle, three-quarter. <<<image_1>>> FIGHTER (turquoise and cobalt blouson) throws <<<image_2>>> BOSS (vermilion suit) over her shoulder by the held arm. His huge body draws one big arc above the camera. Orbit following the arc. Sound: cloth whip, rushing air.
-Shot 6 (7.0-10.0s): Worm's-eye, straight up. Before <<<image_2>>> BOSS (vermilion suit) can touch the ground, <<<image_1>>> FIGHTER (turquoise and cobalt blouson) drives one vertical kick up into him. He shoots straight up between the neon signs. Camera tilts up with him. Sound: one cannon-like hit.
-
-Total duration 10 seconds.
+屋上：Redraw in exactly the drawing style of the reference image: Japanese manga background, clean flat cel colour, every surface one flat tone plus one hard-edged shadow shape, bold black ink outlines, solid black shadow masses, no gradients, no glow, no texture. Same palette: flat slate blue-grey buildings, grey-violet wet ground, deep navy sky, plain cream full moon, blank neon signs in flat magenta, pink, amber and cream. Empty location, no people, no cars. No text, no letters, no symbols, no logo, no turquoise, no red. New location: the flat concrete rooftop of a tall building in Kabukicho, Shinjuku, Tokyo, at night. Low eye-level view across a wide open empty roof floor to a low parapet edge, a very large full moon filling the sky behind, one water tank and a few air conditioner units at the far left, tops of neighbouring buildings with blank neon signs glowing in flat colour below the edge.
 ```
 
 ## 生成記録
